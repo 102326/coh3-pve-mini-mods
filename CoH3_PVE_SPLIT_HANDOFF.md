@@ -53,7 +53,8 @@ automatically activate that pack in the lobby, select the Tuning Pack manually.
   auxiliary entities while setting normal models to 1.
 - 89 infantry/team-weapon squad-extra files checked at 0.
 - 131 vehicle files checked against `floor(original * 0.5)`.
-- Mobile team-weapon entity population checked at 0.
+- Mobile team-weapon entity population checked at an explicit 0 in every
+  variant, including variants that previously inherited stock population.
 - Defensive-structure population overrides checked against
   `floor(original * 0.5)`, minimum 1.
 - 39 building-salvage and 13 added vehicle-withdraw buildings found.

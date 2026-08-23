@@ -610,9 +610,9 @@
 				</list>
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-535931067">
-				<float name="medic_pop" value="0" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 				<float name="personnel_pop" value="0" overrideParent="True" />
-				<float name="vehicle_pop" value="0" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<enum_table name="upkeep_per_pop_per_minute_override">
 					<float name="action" value="0" />
 					<float name="command" value="0" />
@@ -1607,9 +1607,9 @@
 				</list>
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-535931067">
-				<float name="medic_pop" value="0" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 				<float name="personnel_pop" value="0" overrideParent="True" />
-				<float name="vehicle_pop" value="0" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<enum_table name="upkeep_per_pop_per_minute_override">
 					<float name="action" value="0" />
 					<float name="command" value="0" />

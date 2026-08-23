@@ -82,6 +82,8 @@
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-1501026651" List.ParentItemID="-1501026651">
 				<float name="personnel_pop" value="0" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\team_weapon_ext" List.ItemID="-1079031565" List.ParentItemID="-1079031565">
 				<list name="role_list">
@@ -267,6 +269,8 @@
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-150684900" List.ParentItemID="-150684900">
 				<float name="personnel_pop" value="0" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\team_weapon_ext" List.ItemID="2072504249" List.ParentItemID="2072504249">
 				<list name="role_list">

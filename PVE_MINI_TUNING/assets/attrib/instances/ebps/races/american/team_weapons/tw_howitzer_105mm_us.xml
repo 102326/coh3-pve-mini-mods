@@ -461,6 +461,11 @@
 				</list>
 				<bool name="migrate_to_squad_audio_object" value="True" />
 			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-127024083">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
 		</list>
 		<uniqueid name="pbgid" value="178557" />
 		<instance_reference name="parent_pbg" value="ebps\races\common\buildings\defensive\emplacement_artillery_parent" />
@@ -1022,9 +1027,9 @@
 				</list>
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="2086472469">
-				<float name="medic_pop" value="0" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 				<float name="personnel_pop" value="0" overrideParent="True" />
-				<float name="vehicle_pop" value="0" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<enum_table name="upkeep_per_pop_per_minute_override">
 					<float name="action" value="0" />
 					<float name="command" value="0" />

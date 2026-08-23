@@ -226,6 +226,35 @@ def discount_population(
     return changed, values_changed
 
 
+def has_positive_entity_population(root: ET.Element) -> bool:
+    for extension in root.findall(
+        f".//template_reference[@value='{POPULATION_EXT}']"
+    ):
+        for field_name in ("personnel_pop", "vehicle_pop", "medic_pop"):
+            field = extension.find(f"float[@name='{field_name}']")
+            if field is None:
+                continue
+            try:
+                if float(field.get("value", "0")) > 0:
+                    return True
+            except ValueError:
+                continue
+    return False
+
+
+def set_team_weapon_entity_pop_zero(root: ET.Element, relative: Path) -> bool:
+    changed = False
+    for variant_index, variant in enumerate(root.findall("variant")):
+        extension = find_or_add_extension(
+            variant, POPULATION_EXT, relative, variant_index
+        )
+        if extension is None:
+            continue
+        for field_name in ("personnel_pop", "vehicle_pop", "medic_pop"):
+            changed |= set_float(extension, field_name, 0)
+    return changed
+
+
 def add_ability(root: ET.Element, relative: Path, ability: str) -> bool:
     changed = False
     for variant_index, variant in enumerate(root.findall("variant")):
@@ -430,9 +459,10 @@ def main() -> None:
                 if is_campaign(relative):
                     continue
                 tree = edit(relative)
-                changed, count = discount_population(tree.getroot(), 0, minimum=0)
-                if changed:
-                    mark(relative, f"team-weapon-entity-pop-zero({count})")
+                if not has_positive_entity_population(tree.getroot()):
+                    continue
+                if set_team_weapon_entity_pop_zero(tree.getroot(), relative):
+                    mark(relative, "team-weapon-entity-pop-zero")
 
         race_ebps = args.reference_root / "ebps" / "races" / race
         for category in ("buildings", "emplacements"):

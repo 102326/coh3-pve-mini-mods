@@ -145,6 +145,40 @@ def check_discounted_population(
     return had_positive_population
 
 
+def check_team_weapon_population_zero(
+    relative: Path,
+    output_root: ET.Element,
+    errors: list[str],
+) -> None:
+    source_root = ET.parse(REFERENCE / relative).getroot()
+    source_variants = source_root.findall("variant")
+    output_variants = output_root.findall("variant")
+    if len(source_variants) != len(output_variants):
+        errors.append(f"{relative}: team-weapon variant count mismatch")
+        return
+    for variant_index, variant in enumerate(output_variants):
+        extension = variant.find(
+            f"list[@name='extensions']/template_reference[@value='{POPULATION_EXT}']"
+        )
+        if extension is None:
+            errors.append(
+                f"{relative} variant {variant_index}: missing explicit population_ext"
+            )
+            continue
+        for field_name in ("personnel_pop", "vehicle_pop", "medic_pop"):
+            field = extension.find(f"float[@name='{field_name}']")
+            actual = (
+                float(field.get("value", "nan"))
+                if field is not None
+                else math.nan
+            )
+            if actual != 0:
+                errors.append(
+                    f"{relative} variant {variant_index}: "
+                    f"{field_name} is {actual:g}, expected 0"
+                )
+
+
 def main() -> None:
     errors: list[str] = []
     files = sorted(OUTPUT.rglob("*.xml"))
@@ -195,13 +229,7 @@ def main() -> None:
             check_discounted_population(relative, output_root, errors, 0.5)
         elif lowered.startswith("ebps\\races\\") and "\\team_weapons\\" in lowered:
             categories["team_weapon_entity"] += 1
-            check_discounted_population(
-                relative,
-                output_root,
-                errors,
-                0,
-                minimum=0,
-            )
+            check_team_weapon_population_zero(relative, output_root, errors)
         elif lowered.startswith("ebps\\races\\") and (
             "\\buildings\\defensive\\" in lowered
             or "\\emplacements\\" in lowered
