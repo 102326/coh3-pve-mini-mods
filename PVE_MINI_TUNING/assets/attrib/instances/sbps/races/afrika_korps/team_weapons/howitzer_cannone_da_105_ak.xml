@@ -1,0 +1,371 @@
+<instance version="5" description="" template="sbps">
+	<variant name="default">
+		<list name="extensions" removedIds="2110828299">
+			<template_reference name="squadexts" value="sbpextensions\squad_ability_ext" List.ItemID="-608346902" List.ParentItemID="-608346902">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\afrika_korps\team_weapons\barrage_howitzer_cannone_105_ak" List.ItemID="-849577274" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\afrika_korps\team_weapons\smoke_howitzer_cannone_105_ak" List.ItemID="-1685126054" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\afrika_korps\battlegroups\italian_infantry\right\italian_infantry_dummy_defense_of_the_motherland_ak" List.ItemID="-393530003" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\german\battlegroups\siegebreakers\siegebreakers_siege_specialists_range_in_ger" List.ItemID="-892738218" List.ListAction="Append" />
+				</list>
+				<group name="squad_orders">
+					<group name="move">
+						<bool name="available" value="False" overrideParent="True" />
+					</group>
+					<group name="reverse_move">
+						<bool name="available" value="False" overrideParent="True" />
+					</group>
+					<group name="unload">
+						<bool name="available" value="False" overrideParent="True" />
+						<bool name="default_issuable" value="False" overrideParent="True" />
+					</group>
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_action_apply_ext" List.ItemID="-1154847032" List.ParentItemID="-1154847032">
+				<list name="action_state_trees" removedIds="-1076440800">
+					<group name="container" List.ItemID="-468041260" List.ParentItemID="-468041260">
+						<state_tree_node name="state_tree" value="towing_pickup\Disable_Trailer_Functions\towable_team_weapon_sbps_action_apply\monitor_towing_requests" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_combat_behaviour_ext" List.ItemID="-1303046766" List.ParentItemID="-1303046766">
+				<float name="reveal_self_attacker_time" value="6" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_formation_ext" List.ItemID="914293101" List.ParentItemID="914293101">
+				<group name="squad_distribution_table">
+					<group name="04_soldiers">
+						<float name="units_in_core" value="4" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+					</group>
+				</group>
+				<enum_table name="cover_formation_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_heavy_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_light_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_trench_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+				</enum_table>
+				<enum_table name="moving_cover_formation_override_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_heavy_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_light_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_trench_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="-2108546035" List.ParentItemID="-2108546035">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="-177224498" List.ParentItemID="-177224498">
+						<instance_reference name="type" value="ebps\races\afrika_korps\team_weapons\tw_howitzer_cannone_da_105_ak" overrideParent="True" />
+					</group>
+					<group name="loadout_data" List.ItemID="-434383900" List.ParentItemID="-434383900">
+						<instance_reference name="type" value="ebps\races\afrika_korps\infantry\crew_bersaglieri_ak" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_reinforce_ext" List.ItemID="-379565185" List.ParentItemID="-379565185">
+				<group name="ui_info">
+					<locstring name="screen_name" value="11153297" overrideParent="True" />
+				</group>
+				<group name="time_cost_percentage">
+					<float name="cost_percentage" value="0.623" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_retreat_ext" List.ItemID="-376083948" List.ParentItemID="-376083948">
+				<list name="retreat_building_types" removedIds="-1333443108">
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ui_ext" List.ItemID="1041615363" List.ParentItemID="1041615363">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="1766758685" List.ParentItemID="1766758685">
+						<group name="info">
+							<file name="icon_name" value="races\afrika_corps\team_weapons\tw_howitzer_canonne_da_105_ak" overrideParent="True" />
+							<locstring name="screen_name" value="11235780" overrideParent="True" />
+							<string name="selection_group" value="cannone_da_105" overrideParent="True" />
+							<file name="portrait_name" value="races\afrika_corps\team_weapons\tw_howitzer_canonne_da_105_ak_portrait" overrideParent="True" />
+							<locstring name="brief_text" value="11264719" overrideParent="True" />
+							<template_reference name="help_text_formatter" value="ui_text_formatter" overrideParent="True">
+								<locstring name="formatter" value="11265170" />
+								<list name="formatter_arguments">
+									<locstring name="locstring_value" value="11265740" List.ItemID="-432217618" />
+									<locstring name="locstring_value" value="11241921" List.ItemID="-1532757698" />
+								</list>
+							</template_reference>
+							<file name="symbol_icon_name" value="races\afrika_corps\symbols\cannone_105mm_howitzer" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_veterancy_ext" List.ItemID="1669096731" List.ParentItemID="1669096731">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="587715524" List.ParentItemID="587715524">
+						<group name="info">
+							<list name="veterancy_rank_info">
+								<group name="veterancy_rank" List.ItemID="-1305286405" List.ParentItemID="-1305286405">
+									<float name="veterancy_value" value="1800" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11264557" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="15" List.ItemID="2093825081" />
+											<locstring name="locstring_value" value="11266112" overrideParent="True" List.ItemID="-274129048" />
+										</list>
+									</template_reference>
+								</group>
+								<group name="veterancy_rank" List.ItemID="-895140595" List.ParentItemID="-895140595">
+									<float name="veterancy_value" value="5400" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11265946" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="50" List.ItemID="-1335963854" />
+											<locstring name="locstring_value" value="11264546" overrideParent="True" List.ItemID="-234774307" />
+											<int name="int_value" value="20" List.ItemID="-1903614664" />
+											<locstring name="locstring_value" value="11264545" List.ItemID="546518120" />
+										</list>
+									</template_reference>
+								</group>
+								<group name="veterancy_rank" List.ItemID="-984536679" List.ParentItemID="-984536679">
+									<float name="veterancy_value" value="10800" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11266074" overrideParent="True" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="20" List.ItemID="-2035801223" />
+											<locstring name="locstring_value" value="11265500" List.ItemID="1403454137" />
+											<int name="int_value" value="20" List.ItemID="-803598952" />
+											<locstring name="locstring_value" value="11265368" overrideParent="True" List.ItemID="472665099" />
+											<int name="int_value" value="15" List.ItemID="-1883517003" />
+											<locstring name="locstring_value" value="11264710" overrideParent="True" List.ItemID="-354216577" />
+										</list>
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_type_ext" List.ItemID="1104171085" List.ParentItemID="1104171085">
+				<list name="squad_type_list">
+					<enum name="squad_type" value="artillery" List.ItemID="-1580481997" List.ListAction="Append" />
+					<enum name="squad_type" value="infantry_anti_infantry" List.ItemID="1197140088" List.ListAction="Append" />
+					<enum name="squad_type" value="stationary_anti_tank_weapon" List.ItemID="1337365232" List.ListAction="Append" />
+				</list>
+				<list name="squad_race_type_list">
+					<instance_reference name="squad_race_type" value="racebps\afrika_korps" List.ItemID="1947150135" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_speech_ext" List.ItemID="-79714054" List.ParentItemID="-79714054">
+				<string name="squad_speaker_code" value="dak_weapons_crew_indirect_italian" overrideParent="True" />
+				<group name="squad_speech_parameters">
+					<string name="squad_name_code" value="cannone" overrideParent="True" />
+					<string name="squad_unit_code" value="howitzer_cannone_da_105_ak" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="-1334780742" List.ParentItemID="-1334780742">
+				<int name="importance" value="25" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1214196350">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2057885" />
+		<instance_reference name="parent_pbg" value="sbps\races\common\parent\subclasses\team_weapon_crewed_parent" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions" removedIds="1208348540">
+			<template_reference name="squadexts" value="sbpextensions\squad_ability_ext" List.ItemID="-681671103" List.ParentItemID="-681671103">
+				<list name="abilities" removedIds="998549620, 696736793, 197626685, 1666030829, -618892875, -935991885, -442587864">
+					<instance_reference name="ability" value="abilities\races\afrika_korps\team_weapons\barrage_howitzer_cannone_105_ak" List.ItemID="-849577274" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\afrika_korps\team_weapons\smoke_howitzer_cannone_105_ak" List.ItemID="-1685126054" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\afrika_korps\battlegroups\italian_infantry\right\italian_infantry_dummy_defense_of_the_motherland_ak" List.ItemID="144905589" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\german\battlegroups\siegebreakers\siegebreakers_siege_specialists_range_in_ger" List.ItemID="672278011" List.ListAction="Append" />
+				</list>
+				<group name="squad_orders">
+					<group name="move">
+						<bool name="available" value="False" overrideParent="True" />
+					</group>
+					<group name="reverse_move">
+						<bool name="available" value="False" overrideParent="True" />
+					</group>
+					<group name="unload">
+						<bool name="available" value="False" overrideParent="True" />
+						<bool name="default_issuable" value="False" overrideParent="True" />
+					</group>
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_action_apply_ext" List.ItemID="-642391765" List.ParentItemID="-642391765">
+				<list name="action_state_trees" removedIds="-1328613327">
+					<group name="container" List.ItemID="1998209338" List.ParentItemID="1998209338">
+						<state_tree_node name="state_tree" value="towing_pickup\Disable_Trailer_Functions\towable_team_weapon_sbps_action_apply\monitor_towing_requests" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_combat_behaviour_ext" List.ItemID="298938020" List.ParentItemID="298938020">
+				<float name="reveal_self_attacker_time" value="6" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_formation_ext" List.ItemID="1946135273" List.ParentItemID="1946135273">
+				<group name="squad_distribution_table">
+					<group name="04_soldiers">
+						<float name="units_in_core" value="4" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+					</group>
+				</group>
+				<enum_table name="cover_formation_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_heavy_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_light_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_trench_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+				</enum_table>
+				<enum_table name="moving_cover_formation_override_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_heavy_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_light_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_trench_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\team_weapon_stationary" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="390452765" List.ParentItemID="390452765">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="1228625395" List.ParentItemID="1228625395">
+						<instance_reference name="type" value="ebps\races\afrika_korps\team_weapons\tw_howitzer_cannone_da_105_ak" overrideParent="True" />
+					</group>
+					<group name="loadout_data" List.ItemID="-155713899" List.ParentItemID="-155713899">
+						<instance_reference name="type" value="ebps\races\afrika_korps\infantry\crew_bersaglieri_ak" overrideParent="True" />
+					</group>
+				</list>
+				<int name="extra_unit_index" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_reinforce_ext" List.ItemID="-1705248366" List.ParentItemID="-1705248366">
+				<group name="ui_info">
+					<locstring name="help_text" value="11153307" overrideParent="True" />
+					<locstring name="screen_name" value="11153297" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_requirement_ext" List.ItemID="-1060140283" List.ParentItemID="-1060140283">
+				<list name="requirement_table" removedIds="-1267641134, 227397123">
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_retreat_ext" List.ItemID="-2047028800" List.ParentItemID="-2047028800">
+				<list name="retreat_building_types" removedIds="-1531616017">
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ui_ext" List.ItemID="1683131104" List.ParentItemID="1683131104">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-450205610" List.ParentItemID="-450205610">
+						<group name="info">
+							<file name="icon_name" value="races\afrika_corps\team_weapons\tw_howitzer_canonne_da_105_ak" overrideParent="True" />
+							<locstring name="screen_name" value="11235780" overrideParent="True" />
+							<string name="selection_group" value="cannone_da_105" overrideParent="True" />
+							<int name="ui_priority" value="29" overrideParent="True" />
+							<file name="portrait_name" value="races\afrika_corps\team_weapons\tw_howitzer_canonne_da_105_ak_portrait" overrideParent="True" />
+							<locstring name="brief_text" value="11264719" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\afrika_corps\symbols\cannone_105mm_howitzer" overrideParent="True" />
+							<template_reference name="help_text_formatter" value="ui_text_formatter" overrideParent="True">
+								<locstring name="formatter" value="11265170" />
+								<list name="formatter_arguments">
+									<locstring name="locstring_value" value="11265740" List.ItemID="-938751078" />
+									<locstring name="locstring_value" value="11241921" List.ItemID="-1326960798" />
+								</list>
+							</template_reference>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_veterancy_ext" List.ItemID="502458240" List.ParentItemID="502458240">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-1809096252" List.ParentItemID="-1809096252">
+						<group name="info">
+							<list name="veterancy_rank_info">
+								<group name="veterancy_rank" List.ItemID="-366163769" List.ParentItemID="-366163769">
+									<float name="veterancy_value" value="1800" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11264557" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="15" List.ItemID="-539206073" />
+											<locstring name="locstring_value" value="11265368" List.ItemID="1972885504" />
+										</list>
+									</template_reference>
+								</group>
+								<group name="veterancy_rank" List.ItemID="-438680073" List.ParentItemID="-438680073">
+									<float name="veterancy_value" value="5400" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11265946" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="20" List.ItemID="-2081215334" />
+											<locstring name="locstring_value" value="11265368" List.ItemID="682587479" />
+											<int name="int_value" value="20" List.ItemID="1649402892" />
+											<locstring name="locstring_value" value="11264545" List.ItemID="453995375" />
+										</list>
+									</template_reference>
+								</group>
+								<group name="veterancy_rank" List.ItemID="-2066998944" List.ParentItemID="-2066998944">
+									<float name="veterancy_value" value="10800" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11265948" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="20" List.ItemID="-611421077" />
+											<locstring name="locstring_value" value="11265500" List.ItemID="-484425132" />
+											<int name="int_value" value="50" List.ItemID="-1952226213" />
+											<locstring name="locstring_value" value="11264546" List.ItemID="-1708935368" />
+											<int name="int_value" value="15" List.ItemID="1731672101" />
+											<locstring name="locstring_value" value="11266340" List.ItemID="863203272" />
+										</list>
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_type_ext" List.ItemID="-2121998201" List.ParentItemID="-2121998201">
+				<list name="squad_type_list" removedIds="-606021858, 632504876, -380605741">
+					<enum name="squad_type" value="artillery" List.ItemID="-1580481997" List.ListAction="Append" />
+					<enum name="squad_type" value="infantry_anti_infantry" List.ItemID="-682565484" List.ListAction="Append" />
+					<enum name="squad_type" value="stationary_anti_tank_weapon" List.ItemID="1301382974" List.ListAction="Append" />
+				</list>
+				<list name="squad_race_type_list" removedIds="-401050069">
+					<instance_reference name="squad_race_type" value="racebps\afrika_korps" List.ItemID="1947150135" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_speech_ext" List.ItemID="-1660788931" List.ParentItemID="-1660788931">
+				<string name="squad_speaker_code" value="dak_weapons_crew_indirect_italian" overrideParent="True" />
+				<group name="squad_speech_parameters">
+					<string name="squad_name_code" value="cannone" overrideParent="True" />
+					<string name="squad_unit_code" value="howitzer_cannone_da_105_ak" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_statemodel_ext" List.ItemID="1145442786" List.ParentItemID="1145442786">
+				<instance_reference name="schema" value="statemodel_schema\squad" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="-1274632866" List.ParentItemID="-1274632866">
+				<int name="importance" value="25" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1062738664">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2057885" />
+		<instance_reference name="parent_pbg" value="sbps\races\common\parent\subclasses\team_weapon_crewed_parent" />
+	</variant>
+</instance>

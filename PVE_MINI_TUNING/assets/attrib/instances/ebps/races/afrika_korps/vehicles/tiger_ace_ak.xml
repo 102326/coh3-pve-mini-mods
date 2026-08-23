@@ -1,0 +1,94 @@
+<instance version="5" description="" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="2016925706" List.ParentItemID="2016925706">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\afrika_korps\vehicles\tiger_ace_ak" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1137803893" List.ParentItemID="-1137803893">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="-1774422862" List.ParentItemID="-1774422862">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="1860577314" List.ParentItemID="1860577314">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\afrika_korps\weapons\ballistic_weapon\tank_gun\w_88mm_tiger_ace_ak" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
+				<float name="personnel_pop" value="14" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="2123400154" List.ParentItemID="2123400154">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="1300878023" List.ParentItemID="1300878023">
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-846462830" List.ParentItemID="-846462830">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\afrika_korps\infantry\crew_mg34_tiger_ace_ak" overrideParent="True" />
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="112055641" List.ParentItemID="112055641">
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-846462830" List.ParentItemID="-846462830">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_mg34_tiger_ace_ger" overrideParent="True" />
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+		</list>
+		<instance_reference name="parent_pbg" value="ebps\races\afrika_korps\vehicles\tiger_ak" />
+		<uniqueid name="pbgid" value="2169559" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="2016925706" List.ParentItemID="2016925706">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\afrika_korps\vehicles\tiger_ace_ak" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1137803893" List.ParentItemID="-1137803893">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="-1774422862" List.ParentItemID="-1774422862">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="1860577314" List.ParentItemID="1860577314">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\afrika_korps\weapons\ballistic_weapon\tank_gun\w_88mm_tiger_ace_ak" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="2123400154" List.ParentItemID="2123400154">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="112055641" List.ParentItemID="112055641">
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-846462830" List.ParentItemID="-846462830">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_mg34_tiger_ace_ger" overrideParent="True" />
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+		</list>
+		<instance_reference name="parent_pbg" value="ebps\races\afrika_korps\vehicles\tiger_ak" />
+		<uniqueid name="pbgid" value="2169559" />
+	</variant>
+</instance>

@@ -1,0 +1,19 @@
+# Relic/reference data and third-party repositories are not part of this mod.
+/_coh3_reference/
+
+# Local tool caches.
+/.tmp/
+**/__pycache__/
+*.py[cod]
+
+# Essence Editor build outputs and caches.
+/*.sga
+**/archives/
+**/cache/
+
+# Common editor/OS files.
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

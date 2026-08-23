@@ -1,0 +1,196 @@
+-----------------------------------------------------------------------
+-- PvE Economy Annihilation v6
+-- Based directly on Relic's CoH3 "Basic Win" Mod Wizard template.
+-----------------------------------------------------------------------
+
+import("scarutil.scar")
+import("game_modifiers.scar")
+import("core.scar")
+import("ui/outcome_ui.scar")
+import("audio/audio.scar")
+import("winconditions/mode_annihilation.scar")
+
+-----------------------------------------------------------------------
+-- PvE economy settings
+-----------------------------------------------------------------------
+
+local PVE_POPCAP = 200
+local PVE_MANPOWER = 3500
+local PVE_MUNITIONS = 1200
+local PVE_FUEL = 800
+local PVE_COMMANDER_POINTS = 24
+local PVE_INCOME_MULTIPLIER = 2.0
+local PVE_INFANTRY_WITHDRAW_REFUND = 0.5
+local PVE_INFANTRY_WITHDRAW_ABILITY = "withdraw_infantry_partisan"
+
+_mod_pve_economy = {
+    modulename = "PvEEconomy",
+}
+
+Core_RegisterModule(_mod_pve_economy.modulename)
+
+-- Only the multiplicative income modifiers need a one-shot guard.
+-- Starting values are applied during Start, after the stock Options module.
+local g_PvEIncomeModifiersApplied = false
+local g_PvEWithdrawEventRegistered = false
+
+local function PvEEconomy_IsHeadquarters(entity)
+    local blueprint = Entity_GetBlueprint(entity)
+
+    return blueprint == BP_GetEntityBlueprint("hq_us")
+        or blueprint == BP_GetEntityBlueprint("hq_ger")
+        or blueprint == BP_GetEntityBlueprint("hq_ak")
+        or blueprint == BP_GetEntityBlueprint("hq_africa_uk")
+end
+
+local function PvEEconomy_AddInfantryWithdraw(entity)
+    if not PvEEconomy_IsHeadquarters(entity) then
+        return
+    end
+
+    local ability = BP_GetAbilityBlueprint(PVE_INFANTRY_WITHDRAW_ABILITY)
+    if not Entity_HasAbility(entity, ability) then
+        Entity_AddAbility(entity, ability)
+    end
+end
+
+local function PvEEconomy_AddInfantryWithdrawToStartingHeadquarters()
+    for i = 1, World_GetPlayerCount() do
+        local entities = Player_GetAllEntities(World_GetPlayerAt(i))
+        EGroup_ForEach(entities, function(egroup, index, entity)
+            PvEEconomy_AddInfantryWithdraw(entity)
+        end)
+    end
+end
+
+local function PvEEconomy_ApplyIncomeModifiers()
+    if g_PvEIncomeModifiersApplied then
+        return
+    end
+
+    g_PvEIncomeModifiersApplied = true
+
+    for i = 1, World_GetPlayerCount() do
+        local player = World_GetPlayerAt(i)
+
+        Modify_PlayerResourceRate(
+            player,
+            RT_Manpower,
+            PVE_INCOME_MULTIPLIER,
+            MUT_Multiplication
+        )
+
+        Modify_PlayerResourceRate(
+            player,
+            RT_Munition,
+            PVE_INCOME_MULTIPLIER,
+            MUT_Multiplication
+        )
+
+        Modify_PlayerResourceRate(
+            player,
+            RT_Fuel,
+            PVE_INCOME_MULTIPLIER,
+            MUT_Multiplication
+        )
+    end
+end
+
+local function PvEEconomy_SetStartingValues()
+    for i = 1, World_GetPlayerCount() do
+        local player = World_GetPlayerAt(i)
+
+        Player_SetPopCapOverride(player, PVE_POPCAP)
+        Player_SetResource(player, RT_Manpower, PVE_MANPOWER)
+        Player_SetResource(player, RT_Munition, PVE_MUNITIONS)
+        Player_SetResource(player, RT_Fuel, PVE_FUEL)
+
+        -- CoH3's stock options.scar uses RT_Command for Battlegroup points.
+        Player_SetResource(player, RT_Command, PVE_COMMANDER_POINTS)
+    end
+end
+
+local function PvEEconomy_RegisterWithdrawRefund()
+    if g_PvEWithdrawEventRegistered then
+        return
+    end
+
+    g_PvEWithdrawEventRegistered = true
+    Rule_AddGlobalEvent(PvEEconomy_OnAbilityExecuted, GE_AbilityExecuted)
+    Rule_AddGlobalEvent(PvEEconomy_OnConstructionComplete, GE_ConstructionComplete)
+end
+
+-----------------------------------------------------------------------
+-- CoH3 module callbacks
+-----------------------------------------------------------------------
+
+function PvEEconomy_OnInit()
+    PvEEconomy_ApplyIncomeModifiers()
+end
+
+function PvEEconomy_Start()
+    -- Options_Start runs before this module and may initialize resources.
+    -- Apply our starting values here so they are the final match values.
+    PvEEconomy_SetStartingValues()
+    PvEEconomy_AddInfantryWithdrawToStartingHeadquarters()
+    PvEEconomy_RegisterWithdrawRefund()
+end
+
+-- The stock vehicle "Withdraw and Refit" ability handles its own refund.
+-- The stock infantry withdraw ability explicitly gives no refund, so add a
+-- proportional 50% refund when the order is committed. A depleted squad only
+-- refunds the share represented by its surviving models.
+function PvEEconomy_OnAbilityExecuted(context)
+    if context.ability ~= BP_GetAbilityBlueprint(PVE_INFANTRY_WITHDRAW_ABILITY)
+        and context.ability ~= BP_GetAbilityBlueprint("withdraw_infantry") then
+        return
+    end
+
+    if scartype(context.target) ~= ST_SQUAD then
+        return
+    end
+
+    local squad = context.target
+    local player = Squad_GetPlayerOwner(squad)
+    local max_count = Squad_SBPGetMax(Squad_GetBlueprint(squad))
+
+    if max_count <= 0 then
+        return
+    end
+
+    local surviving_fraction = Squad_Count(squad) / max_count
+    local cost = Player_GetSquadBPCost(player, Squad_GetBlueprint(squad))
+
+    Player_AddResource(
+        player,
+        RT_Manpower,
+        math.floor((cost.manpower or 0) * surviving_fraction * PVE_INFANTRY_WITHDRAW_REFUND)
+    )
+    Player_AddResource(
+        player,
+        RT_Munition,
+        math.floor((cost.munition or 0) * surviving_fraction * PVE_INFANTRY_WITHDRAW_REFUND)
+    )
+    Player_AddResource(
+        player,
+        RT_Fuel,
+        math.floor((cost.fuel or 0) * surviving_fraction * PVE_INFANTRY_WITHDRAW_REFUND)
+    )
+end
+
+-- Keep the command available if a headquarters is constructed or rebuilt.
+function PvEEconomy_OnConstructionComplete(context)
+    if context.entity then
+        PvEEconomy_AddInfantryWithdraw(context.entity)
+    end
+end
+
+function PvEEconomy_OnWinConditionTriggered(match_result)
+    if Rule_Exists(PvEEconomy_OnAbilityExecuted) then
+        Rule_RemoveGlobalEvent(PvEEconomy_OnAbilityExecuted)
+    end
+
+    if Rule_Exists(PvEEconomy_OnConstructionComplete) then
+        Rule_RemoveGlobalEvent(PvEEconomy_OnConstructionComplete)
+    end
+end

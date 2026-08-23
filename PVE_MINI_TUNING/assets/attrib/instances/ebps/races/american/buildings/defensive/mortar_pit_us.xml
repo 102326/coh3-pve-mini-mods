@@ -1,0 +1,533 @@
+<instance version="5" description="Buildable emplacement that can be upgraded with a Machine gun" template="ebps">
+	<variant name="default">
+		<list name="extensions" removedIds="1334204515, 532610472, -810155316, 1683235394">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="477439852" List.ParentItemID="477439852">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\american\buildings\mortar_pit_us" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="1022558304" List.ParentItemID="1022558304">
+				<float name="death_seconds" value="1" overrideParent="True" />
+				<float name="hitpoints" value="480" overrideParent="True" />
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_uniform">
+					<float name="armor" value="3" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_object_ext" List.ItemID="-1858241513" List.ParentItemID="-1858241513">
+				<group name="shot_collision">
+					<enum_table name="pass_through_projectile">
+						<bool name="tp_vehicle_collide" value="True" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="-1405650294" List.ParentItemID="-1405650294">
+				<list name="unit_type_list" removedIds="2063553424">
+					<enum name="unit_type" value="cover_object" List.ItemID="-1688496512" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="1807718866" List.ParentItemID="1807718866">
+				<group name="time_cost">
+					<float name="time_seconds" value="20" overrideParent="True" />
+					<enum_table name="cost">
+						<float name="manpower" value="150" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="1605294826" List.ParentItemID="1605294826">
+				<locstring name="help_text" value="0" overrideParent="True" />
+				<locstring name="screen_name" value="11183954" overrideParent="True" />
+				<locstring name="brief_text" value="11235524" overrideParent="True" />
+				<locstring name="extra_text" value="11235482" overrideParent="True" />
+				<file name="icon_name" value="races\american\buildings\mortar_pit_us" overrideParent="True" />
+				<file name="symbol_icon_name" value="races\common\symbols\mortar_emplacement" overrideParent="True" />
+				<enum name="selection_method" value="obb" overrideParent="True" />
+				<file name="portrait_name" value="" overrideParent="True" />
+				<template_reference name="extra_text_formatter" value="" overrideParent="True">
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_apply_ext" List.ItemID="-519789807" List.ParentItemID="-519789807">
+				<list name="action_state_trees" removedIds="2033571990">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\upgrade_ext" List.ItemID="1109552015" List.ParentItemID="1109552015">
+				<list name="standard_upgrades" removedIds="2041924938, 853726893">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1564017753" List.ParentItemID="-1564017753">
+				<float name="construction_transition_time" value="1.36666" overrideParent="True" />
+				<instance_reference name="on_construction_squad" value="sbps\races\american\emplacements\mortar_pit_81mm_us" overrideParent="True" />
+				<instance_reference name="ui_range" value="ui_reticule\ability_range_default" overrideParent="True" />
+				<float name="ui_range_radius" value="0" overrideParent="True" />
+				<bool name="squad_ignore_pathfinding" value="True" overrideParent="True" />
+				<bool name="construction_site_erase_inactive" value="False" overrideParent="True" />
+				<instance_reference name="placement_weapon" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-519172679" List.ParentItemID="-519172679">
+				<list name="abilities" removedIds="1048591280">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="-1172505503" List.ParentItemID="-1172505503">
+				<group name="speech_parameters">
+					<string name="unit_code" value="" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="1078543975" List.ParentItemID="1078543975">
+				<list name="hardpoints" overrideParent="True">
+					<group name="hardpoint" List.ItemID="517040909">
+						<float name="parent_hardpoint" value="-1" />
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="1547566071">
+								<group name="heading">
+									<float name="x" value="0" />
+									<float name="y" value="0" />
+									<float name="z" value="1" />
+								</group>
+								<float name="length" value="0" />
+								<group name="origin">
+									<float name="x" value="0" />
+									<float name="y" value="0.5" />
+									<float name="z" value="0" />
+								</group>
+								<enum name="type" value="default" />
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\american\weapons\explosive_weapons\mortar\w_81mm_mortar_pit_us" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="False" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+						<bool name="receives_attack_commands" value="True" />
+						<string name="base_marker" value="loc_attachment_01" />
+						<list name="preferred_inventory_item_categories">
+						</list>
+						<list name="firing_offset_markers">
+						</list>
+						<string name="offhand_marker" value="" />
+						<bool name="initialize_weapons_on_creation" value="True" />
+					</group>
+					<group name="hardpoint" List.ItemID="-1080838191">
+						<float name="parent_hardpoint" value="1" />
+						<list name="weapon_table">
+						</list>
+						<bool name="receives_attack_commands" value="False" />
+						<string name="base_marker" value="" />
+						<list name="preferred_inventory_item_categories">
+						</list>
+						<list name="firing_offset_markers">
+						</list>
+						<string name="offhand_marker" value="" />
+						<bool name="initialize_weapons_on_creation" value="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\modifier_apply_ext" List.ItemID="-163029113" List.ListAction="Append">
+				<list name="modifiers">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="1019930388" List.ListAction="Append">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="1936959135">
+						<instance_reference name="ext_key" value="" />
+						<group name="info">
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<list name="role_list">
+								<group name="role" List.ItemID="582317729">
+									<instance_reference name="animation_role" value="animation_role\soldier\mortar_variants\us_mortar_gunner" overrideParent="True" />
+									<bool name="can_ragdoll" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<enum name="game_object_attachment_type" value="scenegraph" />
+											<string name="marker_name_parent" value="" />
+											<string name="parent_rigidbody_target_name" value="" />
+										</template_reference>
+										<group name="attachment_flags">
+											<bool name="join_parent_squad" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="not_snappable" value="False" />
+											<bool name="receive_parent_animations" value="True" overrideParent="True" />
+											<bool name="receive_parent_death" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" overrideParent="True" />
+											<bool name="sim_only" value="False" />
+										</group>
+										<instance_reference name="ebp" value="ebps\races\american\infantry\crew_mortar_dummy_us" overrideParent="True" />
+									</template_reference>
+									<bool name="invulnerable" value="True" />
+									<string name="name" value="gunner" overrideParent="True" />
+									<string name="parent_inventory_slot" value="hard_point_0" overrideParent="True" />
+									<string name="setup_marker_override" value="loc_gunner" overrideParent="True" />
+									<bool name="spawn_crew_on_create" value="True" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice" overrideParent="True">
+										<group name="weapon_choice">
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<enum name="type" value="default" />
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<enum name="game_object_attachment_type" value="scenegraph" />
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+													</template_reference>
+													<group name="attachment_flags">
+														<bool name="join_parent_squad" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="not_snappable" value="False" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="sim_only" value="False" />
+													</group>
+													<instance_reference name="ebp" value="" />
+												</template_reference>
+											</template_reference>
+										</group>
+									</template_reference>
+								</group>
+								<group name="role" List.ItemID="-1488229664">
+									<instance_reference name="animation_role" value="animation_role\soldier\mortar_variants\us_mortar_loader" overrideParent="True" />
+									<bool name="can_ragdoll" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<enum name="game_object_attachment_type" value="scenegraph" />
+											<string name="marker_name_parent" value="loc_loader" overrideParent="True" />
+											<string name="parent_rigidbody_target_name" value="" />
+										</template_reference>
+										<group name="attachment_flags">
+											<bool name="join_parent_squad" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="not_snappable" value="False" />
+											<bool name="receive_parent_animations" value="True" overrideParent="True" />
+											<bool name="receive_parent_death" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" overrideParent="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="sim_only" value="False" />
+										</group>
+										<instance_reference name="ebp" value="ebps\races\american\infantry\crew_mortar_dummy_us" overrideParent="True" />
+									</template_reference>
+									<bool name="invulnerable" value="True" />
+									<string name="name" value="loader" overrideParent="True" />
+									<string name="parent_inventory_slot" value="hard_point_0" overrideParent="True" />
+									<string name="setup_marker_override" value="loc_loader" overrideParent="True" />
+									<bool name="spawn_crew_on_create" value="True" overrideParent="True" />
+									<template_reference name="weapon_override" value="" overrideParent="True">
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="572495658" List.ListAction="Append">
+				<float name="medic_pop" value="0" />
+				<float name="personnel_pop" value="1" overrideParent="True" />
+				<enum_table name="upkeep_per_pop_per_minute_override">
+					<float name="action" value="0" />
+					<float name="command" value="0" />
+					<float name="popcap" value="0" />
+					<float name="fuel" value="0" />
+					<float name="munition" value="0" />
+					<float name="manpower" value="1" overrideParent="True" />
+					<float name="requisition" value="0" />
+					<float name="ultimate" value="0" />
+					<float name="ability_resource_1" value="0" />
+					<float name="ability_resource_2" value="0" />
+				</enum_table>
+				<float name="vehicle_pop" value="0" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="1841182" />
+		<instance_reference name="parent_pbg" value="ebps\races\american\buildings\defensive\fighting_position_us" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions" removedIds="1334204515, 532610472, -810155316, 1683235394">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="477439852" List.ParentItemID="477439852">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\american\buildings\mortar_pit_us" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="1022558304" List.ParentItemID="1022558304">
+				<float name="death_seconds" value="1" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_object_ext" List.ItemID="-1858241513" List.ParentItemID="-1858241513">
+				<group name="shot_collision">
+					<enum_table name="pass_through_projectile">
+						<bool name="tp_vehicle_collide" value="True" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="-1405650294" List.ParentItemID="-1405650294">
+				<list name="unit_type_list" removedIds="2063553424">
+					<enum name="unit_type" value="cover_object" List.ItemID="-1688496512" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="1807718866" List.ParentItemID="1807718866">
+				<group name="time_cost">
+					<float name="time_seconds" value="20" overrideParent="True" />
+					<enum_table name="cost">
+						<float name="manpower" value="150" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="1605294826" List.ParentItemID="1605294826">
+				<locstring name="help_text" value="0" overrideParent="True" />
+				<locstring name="screen_name" value="11183954" overrideParent="True" />
+				<locstring name="brief_text" value="11235524" overrideParent="True" />
+				<locstring name="extra_text" value="11235482" overrideParent="True" />
+				<file name="icon_name" value="races\american\buildings\mortar_pit_us" overrideParent="True" />
+				<file name="symbol_icon_name" value="races\common\symbols\mortar_emplacement" overrideParent="True" />
+				<enum name="selection_method" value="obb" overrideParent="True" />
+				<file name="portrait_name" value="" overrideParent="True" />
+				<template_reference name="extra_text_formatter" value="" overrideParent="True">
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_apply_ext" List.ItemID="-519789807" List.ParentItemID="-519789807">
+				<list name="action_state_trees" removedIds="1329239295">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\upgrade_ext" List.ItemID="1109552015" List.ParentItemID="1109552015">
+				<list name="standard_upgrades" removedIds="2041924938, 853726893">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1564017753" List.ParentItemID="-1564017753">
+				<float name="construction_transition_time" value="1.36666" overrideParent="True" />
+				<instance_reference name="on_construction_squad" value="sbps\races\american\emplacements\mortar_pit_81mm_us" overrideParent="True" />
+				<instance_reference name="ui_range" value="ui_reticule\ability_range_default" overrideParent="True" />
+				<float name="ui_range_radius" value="0" overrideParent="True" />
+				<bool name="squad_ignore_pathfinding" value="True" overrideParent="True" />
+				<bool name="construction_site_erase_inactive" value="False" overrideParent="True" />
+				<instance_reference name="placement_weapon" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\interactive_object_ext" List.ItemID="1048979783" List.ParentItemID="1048979783">
+				<list name="type_list">
+					<group name="type" List.ItemID="870338848" List.ParentItemID="870338848">
+						<template_reference name="node_list_option" value="options\none" overrideParent="True">
+						</template_reference>
+					</group>
+					<group name="type" List.ItemID="1687093406" List.ParentItemID="1687093406">
+						<template_reference name="node_list_option" value="options\ebpextensions\interactive\node_list_option">
+							<list name="nodes" removedIds="-311258513, 1580280472, -286664001, 2131340931, -465908854, 1471778187, -460452047, 1227959383">
+							</list>
+						</template_reference>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="-1172505503" List.ParentItemID="-1172505503">
+				<group name="speech_parameters">
+					<string name="unit_code" value="" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-134938607" List.ParentItemID="-134938607">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="5071872" List.ListAction="Append">
+						<float name="parent_hardpoint" value="-1" />
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="1547566071">
+								<group name="heading">
+									<float name="x" value="0" />
+									<float name="y" value="0" />
+									<float name="z" value="1" />
+								</group>
+								<float name="length" value="0" />
+								<group name="origin">
+									<float name="x" value="0" />
+									<float name="y" value="0.5" />
+									<float name="z" value="0" />
+								</group>
+								<enum name="type" value="default" />
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\american\weapons\explosive_weapons\mortar\w_81mm_mortar_pit_us" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="False" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+						<bool name="receives_attack_commands" value="True" />
+						<string name="base_marker" value="loc_attachment_01" />
+						<list name="preferred_inventory_item_categories">
+						</list>
+						<list name="firing_offset_markers">
+						</list>
+						<string name="offhand_marker" value="" />
+						<bool name="initialize_weapons_on_creation" value="True" />
+					</group>
+					<group name="hardpoint" List.ItemID="-1055060858" List.ListAction="Append">
+						<float name="parent_hardpoint" value="1" />
+						<list name="weapon_table">
+						</list>
+						<bool name="receives_attack_commands" value="False" />
+						<string name="base_marker" value="" />
+						<list name="preferred_inventory_item_categories">
+						</list>
+						<list name="firing_offset_markers">
+						</list>
+						<string name="offhand_marker" value="" />
+						<bool name="initialize_weapons_on_creation" value="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\modifier_apply_ext" List.ItemID="-163029113" List.ListAction="Append">
+				<list name="modifiers">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="1348414148" List.ListAction="Append">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="1936959135">
+						<instance_reference name="ext_key" value="" />
+						<group name="info">
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<list name="role_list">
+								<group name="role" List.ItemID="582317729">
+									<instance_reference name="animation_role" value="animation_role\soldier\mortar_variants\us_mortar_gunner" />
+									<bool name="can_ragdoll" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<enum name="game_object_attachment_type" value="scenegraph" />
+											<string name="marker_name_parent" value="" />
+											<string name="parent_rigidbody_target_name" value="" />
+										</template_reference>
+										<group name="attachment_flags">
+											<bool name="join_parent_squad" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="not_snappable" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="sim_only" value="False" />
+										</group>
+										<instance_reference name="ebp" value="ebps\races\american\infantry\crew_mortar_dummy_us" />
+									</template_reference>
+									<bool name="invulnerable" value="True" />
+									<string name="name" value="gunner" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<string name="setup_marker_override" value="loc_gunner" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<enum name="type" value="default" />
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<enum name="game_object_attachment_type" value="scenegraph" />
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+													</template_reference>
+													<group name="attachment_flags">
+														<bool name="join_parent_squad" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="not_snappable" value="False" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="sim_only" value="False" />
+													</group>
+													<instance_reference name="ebp" value="" />
+												</template_reference>
+											</template_reference>
+										</group>
+									</template_reference>
+								</group>
+								<group name="role" List.ItemID="-1488229664">
+									<instance_reference name="animation_role" value="animation_role\soldier\mortar_variants\us_mortar_loader" />
+									<bool name="can_ragdoll" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<enum name="game_object_attachment_type" value="scenegraph" />
+											<string name="marker_name_parent" value="loc_loader" />
+											<string name="parent_rigidbody_target_name" value="" />
+										</template_reference>
+										<group name="attachment_flags">
+											<bool name="join_parent_squad" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="not_snappable" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="sim_only" value="False" />
+										</group>
+										<instance_reference name="ebp" value="ebps\races\american\infantry\crew_mortar_dummy_us" />
+									</template_reference>
+									<bool name="invulnerable" value="True" />
+									<string name="name" value="loader" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<string name="setup_marker_override" value="loc_loader" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="weapon_override" value="">
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="1841182" />
+		<instance_reference name="parent_pbg" value="ebps\races\american\buildings\defensive\fighting_position_us" />
+	</variant>
+</instance>

@@ -1,0 +1,658 @@
+<instance version="5" description="" template="sbps">
+	<variant name="default">
+		<list name="extensions" removedIds="1959173547, -684080850">
+			<template_reference name="squadexts" value="sbpextensions\squad_capture_strategic_point_ext" List.ItemID="2104481947" List.ParentItemID="2104481947">
+				<float name="capture_rate_multiplier" value="1" overrideParent="True" />
+				<float name="revert_rate_multiplier" value="1" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_formation_ext" List.ItemID="27631006" List.ParentItemID="27631006">
+				<group name="squad_distribution_table">
+					<group name="04_soldiers">
+						<float name="units_in_core" value="2" overrideParent="True" />
+						<float name="units_in_left_flank" value="1" overrideParent="True" />
+						<float name="units_in_right_flank" value="1" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="05_soldiers">
+						<float name="units_in_core" value="5" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="06_soldiers">
+						<float name="units_in_core" value="6" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="07_soldiers">
+						<float name="units_in_core" value="7" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+					</group>
+					<group name="08_soldiers">
+						<float name="units_in_core" value="8" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="09_soldiers">
+						<float name="units_in_core" value="9" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+					</group>
+					<group name="10_soldiers">
+						<float name="units_in_core" value="10" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="02_soldiers">
+						<float name="units_in_core" value="1" overrideParent="True" />
+						<float name="units_in_scout" value="1" overrideParent="True" />
+					</group>
+					<group name="03_soldiers">
+						<float name="units_in_core" value="1" overrideParent="True" />
+						<float name="units_in_left_flank" value="1" overrideParent="True" />
+						<float name="units_in_right_flank" value="1" overrideParent="True" />
+					</group>
+				</group>
+				<enum_table name="cover_formation_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_heavy_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_light_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_trench_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+				</enum_table>
+				<enum_table name="moving_cover_formation_override_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_heavy_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_light_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_trench_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="-853202734" List.ParentItemID="-853202734">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="-791374396" List.ParentItemID="-791374396">
+						<float name="num" value="1" overrideParent="True" />
+						<instance_reference name="type" value="ebps\races\german\infantry\coastal_officer_ger" overrideParent="True" />
+					</group>
+					<group name="loadout_data" List.ItemID="-309684069" List.ListAction="Append">
+						<float name="num" value="3" overrideParent="True" />
+						<instance_reference name="type" value="ebps\races\german\infantry\coastal_bodyguard_ger" overrideParent="True" />
+						<list name="unit_attachments">
+						</list>
+						<bool name="is_default_unit" value="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1687884963" List.ParentItemID="1687884963">
+				<enum_table name="upkeep_per_pop_per_minute_override">
+					<float name="manpower" value="1" overrideParent="True" />
+				</enum_table>
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_reinforce_ext" List.ItemID="1352158748" List.ParentItemID="1352158748">
+				<group name="time_cost_percentage">
+					<float name="cost_percentage" value="0.434" overrideParent="True" />
+					<float name="time_percentage" value="1" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_requirement_ext" List.ItemID="117829828" List.ParentItemID="117829828">
+				<list name="requirement_table">
+					<template_reference name="required" value="requirements\required_squad" List.ItemID="752313989" List.ListAction="Append">
+						<enum name="reason" value="usage" />
+						<locstring name="ui_name" value="0" />
+						<float name="max_squad_cap" value="1" />
+						<instance_reference name="squad_name" value="sbps\races\american\infantry\captain_us" />
+						<group name="include_pbg_parenting">
+							<bool name="include_child_pbgs" value="False" />
+							<bool name="include_parent_pbgs" value="False" />
+						</group>
+					</template_reference>
+					<template_reference name="required" value="requirements\required_any_in_list" List.ItemID="-106044390" List.ListAction="Append">
+						<enum name="reason" value="usage_and_display" />
+						<locstring name="ui_name" value="0" />
+						<list name="requirements">
+							<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="684287414">
+								<enum name="reason" value="usage_and_display" />
+								<locstring name="ui_name" value="0" />
+								<bool name="is_present" value="True" />
+								<int name="max_completed" value="100" />
+								<int name="min_completed" value="1" />
+								<instance_reference name="upgrade_name" value="upgrade\american\research\infantry_support_center_us" />
+								<bool name="include_completed" value="True" />
+								<bool name="include_queued" value="False" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_any_in_list" List.ItemID="-913194825">
+								<enum name="reason" value="usage_and_display" />
+								<locstring name="ui_name" value="0" />
+								<list name="requirements">
+									<template_reference name="requirement" value="requirements\required_all_in_list" List.ItemID="-1089119499">
+										<enum name="reason" value="usage_and_display" />
+										<locstring name="ui_name" value="0" />
+										<list name="requirements">
+											<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="-813974895">
+												<enum name="reason" value="usage_and_display" />
+												<locstring name="ui_name" value="0" />
+												<bool name="is_present" value="True" />
+												<int name="max_completed" value="100" />
+												<int name="min_completed" value="1" />
+												<instance_reference name="upgrade_name" value="upgrade\american\campaign\company\airborne\airborne_company_us" />
+												<bool name="include_completed" value="True" />
+												<bool name="include_queued" value="False" />
+												<group name="include_pbg_parenting">
+													<bool name="include_child_pbgs" value="False" />
+													<bool name="include_parent_pbgs" value="False" />
+												</group>
+											</template_reference>
+											<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="1300509163">
+												<enum name="reason" value="usage_and_display" />
+												<locstring name="ui_name" value="0" />
+												<bool name="is_present" value="True" />
+												<int name="max_completed" value="100" />
+												<int name="min_completed" value="1" />
+												<instance_reference name="upgrade_name" value="upgrade\american\campaign\company\airborne\unit_unlocks\hq\c_airborne_captain_unlock_us" />
+												<bool name="include_completed" value="True" />
+												<bool name="include_queued" value="False" />
+												<group name="include_pbg_parenting">
+													<bool name="include_child_pbgs" value="False" />
+													<bool name="include_parent_pbgs" value="False" />
+												</group>
+											</template_reference>
+										</list>
+									</template_reference>
+									<template_reference name="requirement" value="requirements\required_all_in_list" List.ItemID="1382970890">
+										<enum name="reason" value="usage_and_display" />
+										<locstring name="ui_name" value="0" />
+										<list name="requirements">
+											<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="1764480067">
+												<enum name="reason" value="usage_and_display" />
+												<locstring name="ui_name" value="0" />
+												<bool name="is_present" value="True" />
+												<int name="max_completed" value="100" />
+												<int name="min_completed" value="1" />
+												<instance_reference name="upgrade_name" value="upgrade\american\campaign\company\armoured\c_armoured_company_us" />
+												<bool name="include_completed" value="True" />
+												<bool name="include_queued" value="False" />
+												<group name="include_pbg_parenting">
+													<bool name="include_child_pbgs" value="False" />
+													<bool name="include_parent_pbgs" value="False" />
+												</group>
+											</template_reference>
+											<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="-180414890">
+												<enum name="reason" value="usage_and_display" />
+												<locstring name="ui_name" value="0" />
+												<bool name="is_present" value="True" />
+												<int name="max_completed" value="100" />
+												<int name="min_completed" value="1" />
+												<instance_reference name="upgrade_name" value="upgrade\american\campaign\company\armoured\unit_unlocks\hq\c_armoured_captain_unlock_us" />
+												<bool name="include_completed" value="True" />
+												<bool name="include_queued" value="False" />
+												<group name="include_pbg_parenting">
+													<bool name="include_child_pbgs" value="False" />
+													<bool name="include_parent_pbgs" value="False" />
+												</group>
+											</template_reference>
+										</list>
+									</template_reference>
+								</list>
+							</template_reference>
+						</list>
+					</template_reference>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ui_ext" List.ItemID="-1879462299" List.ParentItemID="-1879462299">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-1582085622" List.ParentItemID="-1582085622">
+						<group name="info">
+							<file name="icon_name" value="races\german\infantry\artillery_officer_wicd" overrideParent="True" />
+							<string name="selection_group" value="captain_us" overrideParent="True" />
+							<file name="portrait_name" value="races\german\infantry\artillery_officer_wicd_portrait" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\german\symbols\artilleryofficer_wicd_dec" overrideParent="True" />
+							<locstring name="help_text" value="11265171" overrideParent="True" />
+							<locstring name="screen_name" value="11254007" overrideParent="True" />
+							<locstring name="brief_text" value="11266254" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_veterancy_ext" List.ItemID="-1475839438" List.ParentItemID="-1475839438">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-2047223751" List.ParentItemID="-2047223751">
+						<group name="info">
+							<list name="veterancy_rank_info">
+								<group name="veterancy_rank" List.ItemID="-789419873" List.ParentItemID="-789419873">
+									<float name="veterancy_value" value="800" overrideParent="True" />
+									<locstring name="screen_name" value="11153313" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11265944" />
+										<list name="formatter_arguments">
+											<locstring name="locstring_value" value="11266000" overrideParent="True" List.ItemID="-1414158140" />
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="-669243633" />
+											<locstring name="locstring_value" value="11265368" overrideParent="True" List.ItemID="898984577" />
+										</list>
+									</template_reference>
+								</group>
+								<group name="veterancy_rank" List.ItemID="2000513804" List.ParentItemID="2000513804">
+									<float name="veterancy_value" value="2400" overrideParent="True" />
+									<locstring name="screen_name" value="11153314" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11266132" overrideParent="True" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="999855021" />
+											<locstring name="locstring_value" value="11264548" overrideParent="True" List.ItemID="-1359983385" />
+											<int name="int_value" value="10" overrideParent="True" List.ItemID="1848545022" />
+											<locstring name="locstring_value" value="11265381" overrideParent="True" List.ItemID="-2107820563" />
+											<locstring name="locstring_value" value="11266133" overrideParent="True" List.ItemID="-732964748" />
+										</list>
+									</template_reference>
+								</group>
+								<group name="veterancy_rank" List.ItemID="1358881750" List.ParentItemID="1358881750">
+									<float name="veterancy_value" value="4800" overrideParent="True" />
+									<locstring name="screen_name" value="11153315" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11266140" overrideParent="True" />
+										<list name="formatter_arguments" overrideParent="True">
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="-1512674006" />
+											<locstring name="locstring_value" value="11266094" overrideParent="True" List.ItemID="-912218130" />
+											<float name="float_value" value="7.5" overrideParent="True" List.ItemID="673246099" />
+											<locstring name="locstring_value" value="11266134" overrideParent="True" List.ItemID="-734999122" />
+											<locstring name="locstring_value" value="11266133" overrideParent="True" List.ItemID="-223588435" />
+										</list>
+									</template_reference>
+								</group>
+							</list>
+							<bool name="can_receive_shared_veterancy" value="True" overrideParent="True" />
+							<enum name="shared_veterancy_type" value="vet_support_vehicle" comment="This is whether the unit RECEIVES shared veterancy from squads with squad_shared_veterancy_ext. In general, any squad that can fight should have no_sharing." overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_type_ext" List.ItemID="-828273829" List.ParentItemID="-828273829">
+				<list name="squad_type_list">
+					<enum name="squad_type" value="infantry_support" List.ItemID="-2130825055" List.ListAction="Append" />
+					<enum name="squad_type" value="infantry_anti_infantry" List.ItemID="92040547" List.ListAction="Append" />
+					<enum name="squad_type" value="infanterie_kompanie" List.ItemID="-744211518" List.ListAction="Append" />
+				</list>
+				<list name="squad_race_type_list" removedIds="-196014147">
+					<instance_reference name="squad_race_type" value="racebps\germans" overrideParent="True" List.ItemID="1592849934" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_speech_ext" List.ItemID="-1495675653" List.ParentItemID="-1495675653">
+				<string name="squad_speaker_code" value="ita_officer" overrideParent="True" />
+				<group name="squad_speech_parameters">
+					<string name="squad_name_code" value="officer" overrideParent="True" />
+					<string name="squad_unit_code" value="captain_us" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_inventory_ext" List.ItemID="1456194728" List.ParentItemID="1456194728">
+				<enum_table name="category_capacity">
+					<int name="upgrade" value="5" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ability_ext" List.ItemID="-427816430" List.ParentItemID="-427816430">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\dev\vault_movement" List.ItemID="24591746" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\german\infantry\coastal_officer_sector_supervise_ger" List.ItemID="805089468" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\common\veterancy\vehicle\common_shared_veterancy_dummy_parent" List.ItemID="-1876282356" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\german\infantry\coastal_officer_artillery_overwatch_ger" overrideParent="True" List.ItemID="-1536935868" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\german\infantry\coastal_officer_inspire_ger" List.ItemID="-1410901823" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\german\infantry\coastal_officer_supervise_targeted_ger" overrideParent="True" List.ItemID="-1675470530" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\german\infantry\coastal_officer_artillery_overwatch_veteran_ger" List.ItemID="799827615" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\german\infantry\coastal_officer_sector_supervise_vet2_ger" List.ItemID="-1238911402" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\german\infantry\coastal_officer_sector_supervise_vet3_ger" List.ItemID="-328127486" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="1709067478" List.ParentItemID="1709067478">
+				<int name="importance" value="10" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_shared_veterancy_ext" List.ItemID="1336089631" List.ParentItemID="1336089631">
+				<enum name="shared_veterancy_type" value="vet_support_vehicle" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2134970" />
+		<instance_reference name="parent_pbg" value="sbps\races\common\parent\infantry_parent" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions" removedIds="1959173547, -684080850">
+			<template_reference name="squadexts" value="sbpextensions\squad_capture_strategic_point_ext" List.ItemID="2104481947" List.ParentItemID="2104481947">
+				<float name="capture_rate_multiplier" value="1" overrideParent="True" />
+				<float name="revert_rate_multiplier" value="1" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_formation_ext" List.ItemID="27631006" List.ParentItemID="27631006">
+				<group name="squad_distribution_table">
+					<group name="04_soldiers">
+						<float name="units_in_core" value="2" overrideParent="True" />
+						<float name="units_in_left_flank" value="1" overrideParent="True" />
+						<float name="units_in_right_flank" value="1" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="05_soldiers">
+						<float name="units_in_core" value="5" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="06_soldiers">
+						<float name="units_in_core" value="6" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="07_soldiers">
+						<float name="units_in_core" value="7" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+					</group>
+					<group name="08_soldiers">
+						<float name="units_in_core" value="8" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="09_soldiers">
+						<float name="units_in_core" value="9" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+					</group>
+					<group name="10_soldiers">
+						<float name="units_in_core" value="10" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="02_soldiers">
+						<float name="units_in_core" value="1" overrideParent="True" />
+						<float name="units_in_scout" value="1" overrideParent="True" />
+					</group>
+					<group name="03_soldiers">
+						<float name="units_in_core" value="1" overrideParent="True" />
+						<float name="units_in_left_flank" value="1" overrideParent="True" />
+						<float name="units_in_right_flank" value="1" overrideParent="True" />
+					</group>
+				</group>
+				<enum_table name="cover_formation_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_heavy_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_light_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_trench_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+				</enum_table>
+				<enum_table name="moving_cover_formation_override_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_heavy_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_light_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_trench_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\diamond4man" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="-853202734" List.ParentItemID="-853202734">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="-791374396" List.ParentItemID="-791374396">
+						<float name="num" value="3" overrideParent="True" />
+						<instance_reference name="type" value="ebps\races\american\infantry\rifleman_captain_us" overrideParent="True" />
+					</group>
+					<group name="loadout_data" List.ItemID="965551236" List.ListAction="Append">
+						<float name="num" value="1" />
+						<instance_reference name="type" value="ebps\races\american\infantry\captain_us" />
+						<list name="unit_attachments">
+						</list>
+						<bool name="is_default_unit" value="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1687884963" List.ParentItemID="1687884963">
+				<enum_table name="upkeep_per_pop_per_minute_override">
+					<float name="manpower" value="1.25" overrideParent="True" />
+				</enum_table>
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_reinforce_ext" List.ItemID="1352158748" List.ParentItemID="1352158748">
+				<group name="time_cost_percentage">
+					<float name="cost_percentage" value="0.41666" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_requirement_ext" List.ItemID="117829828" List.ParentItemID="117829828">
+				<list name="requirement_table">
+					<template_reference name="required" value="requirements\required_squad" List.ItemID="-1503427321" List.ListAction="Append">
+						<enum name="reason" value="usage" />
+						<locstring name="ui_name" value="0" />
+						<float name="max_squad_cap" value="1" />
+						<instance_reference name="squad_name" value="sbps\races\american\infantry\captain_us" />
+						<group name="include_pbg_parenting">
+							<bool name="include_child_pbgs" value="False" />
+							<bool name="include_parent_pbgs" value="False" />
+						</group>
+					</template_reference>
+					<template_reference name="required" value="requirements\required_any_in_list" List.ItemID="-1572402112" List.ListAction="Append">
+						<enum name="reason" value="usage_and_display" />
+						<locstring name="ui_name" value="0" />
+						<list name="requirements">
+							<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="1289173720">
+								<enum name="reason" value="usage_and_display" />
+								<locstring name="ui_name" value="0" />
+								<bool name="is_present" value="True" />
+								<int name="max_completed" value="100" />
+								<int name="min_completed" value="1" />
+								<instance_reference name="upgrade_name" value="upgrade\american\research\infantry_support_center_us" />
+								<bool name="include_completed" value="True" />
+								<bool name="include_queued" value="False" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_any_in_list" List.ItemID="-1578745091">
+								<enum name="reason" value="usage_and_display" />
+								<locstring name="ui_name" value="0" />
+								<list name="requirements">
+									<template_reference name="requirement" value="requirements\required_all_in_list" List.ItemID="-1240813475">
+										<enum name="reason" value="usage_and_display" />
+										<locstring name="ui_name" value="0" />
+										<list name="requirements">
+											<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="-450018842">
+												<enum name="reason" value="usage_and_display" />
+												<locstring name="ui_name" value="0" />
+												<bool name="is_present" value="True" />
+												<int name="max_completed" value="100" />
+												<int name="min_completed" value="1" />
+												<instance_reference name="upgrade_name" value="upgrade\american\campaign\company\airborne\airborne_company_us" />
+												<bool name="include_completed" value="True" />
+												<bool name="include_queued" value="False" />
+												<group name="include_pbg_parenting">
+													<bool name="include_child_pbgs" value="False" />
+													<bool name="include_parent_pbgs" value="False" />
+												</group>
+											</template_reference>
+											<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="1841446698">
+												<enum name="reason" value="usage_and_display" />
+												<locstring name="ui_name" value="0" />
+												<bool name="is_present" value="True" />
+												<int name="max_completed" value="100" />
+												<int name="min_completed" value="1" />
+												<instance_reference name="upgrade_name" value="upgrade\american\campaign\company\airborne\unit_unlocks\hq\c_airborne_captain_unlock_us" />
+												<bool name="include_completed" value="True" />
+												<bool name="include_queued" value="False" />
+												<group name="include_pbg_parenting">
+													<bool name="include_child_pbgs" value="False" />
+													<bool name="include_parent_pbgs" value="False" />
+												</group>
+											</template_reference>
+										</list>
+									</template_reference>
+									<template_reference name="requirement" value="requirements\required_all_in_list" List.ItemID="611781227">
+										<enum name="reason" value="usage_and_display" />
+										<locstring name="ui_name" value="0" />
+										<list name="requirements">
+											<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="-807425996">
+												<enum name="reason" value="usage_and_display" />
+												<locstring name="ui_name" value="0" />
+												<bool name="is_present" value="True" />
+												<int name="max_completed" value="100" />
+												<int name="min_completed" value="1" />
+												<instance_reference name="upgrade_name" value="upgrade\american\campaign\company\armoured\c_armoured_company_us" />
+												<bool name="include_completed" value="True" />
+												<bool name="include_queued" value="False" />
+												<group name="include_pbg_parenting">
+													<bool name="include_child_pbgs" value="False" />
+													<bool name="include_parent_pbgs" value="False" />
+												</group>
+											</template_reference>
+											<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="1511290842">
+												<enum name="reason" value="usage_and_display" />
+												<locstring name="ui_name" value="0" />
+												<bool name="is_present" value="True" />
+												<int name="max_completed" value="100" />
+												<int name="min_completed" value="1" />
+												<instance_reference name="upgrade_name" value="upgrade\american\campaign\company\armoured\unit_unlocks\hq\c_armoured_captain_unlock_us" />
+												<bool name="include_completed" value="True" />
+												<bool name="include_queued" value="False" />
+												<group name="include_pbg_parenting">
+													<bool name="include_child_pbgs" value="False" />
+													<bool name="include_parent_pbgs" value="False" />
+												</group>
+											</template_reference>
+										</list>
+									</template_reference>
+								</list>
+							</template_reference>
+						</list>
+					</template_reference>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ui_ext" List.ItemID="-1879462299" List.ParentItemID="-1879462299">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-1582085622" List.ParentItemID="-1582085622">
+						<group name="info">
+							<file name="icon_name" value="races\german\infantry\artillery_officer_wicd" overrideParent="True" />
+							<string name="selection_group" value="captain_us" overrideParent="True" />
+							<file name="portrait_name" value="races\american\infantry\captain_us_portrait" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\german\symbols\artilleryofficer_wicd_dec" overrideParent="True" />
+							<locstring name="help_text" value="11158763" overrideParent="True" />
+							<locstring name="brief_text" value="11254008" overrideParent="True" />
+							<locstring name="extra_help_text" value="11259013" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_veterancy_ext" List.ItemID="-1475839438" List.ParentItemID="-1475839438">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-2047223751" List.ParentItemID="-2047223751">
+						<group name="info">
+							<list name="veterancy_rank_info">
+								<group name="veterancy_rank" List.ItemID="-789419873" List.ParentItemID="-789419873">
+									<float name="veterancy_value" value="800" overrideParent="True" />
+									<locstring name="screen_name" value="11153313" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11265944" />
+										<list name="formatter_arguments">
+											<locstring name="locstring_value" value="11266000" overrideParent="True" List.ItemID="352357288" />
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="91516700" />
+											<locstring name="locstring_value" value="11265368" overrideParent="True" List.ItemID="435004759" />
+										</list>
+									</template_reference>
+								</group>
+								<group name="veterancy_rank" List.ItemID="2000513804" List.ParentItemID="2000513804">
+									<float name="veterancy_value" value="2400" overrideParent="True" />
+									<locstring name="screen_name" value="11153314" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11266132" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="-1798588944" />
+											<locstring name="locstring_value" value="11264548" overrideParent="True" List.ItemID="1211466916" />
+											<int name="int_value" value="10" overrideParent="True" List.ItemID="-721783792" />
+											<locstring name="locstring_value" value="11265381" overrideParent="True" List.ItemID="-982343700" />
+											<locstring name="locstring_value" value="11266133" overrideParent="True" List.ItemID="1865842880" />
+										</list>
+									</template_reference>
+								</group>
+								<group name="veterancy_rank" List.ItemID="1358881750" List.ParentItemID="1358881750">
+									<float name="veterancy_value" value="4800" overrideParent="True" />
+									<locstring name="screen_name" value="11153315" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11266140" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="614909155" />
+											<locstring name="locstring_value" value="11266094" overrideParent="True" List.ItemID="1404902372" />
+											<float name="float_value" value="7.5" overrideParent="True" List.ItemID="-548128240" />
+											<locstring name="locstring_value" value="11266134" overrideParent="True" List.ItemID="1651027654" />
+											<locstring name="locstring_value" value="11266133" overrideParent="True" List.ItemID="-736232261" />
+										</list>
+									</template_reference>
+								</group>
+							</list>
+							<bool name="can_receive_shared_veterancy" value="True" overrideParent="True" />
+							<enum name="shared_veterancy_type" value="vet_support_vehicle" comment="This is whether the unit RECEIVES shared veterancy from squads with squad_shared_veterancy_ext. In general, any squad that can fight should have no_sharing." overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_type_ext" List.ItemID="-828273829" List.ParentItemID="-828273829">
+				<list name="squad_type_list">
+					<enum name="squad_type" value="infantry_support" List.ItemID="-1995504141" List.ListAction="Append" />
+					<enum name="squad_type" value="infantry_anti_infantry" List.ItemID="1772855933" List.ListAction="Append" />
+				</list>
+				<list name="squad_race_type_list" removedIds="-196014147">
+					<instance_reference name="squad_race_type" value="racebps\germans" overrideParent="True" List.ItemID="1073257993" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_speech_ext" List.ItemID="-1495675653" List.ParentItemID="-1495675653">
+				<string name="squad_speaker_code" value="ita_officer" overrideParent="True" />
+				<group name="squad_speech_parameters">
+					<string name="squad_name_code" value="officer" overrideParent="True" />
+					<string name="squad_unit_code" value="captain_us" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_inventory_ext" List.ItemID="1456194728" List.ParentItemID="1456194728">
+				<enum_table name="category_capacity">
+					<int name="upgrade" value="5" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ability_ext" List.ItemID="-427816430" List.ParentItemID="-427816430">
+				<list name="abilities" overrideParent="True">
+					<instance_reference name="ability" value="abilities\dev\vault_movement" List.ItemID="-1940082151" />
+					<instance_reference name="ability" value="abilities\races\german\infantry\coastal_officer_sector_supervise_ger" List.ItemID="-2077251883" />
+					<instance_reference name="ability" value="abilities\races\common\veterancy\vehicle\common_shared_veterancy_dummy_parent" List.ItemID="-1178231439" />
+					<instance_reference name="ability" value="abilities\races\german\infantry\coastal_officer_artillery_overwatch_ger" overrideParent="True" List.ItemID="1758432398" />
+					<instance_reference name="ability" value="abilities\races\german\infantry\coastal_officer_inspire_ger" List.ItemID="1794379110" />
+					<instance_reference name="ability" value="abilities\races\german\infantry\coastal_officer_supervise_targeted_ger" overrideParent="True" List.ItemID="-1304616598" />
+					<instance_reference name="ability" value="abilities\races\german\infantry\coastal_officer_artillery_overwatch_veteran_ger" List.ItemID="-226124927" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="1709067478" List.ParentItemID="1709067478">
+				<int name="importance" value="10" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_shared_veterancy_ext" List.ItemID="1336089631" List.ParentItemID="1336089631">
+				<enum name="shared_veterancy_type" value="vet_support_vehicle" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2134970" />
+		<instance_reference name="parent_pbg" value="sbps\races\common\parent\infantry_parent" />
+	</variant>
+</instance>

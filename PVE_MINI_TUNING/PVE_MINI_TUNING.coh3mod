@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mod xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/Essence.Editor.Modding">
+	<DataGenericPath>assets</DataGenericPath>
+	<DataIntermediatePath>cache</DataIntermediatePath>
+	<ID>6d2c757d-3a31-4c30-8483-17fc666b40d9</ID>
+	<LocDBPath>locdb\PVE_MINI_TUNING.locdb</LocDBPath>
+	<Type>Extension</Type>
+</Mod>

@@ -1,0 +1,352 @@
+<instance version="5" description="" template="sbps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_ability_ext" List.ItemID="-608346902" List.ParentItemID="-608346902">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\british\infantry\plunging_fire_uk" List.ItemID="-112692713" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\british\team_weapons\reload_vickers_uk" List.ItemID="-1967566120" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\german\infantry\camouflage_in_cover_hmg_ger" List.ItemID="-418886465" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_formation_ext" List.ItemID="914293101" List.ParentItemID="914293101">
+				<enum_table name="moving_cover_formation_override_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\road_column" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\road_column" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\road_column" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\road_column" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\road_column" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\road_column" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\road_column" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="-2108546035" List.ParentItemID="-2108546035">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="-177224498" List.ParentItemID="-177224498">
+						<instance_reference name="type" value="ebps\races\british_africa\weapons\small_arms\machine_guns\heavy_machine_gun\w_vickers_hmg_africa_uk" overrideParent="True" />
+					</group>
+					<group name="loadout_data" List.ItemID="-434383900" List.ParentItemID="-434383900">
+						<instance_reference name="type" value="ebps\races\british_africa\infantry\crew_hmg_africa_uk" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_requirement_ext" List.ItemID="-555692823" List.ParentItemID="-555692823">
+				<list name="requirement_table">
+					<template_reference name="required" value="requirements\required_any_in_list" List.ItemID="27856125" List.ListAction="Append">
+						<enum name="reason" value="usage" />
+						<locstring name="ui_name" value="0" />
+						<list name="requirements">
+							<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="319427963">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<bool name="is_present" value="False" />
+								<int name="max_completed" value="100" />
+								<int name="min_completed" value="1" />
+								<instance_reference name="upgrade_name" value="upgrade\british\campaign\company\indian_artillery\c_indian_artillery_company_uk" />
+								<bool name="include_completed" value="True" />
+								<bool name="include_queued" value="False" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_all_in_list" List.ItemID="2135472483">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<list name="requirements">
+									<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="-1982645538">
+										<enum name="reason" value="usage" />
+										<locstring name="ui_name" value="0" />
+										<bool name="is_present" value="True" />
+										<int name="max_completed" value="100" />
+										<int name="min_completed" value="1" />
+										<instance_reference name="upgrade_name" value="upgrade\british\campaign\company\indian_artillery\c_indian_artillery_company_uk" />
+										<bool name="include_completed" value="True" />
+										<bool name="include_queued" value="False" />
+										<group name="include_pbg_parenting">
+											<bool name="include_child_pbgs" value="False" />
+											<bool name="include_parent_pbgs" value="False" />
+										</group>
+									</template_reference>
+									<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="-1757247111">
+										<enum name="reason" value="usage" />
+										<locstring name="ui_name" value="0" />
+										<bool name="is_present" value="True" />
+										<int name="max_completed" value="100" />
+										<int name="min_completed" value="1" />
+										<instance_reference name="upgrade_name" value="upgrade\british\campaign\company\indian_artillery\unit_unlocks\hq\c_artillery_hmg_unit_unlock_uk" />
+										<bool name="include_completed" value="True" />
+										<bool name="include_queued" value="False" />
+										<group name="include_pbg_parenting">
+											<bool name="include_child_pbgs" value="False" />
+											<bool name="include_parent_pbgs" value="False" />
+										</group>
+									</template_reference>
+								</list>
+							</template_reference>
+						</list>
+					</template_reference>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_retreat_ext" List.ItemID="-376083948" List.ParentItemID="-376083948">
+				<list name="retreat_building_types" removedIds="-1582115418">
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ui_ext" List.ItemID="1041615363" List.ParentItemID="1041615363">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="1766758685" List.ParentItemID="1766758685">
+						<group name="info">
+							<file name="icon_name" value="races\british\team_weapons\hmg_vickers_africa_uk" overrideParent="True" />
+							<locstring name="screen_name" value="11180060" overrideParent="True" />
+							<file name="portrait_name" value="races\british\team_weapons\hmg_vickers_africa_uk_portrait" overrideParent="True" />
+							<locstring name="brief_text" value="11266236" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-2084371500" List.ParentItemID="-2084371500">
+						<group name="info">
+							<locstring name="screen_name" value="11180060" overrideParent="True" />
+							<locstring name="brief_text" value="11266236" overrideParent="True" />
+						</group>
+						<instance_reference name="ext_key" value="racebps\americans" overrideParent="True" />
+					</group>
+					<group name="race_data" List.ItemID="-1411227718" List.ParentItemID="-1411227718">
+						<group name="info">
+							<locstring name="screen_name" value="11180060" overrideParent="True" />
+							<locstring name="brief_text" value="11266236" overrideParent="True" />
+							<file name="icon_name" value="races\german\team_weapons\hmg_mg42_ger" overrideParent="True" />
+							<file name="portrait_name" value="races\german\team_weapons\hmg_mg42_ger_portrait" overrideParent="True" />
+						</group>
+						<instance_reference name="ext_key" value="racebps\germans" overrideParent="True" />
+					</group>
+					<group name="race_data" List.ItemID="778826343" List.ParentItemID="778826343">
+						<group name="info">
+							<locstring name="screen_name" value="11180060" overrideParent="True" />
+							<locstring name="brief_text" value="11266236" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_veterancy_ext" List.ItemID="1669096731" List.ParentItemID="1669096731">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="587715524" List.ParentItemID="587715524">
+						<group name="info">
+							<list name="veterancy_rank_info">
+								<group name="veterancy_rank" List.ItemID="-984536679" List.ParentItemID="-984536679">
+									<template_reference name="brief_text_formatter" value="ui_text_formatter">
+										<locstring name="formatter" value="11266324" overrideParent="True" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="-228469624" List.ParentItemID="-228469624" />
+											<int name="int_value" value="10" overrideParent="True" List.ItemID="-1063042657" List.ListAction="Append" />
+											<locstring name="locstring_value" value="11266308" overrideParent="True" List.ItemID="184500467" List.ListAction="Append" />
+										</list>
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_type_ext" List.ItemID="1104171085" List.ParentItemID="1104171085">
+				<list name="squad_type_list">
+					<enum name="squad_type" value="tier2" List.ItemID="1590549846" List.ListAction="Append" />
+				</list>
+				<list name="squad_race_type_list">
+					<instance_reference name="squad_race_type" value="racebps\british_africa" List.ItemID="-1720309135" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_speech_ext" List.ItemID="-79714054" List.ParentItemID="-79714054">
+				<string name="squad_speaker_code" value="uk_weapon_crew_direct" overrideParent="True" />
+				<group name="squad_speech_parameters">
+					<string name="squad_unit_code" value="hmg_vickers_africa_uk" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="-1334780742" List.ParentItemID="-1334780742">
+				<enum name="unit_type" value="" overrideParent="True" />
+				<int name="importance" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-1181029547">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="203611" />
+		<instance_reference name="parent_pbg" value="sbps\races\common\parent\subclasses\archetypes\team_weapon_carried_hmg_parent" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_ability_ext" List.ItemID="-681671103" List.ParentItemID="-681671103">
+				<list name="abilities" removedIds="465478927, 147100917, -28875971, -224813366, 1015380614">
+					<instance_reference name="ability" value="abilities\races\british\infantry\plunging_fire_uk" List.ItemID="-112692713" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\british\team_weapons\reload_vickers_uk" List.ItemID="-1967566120" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_formation_ext" List.ItemID="1946135273" List.ParentItemID="1946135273">
+				<enum_table name="moving_cover_formation_override_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\road_column" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\road_column" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\road_column" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\road_column" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\road_column" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\road_column" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\road_column" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="390452765" List.ParentItemID="390452765">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="1228625395" List.ParentItemID="1228625395">
+						<instance_reference name="type" value="ebps\races\british_africa\weapons\small_arms\machine_guns\heavy_machine_gun\w_vickers_hmg_africa_uk" overrideParent="True" />
+					</group>
+					<group name="loadout_data" List.ItemID="-155713899" List.ParentItemID="-155713899">
+						<instance_reference name="type" value="ebps\races\british_africa\infantry\crew_hmg_africa_uk" overrideParent="True" />
+					</group>
+				</list>
+				<int name="extra_unit_index" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_reinforce_ext" List.ItemID="-1705248366" List.ParentItemID="-1705248366">
+				<group name="ui_info">
+					<locstring name="screen_name" value="0" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_requirement_ext" List.ItemID="-1060140283" List.ParentItemID="-1060140283">
+				<list name="requirement_table">
+					<template_reference name="required" value="requirements\required_any_in_list" List.ItemID="27856125" List.ListAction="Append">
+						<enum name="reason" value="usage" />
+						<locstring name="ui_name" value="0" />
+						<list name="requirements">
+							<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="319427963">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<bool name="is_present" value="False" />
+								<int name="max_completed" value="100" />
+								<int name="min_completed" value="1" />
+								<instance_reference name="upgrade_name" value="upgrade\british\campaign\company\indian_artillery\c_indian_artillery_company_uk" />
+								<bool name="include_completed" value="True" />
+								<bool name="include_queued" value="False" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_all_in_list" List.ItemID="2135472483">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<list name="requirements">
+									<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="-1982645538">
+										<enum name="reason" value="usage" />
+										<locstring name="ui_name" value="0" />
+										<bool name="is_present" value="True" />
+										<int name="max_completed" value="100" />
+										<int name="min_completed" value="1" />
+										<instance_reference name="upgrade_name" value="upgrade\british\campaign\company\indian_artillery\c_indian_artillery_company_uk" />
+										<bool name="include_completed" value="True" />
+										<bool name="include_queued" value="False" />
+										<group name="include_pbg_parenting">
+											<bool name="include_child_pbgs" value="False" />
+											<bool name="include_parent_pbgs" value="False" />
+										</group>
+									</template_reference>
+									<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="-1757247111">
+										<enum name="reason" value="usage" />
+										<locstring name="ui_name" value="0" />
+										<bool name="is_present" value="True" />
+										<int name="max_completed" value="100" />
+										<int name="min_completed" value="1" />
+										<instance_reference name="upgrade_name" value="upgrade\british\campaign\company\indian_artillery\unit_unlocks\hq\c_artillery_hmg_unit_unlock_uk" />
+										<bool name="include_completed" value="True" />
+										<bool name="include_queued" value="False" />
+										<group name="include_pbg_parenting">
+											<bool name="include_child_pbgs" value="False" />
+											<bool name="include_parent_pbgs" value="False" />
+										</group>
+									</template_reference>
+								</list>
+							</template_reference>
+						</list>
+					</template_reference>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_retreat_ext" List.ItemID="-2047028800" List.ParentItemID="-2047028800">
+				<list name="retreat_building_types" removedIds="1461382704">
+					<enum name="unit_type" value="retreat_point" List.ItemID="1657772361" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ui_ext" List.ItemID="1683131104" List.ParentItemID="1683131104">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-450205610" List.ParentItemID="-450205610">
+						<group name="info">
+							<file name="icon_name" value="races\british\team_weapons\hmg_vickers_africa_uk" overrideParent="True" />
+							<locstring name="screen_name" value="11180060" overrideParent="True" />
+							<file name="portrait_name" value="races\british\team_weapons\hmg_vickers_africa_uk_portrait" overrideParent="True" />
+							<locstring name="brief_text" value="11266236" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-956022250" List.ParentItemID="-956022250">
+						<group name="info">
+							<file name="icon_name" value="races\american\team_weapons\hmg_30cal_us" overrideParent="True" />
+							<locstring name="screen_name" value="11180060" overrideParent="True" />
+							<file name="portrait_name" value="races\american\team_weapons\hmg_30cal_us_portrait" overrideParent="True" />
+							<locstring name="brief_text" value="11266236" overrideParent="True" />
+						</group>
+						<instance_reference name="ext_key" value="racebps\americans" overrideParent="True" />
+					</group>
+					<group name="race_data" List.ItemID="-718395170" List.ParentItemID="-718395170">
+						<group name="info">
+							<file name="icon_name" value="races\german\team_weapons\hmg_mg42_ger" overrideParent="True" />
+							<locstring name="screen_name" value="11180060" overrideParent="True" />
+							<file name="portrait_name" value="races\german\team_weapons\hmg_mg42_ger_portrait" overrideParent="True" />
+							<locstring name="brief_text" value="11266236" overrideParent="True" />
+						</group>
+						<instance_reference name="ext_key" value="racebps\germans" overrideParent="True" />
+					</group>
+					<group name="race_data" List.ItemID="-1594660795" List.ParentItemID="-1594660795">
+						<group name="info">
+							<locstring name="screen_name" value="11180060" overrideParent="True" />
+							<locstring name="brief_text" value="11266236" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_veterancy_ext" List.ItemID="502458240" List.ParentItemID="502458240">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-1809096252" List.ParentItemID="-1809096252">
+						<group name="info">
+							<list name="veterancy_rank_info">
+								<group name="veterancy_rank" List.ItemID="-2066998944" List.ParentItemID="-2066998944">
+									<template_reference name="brief_text_formatter" value="ui_text_formatter">
+										<locstring name="formatter" value="11266324" overrideParent="True" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="-1517635094" List.ParentItemID="-1517635094" />
+											<int name="int_value" value="10" overrideParent="True" List.ItemID="570837220" List.ListAction="Append" />
+											<locstring name="locstring_value" value="11266308" overrideParent="True" List.ItemID="-148439043" List.ListAction="Append" />
+										</list>
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_type_ext" List.ItemID="-2121998201" List.ParentItemID="-2121998201">
+				<list name="squad_type_list">
+					<enum name="squad_type" value="tier2" List.ItemID="-606260658" List.ListAction="Append" />
+				</list>
+				<list name="squad_race_type_list" removedIds="-401050069">
+					<instance_reference name="squad_race_type" value="racebps\british_africa" List.ItemID="1500710862" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_speech_ext" List.ItemID="-1660788931" List.ParentItemID="-1660788931">
+				<string name="squad_speaker_code" value="uk_weapon_crew_direct" overrideParent="True" />
+				<group name="squad_speech_parameters">
+					<string name="squad_unit_code" value="hmg_vickers_africa_uk" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="-1274632866" List.ParentItemID="-1274632866">
+				<enum name="unit_type" value="" overrideParent="True" />
+				<int name="importance" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-828515389">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="203611" />
+		<instance_reference name="parent_pbg" value="sbps\races\common\parent\subclasses\archetypes\team_weapon_carried_hmg_parent" />
+	</variant>
+</instance>

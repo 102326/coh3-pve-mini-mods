@@ -1,0 +1,52 @@
+<instance version="5" description="" template="sbps">
+	<variant name="default">
+		<list name="extensions" removedIds="-608346902, -1154847032, 552848313, -2000154957, -1303046766, -1508380253, 914293101, 1896050325, -2108546035, -393716598, -379565185, -555692823, -376083948, 1041615363, -1401439167, -607630736, 1669096731, 1104171085, -75204337, -1170940902, -79714054, 1961602522, -1785182955, -154359534, -1334780742, 2110828299, 1635638882, -569774296, 804859471, 406405536">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="846169355">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2031672" />
+		<instance_reference name="parent_pbg" value="sbps\races\common\parent\team_weapon_parent" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1164490141">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2031672" />
+		<instance_reference name="parent_pbg" value="" />
+		<template_reference name="custom_properties" value="custom_property_template">
+			<list name="child_custom_properties">
+			</list>
+			<list name="custom_bool_properties">
+			</list>
+			<list name="custom_deferred_entity_state_tree_reference_properties">
+			</list>
+			<list name="custom_entity_state_tree_reference_properties">
+			</list>
+			<list name="custom_enum_properties">
+			</list>
+			<list name="custom_float_properties">
+			</list>
+			<list name="custom_global_state_tree_reference_properties">
+			</list>
+			<list name="custom_hash_key_properties">
+			</list>
+			<list name="custom_int32_properties">
+			</list>
+			<list name="custom_loc_string_properties">
+			</list>
+			<list name="custom_pbgid_properties">
+			</list>
+			<list name="custom_physical_state_tree_reference_properties">
+			</list>
+			<list name="custom_reflected_enum_properties">
+			</list>
+			<list name="custom_squad_state_tree_reference_properties">
+			</list>
+			<list name="custom_vector3f_properties">
+			</list>
+		</template_reference>
+	</variant>
+</instance>

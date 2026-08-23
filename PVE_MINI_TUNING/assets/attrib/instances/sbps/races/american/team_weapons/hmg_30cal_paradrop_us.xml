@@ -1,0 +1,167 @@
+<instance version="5" description="" template="sbps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_ability_ext" List.ItemID="-608346902" List.ParentItemID="-608346902">
+				<group name="squad_orders">
+					<group name="hold_fire_off">
+						<bool name="available" value="False" overrideParent="True" />
+					</group>
+					<group name="hold_fire_on">
+						<bool name="available" value="False" overrideParent="True" />
+					</group>
+				</group>
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\american\infantry\passive_instant_withdraw_retreat_in_hold_global_us" overrideParent="True" List.ItemID="-317272350" List.ParentItemID="-317272350" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_combat_behaviour_ext" List.ItemID="-1303046766" List.ParentItemID="-1303046766">
+				<instance_reference name="range_reticule" value="ui_reticule\squad_combat_range" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="-2108546035" List.ParentItemID="-2108546035">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="-177224498" List.ParentItemID="-177224498">
+						<instance_reference name="type" value="ebps\races\american\weapons\small_arms\machine_guns\heavy_machine_gun\w_30cal_hmg_us" overrideParent="True" />
+						<bool name="is_default_unit" value="False" overrideParent="True" />
+					</group>
+					<group name="loadout_data" List.ItemID="-434383900" List.ParentItemID="-434383900">
+						<instance_reference name="type" value="ebps\races\american\infantry\crew_hmg_us" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_reinforce_ext" List.ItemID="-379565185" List.ParentItemID="-379565185">
+				<group name="ui_info">
+					<file name="symbol_icon_name" value="common\orders\reinforce" overrideParent="True" />
+				</group>
+				<group name="time_cost_percentage">
+					<float name="cost_percentage" value="0.56" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ui_ext" List.ItemID="1041615363" List.ParentItemID="1041615363">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="1766758685" List.ParentItemID="1766758685">
+						<group name="info">
+							<file name="icon_name" value="races\american\team_weapons\hmg_30cal_paradrop_us" overrideParent="True" />
+							<file name="portrait_name" value="races\american\team_weapons\hmg_30cal_paradrop_us_portrait" overrideParent="True" />
+							<float name="minimap_texture_scale" value="0.55" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\american\symbols\hmg_30cal_paradrop_us" overrideParent="True" />
+							<enum name="map_mark" value="TeamWeapon" overrideParent="True" />
+							<string name="selection_group" value="hmg" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-2084371500" List.ParentItemID="-2084371500">
+						<group name="info">
+							<string name="selection_group" value="hmg" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1411227718" List.ParentItemID="-1411227718">
+						<group name="info">
+							<string name="selection_group" value="hmg" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="778826343" List.ParentItemID="778826343">
+						<group name="info">
+							<string name="selection_group" value="hmg" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_action_tree_ext" List.ItemID="-75204337" List.ParentItemID="-75204337">
+				<instance_reference name="default_command_weight" value="default_command_weight\default" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="-1334780742" List.ParentItemID="-1334780742">
+				<enum name="unit_type" value="team_weapon" overrideParent="True" />
+				<int name="importance" value="15" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-569774296" List.ParentItemID="-569774296">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+				<enum_table name="upkeep_per_pop_per_minute_override">
+					<float name="manpower" value="1" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2063144" />
+		<instance_reference name="parent_pbg" value="sbps\races\american\team_weapons\hmg_30cal_us" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_ability_ext" List.ItemID="-1988153431" List.ParentItemID="-1988153431">
+				<group name="squad_orders">
+					<group name="hold_fire_off">
+						<bool name="available" value="False" overrideParent="True" />
+					</group>
+					<group name="hold_fire_on">
+						<bool name="available" value="False" overrideParent="True" />
+					</group>
+				</group>
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\american\infantry\passive_instant_withdraw_retreat_in_hold_global_us" overrideParent="True" List.ItemID="887489326" List.ParentItemID="887489326" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_combat_behaviour_ext" List.ItemID="2119443108" List.ParentItemID="2119443108">
+				<instance_reference name="range_reticule" value="ui_reticule\squad_combat_range" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="-1528023562" List.ParentItemID="-1528023562">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="325174559" List.ParentItemID="325174559">
+						<instance_reference name="type" value="ebps\races\american\weapons\small_arms\machine_guns\heavy_machine_gun\w_30cal_hmg_us" overrideParent="True" />
+						<bool name="is_default_unit" value="False" overrideParent="True" />
+					</group>
+					<group name="loadout_data" List.ItemID="86213419" List.ParentItemID="86213419">
+						<instance_reference name="type" value="ebps\races\american\infantry\crew_hmg_us" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_reinforce_ext" List.ItemID="-107246104" List.ParentItemID="-107246104">
+				<group name="ui_info">
+					<file name="symbol_icon_name" value="common\orders\reinforce" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ui_ext" List.ItemID="719401593" List.ParentItemID="719401593">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="1766758685" List.ParentItemID="1766758685">
+						<group name="info">
+							<file name="symbol_icon_name" value="races\american\symbols\hmg_30cal_paradrop_us" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_veterancy_ext" List.ItemID="67408248" List.ParentItemID="67408248">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-291739887" List.ParentItemID="-291739887">
+						<group name="info">
+							<list name="veterancy_rank_info">
+								<group name="veterancy_rank" List.ItemID="126989290" List.ParentItemID="126989290">
+									<locstring name="screen_name" value="11153313" overrideParent="True" />
+									<locstring name="brief_text" value="11243303" overrideParent="True" />
+								</group>
+								<group name="veterancy_rank" List.ItemID="1953007580" List.ParentItemID="1953007580">
+									<locstring name="screen_name" value="11153314" overrideParent="True" />
+									<locstring name="brief_text" value="11243583" overrideParent="True" />
+								</group>
+								<group name="veterancy_rank" List.ItemID="583095259" List.ParentItemID="583095259">
+									<locstring name="screen_name" value="11153315" overrideParent="True" />
+									<locstring name="brief_text" value="11243585" overrideParent="True" />
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_action_tree_ext" List.ItemID="850895355" List.ParentItemID="850895355">
+				<instance_reference name="default_command_weight" value="default_command_weight\default" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="-1928450873" List.ParentItemID="-1928450873">
+				<enum name="unit_type" value="team_weapon" overrideParent="True" />
+				<int name="importance" value="15" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1110614553" List.ParentItemID="1110614553">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+				<enum_table name="upkeep_per_pop_per_minute_override">
+					<float name="manpower" value="1" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2063144" />
+		<instance_reference name="parent_pbg" value="sbps\races\american\team_weapons\hmg_30cal_us" />
+	</variant>
+</instance>

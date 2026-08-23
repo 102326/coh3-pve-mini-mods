@@ -1,0 +1,121 @@
+<instance version="5" description="" template="sbps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="-2108546035" List.ParentItemID="-2108546035">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="-177224498" List.ParentItemID="-177224498">
+						<instance_reference name="type" value="ebps\races\american\weapons\small_arms\machine_guns\heavy_machine_gun\w_50cal_hmg_us" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ui_ext" List.ItemID="1041615363" List.ParentItemID="1041615363">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="1766758685" List.ParentItemID="1766758685">
+						<group name="info">
+							<file name="icon_name" value="races\american\team_weapons\hmg_50cal_us" overrideParent="True" />
+							<locstring name="screen_name" value="11266352" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\common\symbols\hmg_50_cal" overrideParent="True" />
+							<locstring name="brief_text" value="11267226" overrideParent="True" />
+							<file name="portrait_name" value="races\american\team_weapons\hmg_50cal_us_portrait" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-2084371500" List.ParentItemID="-2084371500">
+						<group name="info">
+							<locstring name="screen_name" value="11266352" overrideParent="True" />
+							<locstring name="brief_text" value="11267226" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\common\symbols\hmg_50_cal" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1411227718" List.ParentItemID="-1411227718">
+						<group name="info">
+							<locstring name="screen_name" value="11266352" overrideParent="True" />
+							<locstring name="brief_text" value="11267226" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\common\symbols\hmg_50_cal" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="778826343" List.ParentItemID="778826343">
+						<group name="info">
+							<locstring name="screen_name" value="11266352" overrideParent="True" />
+							<locstring name="brief_text" value="11267226" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\common\symbols\hmg_50_cal" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_upgrade_ext" List.ItemID="-607630736" List.ParentItemID="-607630736">
+				<list name="upgrades" removedIds="-1180398612">
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_speech_ext" List.ItemID="-79714054" List.ParentItemID="-79714054">
+				<string name="squad_speaker_code" value="us_weapon_crew_direct" overrideParent="True" />
+				<group name="squad_speech_parameters">
+					<string name="squad_unit_code" value="hmg_50cal_us" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-179707410">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2164684" />
+		<instance_reference name="parent_pbg" value="sbps\races\american\team_weapons\hmg_30cal_us" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="-1528023562" List.ParentItemID="-1528023562">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="325174559" List.ParentItemID="325174559">
+						<instance_reference name="type" value="ebps\races\american\weapons\small_arms\machine_guns\heavy_machine_gun\w_50cal_hmg_us" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ui_ext" List.ItemID="719401593" List.ParentItemID="719401593">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="1766758685" List.ParentItemID="1766758685">
+						<group name="info">
+							<locstring name="screen_name" value="11266352" overrideParent="True" />
+							<locstring name="brief_text" value="11267226" overrideParent="True" />
+							<file name="icon_name" value="races\american\team_weapons\hmg_50cal_us" overrideParent="True" />
+							<file name="portrait_name" value="races\american\team_weapons\hmg_50cal_us_portrait" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\common\symbols\hmg_50_cal" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-2084371500" List.ParentItemID="-2084371500">
+						<group name="info">
+							<locstring name="screen_name" value="11266352" overrideParent="True" />
+							<locstring name="brief_text" value="11267226" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\common\symbols\hmg_50_cal" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1411227718" List.ParentItemID="-1411227718">
+						<group name="info">
+							<locstring name="screen_name" value="11266352" overrideParent="True" />
+							<locstring name="brief_text" value="11267226" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\common\symbols\hmg_50_cal" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="778826343" List.ParentItemID="778826343">
+						<group name="info">
+							<locstring name="screen_name" value="11266352" overrideParent="True" />
+							<locstring name="brief_text" value="11267226" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\common\symbols\hmg_50_cal" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_upgrade_ext" List.ItemID="2003052099" List.ParentItemID="2003052099">
+				<list name="upgrades" removedIds="-939553849">
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_speech_ext" List.ItemID="1448519474" List.ParentItemID="1448519474">
+				<group name="squad_speech_parameters">
+					<string name="squad_unit_code" value="hmg_50cal_us" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-2108763784">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2164684" />
+		<instance_reference name="parent_pbg" value="sbps\races\american\team_weapons\hmg_30cal_us" />
+	</variant>
+</instance>

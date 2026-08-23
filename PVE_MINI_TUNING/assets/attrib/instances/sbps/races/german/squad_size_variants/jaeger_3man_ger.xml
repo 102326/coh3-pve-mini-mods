@@ -1,0 +1,96 @@
+<instance version="5" description="Jaeger light infantry squad" template="sbps">
+	<variant name="default">
+		<uniqueid name="pbgid" value="2032248" />
+		<instance_reference name="parent_pbg" value="sbps\races\german\infantry\jaeger_ger" />
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_veterancy_ext" List.ItemID="-1475839438" List.ParentItemID="-1475839438">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-2047223751" List.ParentItemID="-2047223751">
+						<group name="info">
+							<list name="veterancy_rank_info">
+								<group name="veterancy_rank" List.ItemID="-789419873" List.ParentItemID="-789419873">
+									<locstring name="screen_name" value="11153313" overrideParent="True" />
+								</group>
+								<group name="veterancy_rank" List.ItemID="2000513804" List.ParentItemID="2000513804">
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11265946" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="15" overrideParent="True" List.ItemID="548089688" />
+											<locstring name="locstring_value" value="11265952" overrideParent="True" List.ItemID="-1702690939" />
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="160429873" />
+											<locstring name="locstring_value" value="11266004" overrideParent="True" List.ItemID="583777756" />
+										</list>
+									</template_reference>
+								</group>
+								<group name="veterancy_rank" List.ItemID="1358881750" List.ParentItemID="1358881750">
+									<locstring name="screen_name" value="11153315" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11265948" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="-134171293" />
+											<locstring name="locstring_value" value="11265771" overrideParent="True" List.ItemID="780246502" />
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="391269159" />
+											<locstring name="locstring_value" value="11265952" overrideParent="True" List.ItemID="1022963938" />
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="2129986128" />
+											<locstring name="locstring_value" value="11264545" overrideParent="True" List.ItemID="678059716" />
+										</list>
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-1183705794">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+	</variant>
+	<variant name="sp">
+		<uniqueid name="pbgid" value="2032248" />
+		<instance_reference name="parent_pbg" value="sbps\races\german\infantry\jaeger_ger" />
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_veterancy_ext" List.ItemID="-1475839438" List.ParentItemID="-1475839438">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-2047223751" List.ParentItemID="-2047223751">
+						<group name="info">
+							<list name="veterancy_rank_info">
+								<group name="veterancy_rank" List.ItemID="-789419873" List.ParentItemID="-789419873">
+									<locstring name="screen_name" value="11153313" overrideParent="True" />
+								</group>
+								<group name="veterancy_rank" List.ItemID="2000513804" List.ParentItemID="2000513804">
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11265946" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="15" overrideParent="True" List.ItemID="-807495537" />
+											<locstring name="locstring_value" value="11265952" overrideParent="True" List.ItemID="1816133732" />
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="912425967" />
+											<locstring name="locstring_value" value="11266004" overrideParent="True" List.ItemID="-1569092924" />
+										</list>
+									</template_reference>
+								</group>
+								<group name="veterancy_rank" List.ItemID="1358881750" List.ParentItemID="1358881750">
+									<locstring name="screen_name" value="11153315" overrideParent="True" />
+									<template_reference name="brief_text_formatter" value="ui_text_formatter" overrideParent="True">
+										<locstring name="formatter" value="11265948" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="-604818324" />
+											<locstring name="locstring_value" value="11265771" overrideParent="True" List.ItemID="922030290" />
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="197517754" />
+											<locstring name="locstring_value" value="11265952" overrideParent="True" List.ItemID="-287038507" />
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="-1860917560" />
+											<locstring name="locstring_value" value="11264545" overrideParent="True" List.ItemID="723871943" />
+										</list>
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-831183448">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+	</variant>
+</instance>

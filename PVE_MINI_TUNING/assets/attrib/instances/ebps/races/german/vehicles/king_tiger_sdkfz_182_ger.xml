@@ -1,0 +1,219 @@
+<instance version="5" description="" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="2016925706" List.ParentItemID="2016925706">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\german\vehicles\king_tiger_sdkfz_182_ger" overrideParent="True" />
+				<float name="entity_scale" value="100" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="433366582" List.ParentItemID="433366582">
+				<template_reference name="wreck_entity_option" value="options\ebpextensions\healthext\wreck_table">
+					<enum_table name="wreck_entities">
+						<instance_reference name="default" value="ebps\races\german\wrecks\king_tiger_sdkfz_182_wreck_ger" overrideParent="True" />
+					</enum_table>
+				</template_reference>
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_front_rear_side">
+					<float name="front_armor" value="440" overrideParent="True" />
+					<float name="side_armor" value="300" overrideParent="True" />
+					<float name="front_damage_multiplier" value="1" overrideParent="True" />
+					<float name="rear_damage_multiplier" value="1.33334" overrideParent="True" />
+				</template_reference>
+				<float name="hitpoints" value="1300" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="-1776010655" List.ParentItemID="-1776010655">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="manpower" value="720" overrideParent="True" />
+						<float name="fuel" value="200" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\moving_ext" List.ItemID="-1164819730" List.ParentItemID="-1164819730">
+				<float name="acceleration" value="1" overrideParent="True" />
+				<float name="rotation_rate" value="20" overrideParent="True" />
+				<float name="pivot_rate" value="20" overrideParent="True" />
+				<enum_table name="speed_levels">
+					<float name="speed_level_0" value="1.8" overrideParent="True" />
+					<float name="speed_level_1" value="2.4" overrideParent="True" />
+					<float name="speed_level_2" value="3.25" overrideParent="True" />
+					<float name="speed_level_3" value="4" overrideParent="True" />
+					<float name="speed_level_4" value="5.5" overrideParent="True" />
+				</enum_table>
+				<enum_table name="speed_scaling_table">
+					<float name="default_speed" value="3.25" overrideParent="True" />
+					<float name="max_speed" value="3.25" overrideParent="True" />
+					<float name="reverse_max_speed" value="3.25" overrideParent="True" />
+				</enum_table>
+				<template_reference name="start_move_speed_option" value="options\ebpextensions\movingext\start_move_speed_option">
+					<float name="rotation_rate_multiplier" value="1" overrideParent="True" />
+					<normalized_response name="speed" contract_name="Linear" offset="0.05" slope="0.2" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1137803893" List.ParentItemID="-1137803893">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="1569807497" List.ParentItemID="1569807497">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="193411981" List.ParentItemID="193411981">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\ballistic_weapon\tank_gun\w_88mm_king_tiger_ger" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+					<group name="hardpoint" List.ItemID="1408434110" List.ParentItemID="1408434110">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="1517280164" List.ParentItemID="1517280164">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\small_arms\machine_gun\light_machine_gun\w_mg34_coaxial_king_tiger_ger" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+					<group name="hardpoint" List.ItemID="1138656681" List.ParentItemID="1138656681">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-1072688242" List.ParentItemID="-1072688242">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\small_arms\machine_gun\light_machine_gun\w_mg34_hull_king_tiger_ger" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
+				<float name="personnel_pop" value="12" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-741368874" List.ParentItemID="-741368874">
+				<instance_reference name="default_role" value="animation_role\vehicle\ger_king_tiger_sdfkz_182\v_ger_king_tiger_sdfkz_182" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\presentation_override_ext" List.ItemID="1259435531" List.ParentItemID="1259435531">
+				<list name="race_mapping_list">
+					<group name="race_mapping" List.ItemID="-1574940432" List.ParentItemID="-1574940432">
+						<instance_reference name="presentation_squad_override" value="sbps\races\american\vehicles\pershing_us" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="841661483" List.ParentItemID="841661483">
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\king_tiger_sdkfz_182_ger" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hold_ext" List.ItemID="-831379915" List.ParentItemID="-831379915">
+				<float name="load_distance" value="10" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2162206" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\vehicles\tiger_ger" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="2016925706" List.ParentItemID="2016925706">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\german\vehicles\king_tiger_sdkfz_182_ger" overrideParent="True" />
+				<float name="entity_scale" value="100" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="433366582" List.ParentItemID="433366582">
+				<template_reference name="wreck_entity_option" value="options\ebpextensions\healthext\wreck_table">
+					<enum_table name="wreck_entities">
+						<instance_reference name="default" value="ebps\races\german\wrecks\king_tiger_sdkfz_182_wreck_ger" overrideParent="True" />
+					</enum_table>
+				</template_reference>
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_front_rear_side">
+					<float name="front_armor" value="440" overrideParent="True" />
+					<float name="side_armor" value="300" overrideParent="True" />
+					<float name="front_damage_multiplier" value="1" overrideParent="True" />
+					<float name="rear_damage_multiplier" value="1.33334" overrideParent="True" />
+				</template_reference>
+				<float name="hitpoints" value="1300" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="-1776010655" List.ParentItemID="-1776010655">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="manpower" value="700" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\moving_ext" List.ItemID="-1164819730" List.ParentItemID="-1164819730">
+				<float name="acceleration" value="1" overrideParent="True" />
+				<float name="rotation_rate" value="20" overrideParent="True" />
+				<float name="pivot_rate" value="20" overrideParent="True" />
+				<enum_table name="speed_levels">
+					<float name="speed_level_0" value="1.8" overrideParent="True" />
+					<float name="speed_level_1" value="2.4" overrideParent="True" />
+					<float name="speed_level_2" value="3.25" overrideParent="True" />
+					<float name="speed_level_3" value="4" overrideParent="True" />
+					<float name="speed_level_4" value="5.5" overrideParent="True" />
+				</enum_table>
+				<enum_table name="speed_scaling_table">
+					<float name="default_speed" value="3.25" overrideParent="True" />
+					<float name="max_speed" value="3.25" overrideParent="True" />
+					<float name="reverse_max_speed" value="3.25" overrideParent="True" />
+				</enum_table>
+				<template_reference name="start_move_speed_option" value="options\ebpextensions\movingext\start_move_speed_option">
+					<float name="rotation_rate_multiplier" value="1" overrideParent="True" />
+					<normalized_response name="speed" contract_name="Linear" offset="0.05" slope="0.2" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1137803893" List.ParentItemID="-1137803893">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="1569807497" List.ParentItemID="1569807497">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="193411981" List.ParentItemID="193411981">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\ballistic_weapon\tank_gun\w_88mm_king_tiger_ger" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+					<group name="hardpoint" List.ItemID="1408434110" List.ParentItemID="1408434110">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="1517280164" List.ParentItemID="1517280164">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\small_arms\machine_gun\light_machine_gun\w_mg34_coaxial_king_tiger_ger" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+					<group name="hardpoint" List.ItemID="1138656681" List.ParentItemID="1138656681">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-1072688242" List.ParentItemID="-1072688242">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\small_arms\machine_gun\light_machine_gun\w_mg34_hull_king_tiger_ger" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
+				<float name="personnel_pop" value="12" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-741368874" List.ParentItemID="-741368874">
+				<instance_reference name="default_role" value="animation_role\vehicle\ger_king_tiger_sdfkz_182\v_ger_king_tiger_sdfkz_182" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\presentation_override_ext" List.ItemID="1259435531" List.ParentItemID="1259435531">
+				<list name="race_mapping_list">
+					<group name="race_mapping" List.ItemID="-1574940432" List.ParentItemID="-1574940432">
+						<instance_reference name="presentation_squad_override" value="sbps\races\american\vehicles\pershing_us" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="841661483" List.ParentItemID="841661483">
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\king_tiger_sdkfz_182_ger" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hold_ext" List.ItemID="-831379915" List.ParentItemID="-831379915">
+				<float name="load_distance" value="10" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2162206" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\vehicles\tiger_ger" />
+	</variant>
+</instance>

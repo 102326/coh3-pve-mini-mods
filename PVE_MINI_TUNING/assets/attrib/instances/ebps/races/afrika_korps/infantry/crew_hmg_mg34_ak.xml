@@ -1,0 +1,32 @@
+<instance version="5" description="" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\afrika_korps\infantry\crew_hmg_mg34_ak" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="1633401127" List.ParentItemID="1633401127">
+				<float name="hitpoints" value="80" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-2066209730">
+				<float name="personnel_pop" value="1" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2107889" />
+		<instance_reference name="parent_pbg" value="ebps\races\afrika_korps\infantry\crew_hmg_ak" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\afrika_korps\infantry\crew_hmg_mg34_ak" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="1633401127" List.ParentItemID="1633401127">
+				<float name="hitpoints" value="80" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-203483992">
+				<float name="personnel_pop" value="1" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2107889" />
+		<instance_reference name="parent_pbg" value="ebps\races\afrika_korps\infantry\crew_hmg_ak" />
+	</variant>
+</instance>

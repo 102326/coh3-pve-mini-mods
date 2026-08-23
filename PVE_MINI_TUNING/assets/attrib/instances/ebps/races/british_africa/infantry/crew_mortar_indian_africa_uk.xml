@@ -1,0 +1,66 @@
+<instance version="5" description="Crew that mans a mortar" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1857756808" List.ParentItemID="-1857756808">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="-12779701" List.ParentItemID="-12779701">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-1770659177" List.ParentItemID="-1770659177">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<group name="attachment_flags">
+											<bool name="receive_parent_animations" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\british_africa\infantry\crew_howitzer_indian_africa_uk" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\moving_ext" List.ItemID="331328646" List.ParentItemID="331328646">
+				<int name="right_of_way_priority" value="100" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-700830287">
+				<float name="personnel_pop" value="1" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2058698" />
+		<instance_reference name="parent_pbg" value="ebps\races\british_africa\infantry\crew_mortar_africa_uk" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1857756808" List.ParentItemID="-1857756808">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="-12779701" List.ParentItemID="-12779701">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-1770659177" List.ParentItemID="-1770659177">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<group name="attachment_flags">
+											<bool name="receive_parent_animations" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\british_africa\infantry\crew_howitzer_indian_africa_uk" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\moving_ext" List.ItemID="331328646" List.ParentItemID="331328646">
+				<int name="right_of_way_priority" value="100" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-1589830361">
+				<float name="personnel_pop" value="1" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2058698" />
+		<instance_reference name="parent_pbg" value="ebps\races\british_africa\infantry\crew_mortar_africa_uk" />
+	</variant>
+</instance>

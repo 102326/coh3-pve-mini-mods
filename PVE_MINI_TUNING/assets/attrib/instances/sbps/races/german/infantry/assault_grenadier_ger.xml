@@ -1,0 +1,77 @@
+<instance version="5" description="" template="sbps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_veterancy_ext" List.ItemID="-1475839438" List.ParentItemID="-1475839438">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-2047223751" List.ParentItemID="-2047223751">
+						<group name="info">
+							<list name="veterancy_rank_info">
+								<group name="veterancy_rank" List.ItemID="2000513804" List.ParentItemID="2000513804">
+									<template_reference name="brief_text_formatter" value="ui_text_formatter">
+										<list name="formatter_arguments">
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="1084855037" List.ParentItemID="1084855037" />
+											<int name="int_value" value="25" overrideParent="True" List.ItemID="713292210" List.ParentItemID="713292210" />
+											<locstring name="locstring_value" value="11264548" overrideParent="True" List.ItemID="1755801234" List.ParentItemID="1755801234" />
+										</list>
+									</template_reference>
+								</group>
+								<group name="veterancy_rank" List.ItemID="1358881750" List.ParentItemID="1358881750">
+									<template_reference name="brief_text_formatter" value="ui_text_formatter">
+										<list name="formatter_arguments">
+											<int name="int_value" value="25" overrideParent="True" List.ItemID="-869073286" List.ParentItemID="-869073286" />
+											<locstring name="locstring_value" value="11264942" overrideParent="True" List.ItemID="-238919895" List.ParentItemID="-238919895" />
+											<int name="int_value" value="5" overrideParent="True" List.ItemID="-2089327237" List.ParentItemID="-2089327237" />
+											<locstring name="locstring_value" value="11266079" overrideParent="True" List.ItemID="-1284253525" List.ParentItemID="-1284253525" />
+										</list>
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="862851739">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2171904" />
+		<instance_reference name="parent_pbg" value="sbps\races\german\infantry\grenadier_ger" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_veterancy_ext" List.ItemID="-1475839438" List.ParentItemID="-1475839438">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-2047223751" List.ParentItemID="-2047223751">
+						<group name="info">
+							<list name="veterancy_rank_info">
+								<group name="veterancy_rank" List.ItemID="2000513804" List.ParentItemID="2000513804">
+									<template_reference name="brief_text_formatter" value="ui_text_formatter">
+										<list name="formatter_arguments">
+											<int name="int_value" value="20" overrideParent="True" List.ItemID="1946931089" List.ParentItemID="1946931089" />
+											<int name="int_value" value="25" overrideParent="True" List.ItemID="-345643493" List.ParentItemID="-345643493" />
+											<locstring name="locstring_value" value="11264548" overrideParent="True" List.ItemID="-432709733" List.ParentItemID="-432709733" />
+										</list>
+									</template_reference>
+								</group>
+								<group name="veterancy_rank" List.ItemID="1358881750" List.ParentItemID="1358881750">
+									<template_reference name="brief_text_formatter" value="ui_text_formatter">
+										<locstring name="formatter" value="11265948" overrideParent="True" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="25" overrideParent="True" List.ItemID="-1428380991" List.ParentItemID="-1428380991" />
+											<locstring name="locstring_value" value="11264942" overrideParent="True" List.ItemID="-1583156552" List.ParentItemID="-1583156552" />
+										</list>
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1147740685">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2171904" />
+		<instance_reference name="parent_pbg" value="sbps\races\german\infantry\grenadier_ger" />
+	</variant>
+</instance>

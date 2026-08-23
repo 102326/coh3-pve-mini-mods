@@ -1,0 +1,500 @@
+from __future__ import annotations
+
+import argparse
+import math
+import re
+import zlib
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+
+RACES = ("american", "british_africa", "german", "afrika_korps")
+POPULATION_EXT = r"ebpextensions\population_ext"
+SQUAD_POPULATION_EXT = r"sbpextensions\squad_population_ext"
+SALVAGE_ABILITY = r"abilities\races\common\buildings\salvage_emplacement_common"
+VEHICLE_WITHDRAW_ABILITY = (
+    r"abilities\races\british\building\withdraw_and_refit_tanks_uk"
+)
+PRIEST_RELATIVE = Path(
+    r"ebps\races\british_africa\vehicles\priest_africa_uk.xml"
+)
+BROKEN_PRIEST_ALTERNATE_SUA = (
+    r"art\armies\american\vehicles\m7b1_priest\body\chassis\chassis"
+)
+TANKHUNTER_SPECIALIST_RELATIVE = Path(
+    r"sbps\races\german\infantry\specialist\panzergrenadier_tankhunter_specialist_ger.xml"
+)
+BROKEN_MOUNTAIN_ZEAL_ABILITY = (
+    r"abilities\races\german\infantry\mountain_zeal_squad_ger"
+)
+BROKEN_STOCK_INSTANCE_REFS: dict[Path, frozenset[str]] = {
+    Path(r"ebps\races\german\vehicles\specialist\armored_car_222_specialist_ger.xml"): frozenset(
+        {
+            r"ebps\races\american\vehicles\m20_utility_car_us",
+            r"sbps\races\american\vehicles\m20_utility_car_us",
+        }
+    ),
+    PRIEST_RELATIVE: frozenset(
+        {
+            r"attachments\attachment_lists\races\british_africa\vehicles\priest_africa",
+            r"ebps\races\british_africa\wrecks\priest_wreck_africa_uk",
+            r"ebps\races\british_africa\weapons\explosive_weapons\heavy_artillery\w_25pdr_priest_dummy_africa_uk",
+            r"ebps\races\british\weapons\explosive_weapons\heavy_artillery\w_25pdr_priest_uk",
+            r"ebps\races\british\weapons\explosive_weapons\heavy_artillery\w_25pdr_priest_ap_uk",
+        }
+    ),
+    Path(r"ebps\races\american\team_weapons\tw_howitzer_105mm_us.xml"): frozenset(
+        {
+            r"upgrade\american\campaign\company\infantry\active_unlocks\c_infantry_unlock_105mm_howitzer_core_us",
+            r"upgrade\american\campaign\company\infantry\active_unlocks\specialization_unlocks\c_infantry_105mm_howitzer_cost_reduction_us",
+            r"upgrade\american\campaign\company\infantry\active_unlocks\specialization_unlocks\c_infantry_105mm_howitzer_zero_in_us",
+        }
+    ),
+    Path(r"sbps\races\american\infantry\ranger_us.xml"): frozenset(
+        {
+            r"abilities\races\american\infantry\c_infantry_rangers_recon_training_fow_detection_us",
+        }
+    ),
+    Path(r"ebps\races\afrika_korps\vehicles\halftrack_towed_88mm_ak.xml"): frozenset(
+        {
+            r"attachments\attachment_lists\races\afrika_korps\vehicles\halftrack_logistics_ak",
+        }
+    ),
+    Path(r"sbps\races\german\infantry\gebirgsjagers_ger.xml"): frozenset(
+        {
+            r"abilities\races\german\veterancy\mountain\flare_gebirgsjagers_vet_ger",
+            BROKEN_MOUNTAIN_ZEAL_ABILITY,
+        }
+    ),
+    Path(r"ebps\races\british_africa\infantry\canadian_heavy_infantry_africa_uk.xml"): frozenset(
+        {
+            r"ebps\races\british\weapons\explosive_weapons\grenade\w_hand_mortar_flare_canadian_uk",
+        }
+    ),
+    **{
+        Path(relative): frozenset({BROKEN_MOUNTAIN_ZEAL_ABILITY})
+        for relative in (
+            r"sbps\races\german\infantry\grenadier_ger.xml",
+            r"sbps\races\german\infantry\jaeger_ger.xml",
+            r"sbps\races\german\infantry\panzergrenadier_ger.xml",
+            r"sbps\races\german\infantry\pioneer_ger.xml",
+            r"sbps\races\german\infantry\stormtrooper_ger.xml",
+            str(TANKHUNTER_SPECIALIST_RELATIVE),
+        )
+    },
+}
+
+
+def signed_crc32(text: str) -> str:
+    value = zlib.crc32(text.encode("utf-8"))
+    return str(value - 2**32 if value >= 2**31 else value)
+
+
+def parser() -> ET.XMLParser:
+    return ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+
+
+def load_tree(source: Path) -> ET.ElementTree:
+    return ET.parse(source, parser=parser())
+
+
+def write_tree(tree: ET.ElementTree, destination: Path) -> None:
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    ET.indent(tree, space="\t")
+    tree.write(destination, encoding="utf-8", xml_declaration=False)
+
+
+def find_or_add_extension(
+    variant: ET.Element,
+    extension_name: str,
+    relative: Path,
+    variant_index: int,
+) -> ET.Element | None:
+    extensions = variant.find("list[@name='extensions']")
+    if extensions is None:
+        return None
+    for extension in extensions.findall("template_reference"):
+        if extension.get("value") == extension_name:
+            return extension
+    extension = ET.Element(
+        "template_reference",
+        {
+            "name": "exts" if extension_name.startswith("ebp") else "squadexts",
+            "value": extension_name,
+            "List.ItemID": signed_crc32(
+                f"{relative}:{extension_name}:{variant_index}"
+            ),
+        },
+    )
+    extensions.append(extension)
+    return extension
+
+
+def set_float(extension: ET.Element, name: str, value: int) -> bool:
+    field = extension.find(f"float[@name='{name}']")
+    if field is None:
+        ET.SubElement(
+            extension,
+            "float",
+            {"name": name, "value": str(value), "overrideParent": "True"},
+        )
+        return True
+    changed = field.get("value") != str(value) or field.get("overrideParent") != "True"
+    field.set("value", str(value))
+    field.set("overrideParent", "True")
+    return changed
+
+
+def set_infantry_entity_pop(root: ET.Element, relative: Path) -> bool:
+    changed = False
+    for variant_index, variant in enumerate(root.findall("variant")):
+        extension = find_or_add_extension(
+            variant, POPULATION_EXT, relative, variant_index
+        )
+        if extension is not None:
+            field = extension.find("float[@name='personnel_pop']")
+            # Stock explicitly uses zero-pop infantry EBPs for medics, dummy
+            # weapon crews, and emplacement-internal helpers. Preserve those
+            # zeros; charging them causes invisible background population.
+            explicitly_zero = False
+            if field is not None:
+                try:
+                    explicitly_zero = float(field.get("value", "0")) == 0
+                except ValueError:
+                    pass
+            changed |= set_float(
+                extension,
+                "personnel_pop",
+                0 if explicitly_zero else 1,
+            )
+    return changed
+
+
+def clear_squad_extra_pop(root: ET.Element, relative: Path) -> bool:
+    changed = False
+    for variant_index, variant in enumerate(root.findall("variant")):
+        extension = find_or_add_extension(
+            variant, SQUAD_POPULATION_EXT, relative, variant_index
+        )
+        if extension is not None:
+            changed |= set_float(extension, "personnel_pop", 0)
+    return changed
+
+
+def has_positive_squad_extra_pop(root: ET.Element) -> bool:
+    for extension in root.findall(
+        f".//template_reference[@value='{SQUAD_POPULATION_EXT}']"
+    ):
+        field = extension.find("float[@name='personnel_pop']")
+        if field is None:
+            continue
+        try:
+            if float(field.get("value", "0")) > 0:
+                return True
+        except ValueError:
+            continue
+    return False
+
+
+def discount_population(
+    root: ET.Element,
+    multiplier: float,
+    minimum: int = 1,
+) -> tuple[bool, int]:
+    changed = False
+    values_changed = 0
+    for extension in root.findall(
+        f".//template_reference[@value='{POPULATION_EXT}']"
+    ):
+        for field_name in ("personnel_pop", "vehicle_pop", "medic_pop"):
+            field = extension.find(f"float[@name='{field_name}']")
+            if field is None:
+                continue
+            try:
+                old_value = float(field.get("value", "0"))
+            except ValueError:
+                continue
+            if old_value <= 0:
+                continue
+            new_value = max(minimum, math.floor(old_value * multiplier))
+            if old_value == new_value and field.get("overrideParent") == "True":
+                continue
+            field.set("value", str(new_value))
+            field.set("overrideParent", "True")
+            changed = True
+            values_changed += 1
+    return changed, values_changed
+
+
+def add_ability(root: ET.Element, relative: Path, ability: str) -> bool:
+    changed = False
+    for variant_index, variant in enumerate(root.findall("variant")):
+        ability_ext = find_or_add_extension(
+            variant, r"ebpextensions\ability_ext", relative, variant_index
+        )
+        if ability_ext is None:
+            continue
+        ability_list = ability_ext.find("list[@name='abilities']")
+        if ability_list is None:
+            ability_list = ET.SubElement(ability_ext, "list", {"name": "abilities"})
+        if any(
+            item.get("value") == ability
+            for item in ability_list.findall("instance_reference")
+        ):
+            continue
+        ET.SubElement(
+            ability_list,
+            "instance_reference",
+            {
+                "name": "ability",
+                "value": ability,
+                "List.ItemID": signed_crc32(
+                    f"{relative}:{ability}:{variant_index}"
+                ),
+                "List.ListAction": "Append",
+            },
+        )
+        changed = True
+    return changed
+
+
+def is_campaign(relative: Path) -> bool:
+    return "campaign" in {part.lower() for part in relative.parts}
+
+
+def is_recyclable_building(relative: Path, text: str) -> bool:
+    lowered = str(relative).lower()
+    filename = relative.name.lower()
+    if (
+        "\\production\\" in lowered
+        or "base_defense" in lowered
+        or filename.startswith("base_")
+        or filename.startswith("tw_base_")
+    ):
+        return False
+    if "salvage_emplacement_common" in text.lower():
+        return False
+    if not re.search(
+        r'<enum name="unit_type" value="(?:building|emplacement)"', text
+    ):
+        return False
+    return bool(
+        re.search(
+            r'<float name="(?:manpower|fuel|munition)" value="(?!0(?:\.0+)?")[0-9.]+"',
+            text,
+        )
+    )
+
+
+def is_vehicle_factory(relative: Path, text: str) -> bool:
+    lowered = str(relative).lower()
+    if "\\buildings\\production\\" not in lowered:
+        return False
+    if relative.name.lower().startswith("hq_"):
+        return False
+    return bool(re.search(r'value="sbps\\races\\[^"\\]+\\vehicles\\', text))
+
+
+def is_defensive_population_target(relative: Path) -> bool:
+    lowered = str(relative).lower()
+    return (
+        "base_defense" not in lowered
+        and (
+            "\\buildings\\defensive\\" in lowered
+            or "\\emplacements\\" in lowered
+        )
+    )
+
+
+def sanitize_known_stock_validation_issues(
+    root: ET.Element,
+    relative: Path,
+) -> int:
+    removed = 0
+    if str(relative).lower() == str(PRIEST_RELATIVE).lower():
+        for extension in root.findall(
+            ".//template_reference[@value='ebpextensions\\entity_blueprint_ext']"
+        ):
+            for field in list(extension.findall("file[@name='alternate_sua']")):
+                if field.get("value", "").lower() == BROKEN_PRIEST_ALTERNATE_SUA:
+                    extension.remove(field)
+                    removed += 1
+
+    broken_values = BROKEN_STOCK_INSTANCE_REFS.get(relative, frozenset())
+    if broken_values:
+        lowered_values = {value.lower() for value in broken_values}
+        for parent in root.iter():
+            for child in list(parent):
+                if (
+                    child.tag == "instance_reference"
+                    and child.get("value", "").lower() in lowered_values
+                ):
+                    parent.remove(child)
+                    removed += 1
+    return removed
+
+
+def main() -> None:
+    cli = argparse.ArgumentParser()
+    cli.add_argument(
+        "--reference-root",
+        type=Path,
+        default=Path(r"E:\daima\CoH3\_coh3_reference\ReferenceAttributes\instances"),
+    )
+    cli.add_argument(
+        "--project-root",
+        type=Path,
+        default=Path(r"E:\daima\CoH3\PVE_MINI_TUNING"),
+    )
+    cli.add_argument(
+        "--guid",
+        default="6d2c757d3a314c30848317fc666b40d9",
+    )
+    args = cli.parse_args()
+
+    output_root = args.project_root / "assets" / "attrib" / "instances"
+    trees: dict[Path, ET.ElementTree] = {}
+    reasons: dict[Path, set[str]] = {}
+
+    def edit(relative: Path) -> ET.ElementTree:
+        if relative not in trees:
+            trees[relative] = load_tree(args.reference_root / relative)
+        return trees[relative]
+
+    def mark(relative: Path, reason: str) -> None:
+        reasons.setdefault(relative, set()).add(reason)
+
+    for race in RACES:
+        # Every infantry model costs exactly one population. Squad-level flat
+        # population is cleared so a six-model squad costs six population.
+        infantry_ebps = args.reference_root / "ebps" / "races" / race / "infantry"
+        if infantry_ebps.exists():
+            for source in infantry_ebps.rglob("*.xml"):
+                relative = source.relative_to(args.reference_root)
+                if is_campaign(relative):
+                    continue
+                tree = edit(relative)
+                if set_infantry_entity_pop(tree.getroot(), relative):
+                    mark(relative, "infantry-entity-pop=1")
+
+        for category in ("infantry", "team_weapons"):
+            squad_root = args.reference_root / "sbps" / "races" / race / category
+            if not squad_root.exists():
+                continue
+            for source in squad_root.rglob("*.xml"):
+                relative = source.relative_to(args.reference_root)
+                if is_campaign(relative):
+                    continue
+                tree = edit(relative)
+                if clear_squad_extra_pop(tree.getroot(), relative):
+                    mark(relative, "squad-extra-pop=0")
+
+        # A few emplacement and scripted squad-size blueprints carry their own
+        # fixed squad population outside the normal infantry/team-weapon trees.
+        # Only override files that actually declare a positive value.
+        for category in ("emplacements", "squad_size_variants"):
+            squad_root = args.reference_root / "sbps" / "races" / race / category
+            if not squad_root.exists():
+                continue
+            for source in squad_root.rglob("*.xml"):
+                relative = source.relative_to(args.reference_root)
+                if is_campaign(relative):
+                    continue
+                source_tree = load_tree(source)
+                if (
+                    category == "emplacements"
+                    and not has_positive_squad_extra_pop(source_tree.getroot())
+                ):
+                    continue
+                tree = edit(relative)
+                if clear_squad_extra_pop(tree.getroot(), relative):
+                    mark(relative, "special-squad-extra-pop=0")
+
+        vehicle_root = args.reference_root / "ebps" / "races" / race / "vehicles"
+        if vehicle_root.exists():
+            for source in vehicle_root.rglob("*.xml"):
+                relative = source.relative_to(args.reference_root)
+                if is_campaign(relative):
+                    continue
+                tree = edit(relative)
+                changed, count = discount_population(tree.getroot(), 0.5)
+                if changed:
+                    mark(relative, f"vehicle-pop-half({count})")
+
+        team_weapon_root = (
+            args.reference_root / "ebps" / "races" / race / "team_weapons"
+        )
+        if team_weapon_root.exists():
+            for source in team_weapon_root.rglob("*.xml"):
+                relative = source.relative_to(args.reference_root)
+                if is_campaign(relative):
+                    continue
+                tree = edit(relative)
+                changed, count = discount_population(tree.getroot(), 0, minimum=0)
+                if changed:
+                    mark(relative, f"team-weapon-entity-pop-zero({count})")
+
+        race_ebps = args.reference_root / "ebps" / "races" / race
+        for category in ("buildings", "emplacements"):
+            search_root = race_ebps / category
+            if not search_root.exists():
+                continue
+            for source in search_root.rglob("*.xml"):
+                relative = source.relative_to(args.reference_root)
+                if is_campaign(relative):
+                    continue
+                text = source.read_text(encoding="utf-8")
+                if is_defensive_population_target(relative):
+                    tree = edit(relative)
+                    changed, count = discount_population(tree.getroot(), 0.5)
+                    if changed:
+                        mark(relative, f"defense-pop-half({count})")
+                if is_recyclable_building(relative, text):
+                    tree = edit(relative)
+                    if add_ability(tree.getroot(), relative, SALVAGE_ABILITY):
+                        mark(relative, "building-salvage")
+                if is_vehicle_factory(relative, text):
+                    tree = edit(relative)
+                    if add_ability(
+                        tree.getroot(), relative, VEHICLE_WITHDRAW_ABILITY
+                    ):
+                        mark(relative, "vehicle-withdraw")
+
+    for relative, tree in trees.items():
+        sanitized = sanitize_known_stock_validation_issues(tree.getroot(), relative)
+        if sanitized:
+            mark(relative, f"stock-validation-sanitize({sanitized})")
+
+    # This directory is fully generator-owned. Remove overrides that were
+    # required by an older rule but are no longer needed, otherwise stale XML
+    # continues overriding stock data after regeneration.
+    for existing in output_root.rglob("*.xml"):
+        relative = existing.relative_to(output_root)
+        if relative not in reasons:
+            existing.unlink()
+
+    for relative, tree in trees.items():
+        if relative in reasons:
+            write_tree(tree, output_root / relative)
+
+    attrib_root = args.project_root / "assets" / "attrib"
+    attrib_root.mkdir(parents=True, exist_ok=True)
+    index = (
+        f'<mod guid="{args.guid}" '
+        'locdb_path="..\\locdb\\PVE_MINI_TUNING.locdb" '
+        'override_instances="True">\n</mod>\n'
+    )
+    (attrib_root / "PVE_MINI_TUNING.xml").write_text(index, encoding="utf-8")
+
+    counts: dict[str, int] = {}
+    for file_reasons in reasons.values():
+        for reason in file_reasons:
+            key = reason.split("(", 1)[0]
+            counts[key] = counts.get(key, 0) + 1
+    print(f"Generated {len(reasons)} override files")
+    for key in sorted(counts):
+        print(f"  {key}: {counts[key]}")
+
+
+if __name__ == "__main__":
+    main()

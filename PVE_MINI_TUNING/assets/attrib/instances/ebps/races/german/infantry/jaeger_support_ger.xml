@@ -1,0 +1,160 @@
+<instance version="5" description="Jaeger light infantry entity" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1857756808" List.ParentItemID="-1857756808">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="-12779701" List.ParentItemID="-12779701">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="92655310" List.ParentItemID="92655310">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\ballistic_weapon\infantry_anti_tank_weapon\w_panzerfaust_grenadier_ger" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+							<group name="weapon" List.ItemID="117764978" List.ParentItemID="117764978">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\ballistic_weapon\infantry_anti_tank_weapon\w_panzerfaust_grenadier_veteran_3_ger" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\german\infantry\jaeger_support_ger" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="1633401127" List.ParentItemID="1633401127">
+				<float name="hitpoints" value="110" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\sight_ext" List.ItemID="-1857005710" List.ParentItemID="-1857005710">
+				<group name="sight_package">
+					<float name="outer_radius" value="35" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cover_ext" List.ItemID="523788995" List.ParentItemID="523788995">
+				<enum_table name="cover_types">
+					<template_reference name="tp_trench_cover" value="cover_ext_cover_type">
+						<float name="safety_value" value="0" overrideParent="True" />
+					</template_reference>
+				</enum_table>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="559878978" List.ParentItemID="559878978">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="manpower" value="68" overrideParent="True" />
+					</enum_table>
+					<float name="time_seconds" value="6" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\camouflage_ext" List.ItemID="-704111631" List.ParentItemID="-704111631">
+				<template_reference name="first_strike_tree" value="state_tree_reference_info">
+					<state_tree_node name="ActionTree_OpeningBranch" value="" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
+				<enum_table name="upkeep_per_pop_per_minute_override">
+					<float name="manpower" value="1.5" overrideParent="True" />
+				</enum_table>
+				<float name="personnel_pop" value="1" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="832610114" List.ParentItemID="832610114">
+				<enum name="flavour_key" value="wehrmacht" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_inventory_ext" List.ItemID="-1295641152" List.ParentItemID="-1295641152">
+				<enum_table name="category_capacity">
+					<int name="upgrade" value="1" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="-427855829" List.ParentItemID="-427855829">
+				<group name="speech_parameters">
+					<string name="name_code" value="jaeger" overrideParent="True" />
+					<string name="unit_code" value="jaeger_ger" overrideParent="True" />
+				</group>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2168382" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\infantry\jaeger_ger" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1857756808" List.ParentItemID="-1857756808">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="-12779701" List.ParentItemID="-12779701">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="908877974" List.ParentItemID="908877974">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\ballistic_weapon\infantry_anti_tank_weapon\w_panzerfaust_grenadier_ger" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+							<group name="weapon" List.ItemID="543911679" List.ParentItemID="543911679">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\ballistic_weapon\infantry_anti_tank_weapon\w_panzerfaust_grenadier_veteran_3_ger" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\german\infantry\jaeger_support_ger" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="1633401127" List.ParentItemID="1633401127">
+				<float name="hitpoints" value="110" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\sight_ext" List.ItemID="-1857005710" List.ParentItemID="-1857005710">
+				<group name="sight_package">
+					<float name="outer_radius" value="42" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cover_ext" List.ItemID="523788995" List.ParentItemID="523788995">
+				<enum_table name="cover_types">
+					<template_reference name="tp_trench_cover" value="cover_ext_cover_type">
+						<float name="safety_value" value="0" overrideParent="True" />
+					</template_reference>
+				</enum_table>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="559878978" List.ParentItemID="559878978">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="manpower" value="64" overrideParent="True" />
+					</enum_table>
+					<float name="time_seconds" value="6" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\camouflage_ext" List.ItemID="-704111631" List.ParentItemID="-704111631">
+				<template_reference name="first_strike_tree" value="state_tree_reference_info">
+					<state_tree_node name="ActionTree_OpeningBranch" value="" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
+				<enum_table name="upkeep_per_pop_per_minute_override">
+					<float name="manpower" value="1.25" overrideParent="True" />
+				</enum_table>
+				<float name="personnel_pop" value="1" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="832610114" List.ParentItemID="832610114">
+				<enum name="flavour_key" value="wehrmacht" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_inventory_ext" List.ItemID="-1295641152" List.ParentItemID="-1295641152">
+				<enum_table name="category_capacity">
+					<int name="upgrade" value="1" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="-427855829" List.ParentItemID="-427855829">
+				<group name="speech_parameters">
+					<string name="name_code" value="jaeger" overrideParent="True" />
+					<string name="unit_code" value="jaeger_ger" overrideParent="True" />
+				</group>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2168382" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\infantry\jaeger_ger" />
+	</variant>
+</instance>

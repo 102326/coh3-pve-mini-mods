@@ -1,0 +1,26 @@
+<instance version="5" description="" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\afrika_korps\infantry\crew_mg34_tiger_ak" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-1144123807">
+				<float name="personnel_pop" value="1" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2105774" />
+		<instance_reference name="parent_pbg" value="ebps\races\afrika_korps\vehicles\crew\crew_vehicle_ak" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\afrika_korps\infantry\crew_mg34_tiger_ak" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-859226377">
+				<float name="personnel_pop" value="1" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2105774" />
+		<instance_reference name="parent_pbg" value="ebps\races\afrika_korps\vehicles\crew\crew_vehicle_ak" />
+	</variant>
+</instance>

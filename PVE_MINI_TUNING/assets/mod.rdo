@@ -1,0 +1,27 @@
+<DataWarehouse>
+	<!--Mod/-->
+	<DataObject Name="PVE_MINI_TUNING" Type="Mod" Id="18238091655138294183" Version="1">
+		<DataProperty Name="m_description" Type="Object">
+			<DataValue Name="util::ReflectLocString">838485029853934664</DataValue>
+			<!--Mod/util::ReflectLocString/-->
+			<DataObject Name="" Type="util::ReflectLocString" Id="838485029853934664" OwnerId="18238091655138294183">
+				<DataProperty Name="m_modPart2" Type="UInt32" Value="0"/>
+				<DataProperty Name="m_modPart3" Type="UInt32" Value="0"/>
+				<DataProperty Name="m_modPart0" Type="UInt32" Value="0"/>
+				<DataProperty Name="m_modPart1" Type="UInt32" Value="0"/>
+				<DataProperty Name="m_locStringKey" Type="Int32" Value="0"/>
+			</DataObject>
+		</DataProperty>
+		<DataProperty Name="m_name" Type="Object">
+			<DataValue Name="util::ReflectLocString">12193279287298308392</DataValue>
+			<!--Mod/util::ReflectLocString/-->
+			<DataObject Name="" Type="util::ReflectLocString" Id="12193279287298308392" OwnerId="18238091655138294183">
+				<DataProperty Name="m_modPart2" Type="UInt32" Value="4229399428"/>
+				<DataProperty Name="m_modPart3" Type="UInt32" Value="3644877670"/>
+				<DataProperty Name="m_modPart0" Type="UInt32" Value="1831630205"/>
+				<DataProperty Name="m_modPart1" Type="UInt32" Value="1278229041"/>
+				<DataProperty Name="m_locStringKey" Type="Int32" Value="1"/>
+			</DataObject>
+		</DataProperty>
+	</DataObject>
+</DataWarehouse>

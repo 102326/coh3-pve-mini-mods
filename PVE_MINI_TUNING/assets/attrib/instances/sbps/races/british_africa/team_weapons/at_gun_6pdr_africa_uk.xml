@@ -1,0 +1,159 @@
+<instance version="5" description="" template="sbps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_ability_ext" List.ItemID="-608346902" List.ParentItemID="-608346902">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\british\team_weapons\mobile_entrenchment_activate_veteran_uk" List.ItemID="-1367455951" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\british\team_weapons\mobile_entrenchment_deactivate_veteran_uk" List.ItemID="1526978259" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="-2108546035" List.ParentItemID="-2108546035">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="-177224498" List.ParentItemID="-177224498">
+						<instance_reference name="type" value="ebps\races\british_africa\team_weapons\tw_at_gun_6pdr_africa_uk" overrideParent="True" />
+					</group>
+					<group name="loadout_data" List.ItemID="-434383900" List.ParentItemID="-434383900">
+						<instance_reference name="type" value="ebps\races\british_africa\infantry\crew_at_gun_6pdr_africa_uk" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ui_ext" List.ItemID="1041615363" List.ParentItemID="1041615363">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="1766758685" List.ParentItemID="1766758685">
+						<group name="info">
+							<locstring name="screen_name" value="11241709" overrideParent="True" />
+							<file name="icon_name" value="races\british\team_weapons\at_gun_6pdr_africa_uk" overrideParent="True" />
+							<file name="portrait_name" value="races\british\team_weapons\at_gun_6pdr_africa_uk_portrait" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\british\symbols\at_gun_6pdr_uk" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_veterancy_ext" List.ItemID="1669096731" List.ParentItemID="1669096731">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="587715524" List.ParentItemID="587715524">
+						<group name="info">
+							<list name="veterancy_rank_info">
+								<group name="veterancy_rank" List.ItemID="-984536679" List.ParentItemID="-984536679">
+									<template_reference name="brief_text_formatter" value="ui_text_formatter">
+										<locstring name="formatter" value="11266324" overrideParent="True" />
+										<list name="formatter_arguments">
+											<int name="int_value" value="10" overrideParent="True" List.ItemID="1882969167" List.ParentItemID="1882969167" />
+											<locstring name="locstring_value" value="11266308" overrideParent="True" List.ItemID="-1829819691" List.ParentItemID="-1829819691" />
+										</list>
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_type_ext" List.ItemID="1104171085" List.ParentItemID="1104171085">
+				<list name="squad_type_list">
+					<enum name="squad_type" value="tier3" List.ItemID="-1368277896" List.ListAction="Append" />
+				</list>
+				<list name="squad_race_type_list">
+					<instance_reference name="squad_race_type" value="racebps\british_africa" List.ItemID="1005035893" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_speech_ext" List.ItemID="-79714054" List.ParentItemID="-79714054">
+				<string name="squad_speaker_code" value="uk_weapon_crew_direct" overrideParent="True" />
+				<group name="squad_speech_parameters">
+					<string name="squad_unit_code" value="at_gun_6pdr_africa_uk" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="-1334780742" List.ParentItemID="-1334780742">
+				<enum name="unit_type" value="" overrideParent="True" />
+				<int name="importance" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-1663216729">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="203610" />
+		<instance_reference name="parent_pbg" value="sbps\races\common\parent\subclasses\archetypes\team_weapon_crewed_at_gun_parent" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_ability_ext" List.ItemID="-681671103" List.ParentItemID="-681671103">
+				<list name="abilities" overrideParent="True">
+					<instance_reference name="ability" value="abilities\races\common\team_weapons\towing_attach" List.ItemID="1684868056" />
+					<instance_reference name="ability" value="abilities\prioritize_vehicles" List.ItemID="-93124291" />
+					<instance_reference name="ability" value="abilities\races\common\hold_fire" List.ItemID="-150591675" />
+					<instance_reference name="ability" value="abilities\races\british\team_weapons\mobile_entrenchment_activate_veteran_uk" List.ItemID="1164206068" />
+					<instance_reference name="ability" value="abilities\races\british\team_weapons\mobile_entrenchment_deactivate_veteran_uk" List.ItemID="-432616683" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="390452765" List.ParentItemID="390452765">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="1228625395" List.ParentItemID="1228625395">
+						<instance_reference name="type" value="ebps\races\british_africa\team_weapons\tw_at_gun_6pdr_africa_uk" overrideParent="True" />
+					</group>
+					<group name="loadout_data" List.ItemID="-155713899" List.ParentItemID="-155713899">
+						<instance_reference name="type" value="ebps\races\british_africa\infantry\crew_at_gun_6pdr_africa_uk" overrideParent="True" />
+					</group>
+				</list>
+				<int name="extra_unit_index" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_requirement_ext" List.ItemID="-1060140283" List.ParentItemID="-1060140283">
+				<list name="requirement_table" removedIds="-1267641134, 227397123">
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_ui_ext" List.ItemID="1683131104" List.ParentItemID="1683131104">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-450205610" List.ParentItemID="-450205610">
+						<group name="info">
+							<file name="icon_name" value="races\british\team_weapons\at_gun_6pdr_africa_uk" overrideParent="True" />
+							<locstring name="screen_name" value="11241709" overrideParent="True" />
+							<file name="portrait_name" value="races\british\team_weapons\at_gun_6pdr_africa_uk_portrait" overrideParent="True" />
+							<file name="symbol_icon_name" value="races\british\symbols\at_gun_6pdr_uk" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_veterancy_ext" List.ItemID="502458240" List.ParentItemID="502458240">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-1809096252" List.ParentItemID="-1809096252">
+						<group name="info">
+							<list name="veterancy_rank_info">
+								<group name="veterancy_rank" List.ItemID="-2066998944" List.ParentItemID="-2066998944">
+									<template_reference name="brief_text_formatter" value="ui_text_formatter">
+										<locstring name="formatter" value="11266324" overrideParent="True" />
+										<list name="formatter_arguments" overrideParent="True">
+											<int name="int_value" value="20" List.ItemID="1628381901" />
+											<locstring name="locstring_value" value="11265500" List.ItemID="-540031745" />
+											<int name="int_value" value="30" List.ItemID="2121839332" />
+											<locstring name="locstring_value" value="11264545" List.ItemID="2079664281" />
+											<int name="int_value" value="10" List.ItemID="-884909363" />
+											<locstring name="locstring_value" value="11266308" List.ItemID="-1472785881" />
+										</list>
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_type_ext" List.ItemID="-2121998201" List.ParentItemID="-2121998201">
+				<list name="squad_race_type_list" removedIds="-401050069">
+					<instance_reference name="squad_race_type" value="racebps\british_africa" List.ItemID="1945861037" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_speech_ext" List.ItemID="-1660788931" List.ParentItemID="-1660788931">
+				<string name="squad_speaker_code" value="uk_weapon_crew_direct" overrideParent="True" />
+				<group name="squad_speech_parameters">
+					<string name="squad_unit_code" value="at_gun_6pdr_africa_uk" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="-1274632866" List.ParentItemID="-1274632866">
+				<enum name="unit_type" value="" overrideParent="True" />
+				<int name="importance" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-338009295">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="203610" />
+		<instance_reference name="parent_pbg" value="sbps\races\common\parent\subclasses\archetypes\team_weapon_crewed_at_gun_parent" />
+	</variant>
+</instance>

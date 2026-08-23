@@ -1,0 +1,350 @@
+<instance version="5" description="" template="sbps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_capture_strategic_point_ext" List.ItemID="2104481947" List.ParentItemID="2104481947">
+				<float name="capture_rate_multiplier" value="1" overrideParent="True" />
+				<float name="revert_rate_multiplier" value="1" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_combat_behaviour_ext" List.ItemID="1298952002" List.ParentItemID="1298952002">
+				<instance_reference name="range_reticule" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_formation_ext" List.ItemID="27631006" List.ParentItemID="27631006">
+				<group name="squad_distribution_table">
+					<group name="02_soldiers">
+						<float name="units_in_core" value="2" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="03_soldiers">
+						<float name="units_in_core" value="3" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+					</group>
+					<group name="04_soldiers">
+						<float name="units_in_core" value="3" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="05_soldiers">
+						<float name="units_in_core" value="3" overrideParent="True" />
+						<float name="units_in_left_flank" value="1" overrideParent="True" />
+						<float name="units_in_right_flank" value="1" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="06_soldiers">
+						<float name="units_in_core" value="2" overrideParent="True" />
+						<float name="units_in_left_flank" value="2" overrideParent="True" />
+						<float name="units_in_right_flank" value="2" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="09_soldiers">
+						<float name="units_in_core" value="3" overrideParent="True" />
+						<float name="units_in_left_flank" value="2" overrideParent="True" />
+						<float name="units_in_right_flank" value="2" overrideParent="True" />
+						<float name="units_in_scout" value="2" overrideParent="True" />
+					</group>
+					<group name="10_soldiers">
+						<float name="units_in_core" value="4" overrideParent="True" />
+						<float name="units_in_left_flank" value="2" overrideParent="True" />
+						<float name="units_in_right_flank" value="2" overrideParent="True" />
+						<float name="units_in_scout" value="2" overrideParent="True" />
+					</group>
+				</group>
+				<enum_table name="cover_formation_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_heavy_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_light_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_trench_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\wedge" overrideParent="True" />
+				</enum_table>
+				<enum_table name="moving_cover_formation_override_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_heavy_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_light_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_trench_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\wedge" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="-853202734" List.ParentItemID="-853202734">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="-791374396" List.ParentItemID="-791374396">
+						<float name="num" value="2" overrideParent="True" />
+						<instance_reference name="type" value="ebps\races\german\infantry\guastatori_ger" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1687884963" List.ParentItemID="1687884963">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+				<enum_table name="upkeep_per_pop_per_minute_override">
+					<float name="manpower" value="1.5" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_reinforce_ext" List.ItemID="1352158748" List.ParentItemID="1352158748">
+				<group name="time_cost_percentage">
+					<float name="cost_percentage" value="0.5" overrideParent="True" />
+				</group>
+				<group name="ui_info">
+					<file name="symbol_icon_name" value="" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_type_ext" List.ItemID="-828273829" List.ParentItemID="-828273829">
+				<list name="squad_type_list" removedIds="-797908627, 1630635107, -526972046, 546324758">
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_action_tree_ext" List.ItemID="494367626" List.ParentItemID="494367626">
+				<instance_reference name="alternate_command_weight" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_speech_ext" List.ItemID="-1495675653" List.ParentItemID="-1495675653">
+				<string name="squad_speaker_code" value="guastatori" overrideParent="True" />
+				<group name="squad_speech_parameters">
+					<string name="squad_class_code" value="squad_size_variants" overrideParent="True" />
+					<string name="squad_name_code" value="guastatori" overrideParent="True" />
+					<string name="squad_unit_code" value="guastatori_2_man_ger_sp" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_inventory_ext" List.ItemID="1456194728" List.ParentItemID="1456194728">
+				<enum_table name="category_capacity">
+					<int name="upgrade" value="1" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="1709067478" List.ParentItemID="1709067478">
+				<enum name="unit_type" value="" overrideParent="True" />
+				<int name="importance" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_breach_ext" List.ItemID="-684080850" List.ParentItemID="-684080850">
+				<bool name="is_special_weapon_breach" value="True" overrideParent="True" />
+				<enum name="breach_type" value="flamer" overrideParent="True" />
+				<group name="door_kicker_animation_start_positions">
+					<template_reference name="forward" value="basic_data_types\vector3">
+						<float name="x" value="0.966" overrideParent="True" />
+						<float name="z" value="-3.16" overrideParent="True" />
+					</template_reference>
+					<template_reference name="left_45" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+					<template_reference name="right_45" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+					<template_reference name="left_90" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+					<template_reference name="right_90" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+				</group>
+				<group name="executor_animation_start_positions">
+					<template_reference name="forward" value="basic_data_types\vector3">
+						<float name="x" value="-0.754" overrideParent="True" />
+						<float name="z" value="-3.19" overrideParent="True" />
+					</template_reference>
+					<template_reference name="left_45" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+					<template_reference name="left_90" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+					<template_reference name="right_45" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+					<template_reference name="right_90" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+				</group>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2062062" />
+		<instance_reference name="parent_pbg" value="sbps\races\german\infantry\guastatori_ger" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="squadexts" value="sbpextensions\squad_capture_strategic_point_ext" List.ItemID="2104481947" List.ParentItemID="2104481947">
+				<float name="capture_rate_multiplier" value="1" overrideParent="True" />
+				<float name="revert_rate_multiplier" value="1" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_combat_behaviour_ext" List.ItemID="1298952002" List.ParentItemID="1298952002">
+				<instance_reference name="range_reticule" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_formation_ext" List.ItemID="27631006" List.ParentItemID="27631006">
+				<group name="squad_distribution_table">
+					<group name="02_soldiers">
+						<float name="units_in_core" value="2" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="03_soldiers">
+						<float name="units_in_core" value="3" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+					</group>
+					<group name="04_soldiers">
+						<float name="units_in_core" value="3" overrideParent="True" />
+						<float name="units_in_left_flank" value="0" overrideParent="True" />
+						<float name="units_in_right_flank" value="0" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="05_soldiers">
+						<float name="units_in_core" value="3" overrideParent="True" />
+						<float name="units_in_left_flank" value="1" overrideParent="True" />
+						<float name="units_in_right_flank" value="1" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="06_soldiers">
+						<float name="units_in_core" value="2" overrideParent="True" />
+						<float name="units_in_left_flank" value="2" overrideParent="True" />
+						<float name="units_in_right_flank" value="2" overrideParent="True" />
+						<float name="units_in_scout" value="0" overrideParent="True" />
+					</group>
+					<group name="09_soldiers">
+						<float name="units_in_core" value="3" overrideParent="True" />
+						<float name="units_in_left_flank" value="2" overrideParent="True" />
+						<float name="units_in_right_flank" value="2" overrideParent="True" />
+						<float name="units_in_scout" value="2" overrideParent="True" />
+					</group>
+					<group name="10_soldiers">
+						<float name="units_in_core" value="4" overrideParent="True" />
+						<float name="units_in_left_flank" value="2" overrideParent="True" />
+						<float name="units_in_right_flank" value="2" overrideParent="True" />
+						<float name="units_in_scout" value="2" overrideParent="True" />
+					</group>
+				</group>
+				<enum_table name="cover_formation_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_heavy_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_light_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_trench_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\wedge" overrideParent="True" />
+				</enum_table>
+				<enum_table name="moving_cover_formation_override_table">
+					<instance_reference name="tp_defcover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_heavy_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_light_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_negative_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_water_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_smoke_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_garrison_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_trench_cover" value="squad_formations\common\cover" overrideParent="True" />
+					<instance_reference name="tp_road_light_cover" value="squad_formations\common\wedge" overrideParent="True" />
+					<instance_reference name="tp_road_heavy_cover" value="squad_formations\common\wedge" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_loadout_ext" List.ItemID="-853202734" List.ParentItemID="-853202734">
+				<list name="unit_list">
+					<group name="loadout_data" List.ItemID="-791374396" List.ParentItemID="-791374396">
+						<float name="num" value="2" overrideParent="True" />
+						<instance_reference name="type" value="ebps\races\german\infantry\guastatori_ger" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1687884963" List.ParentItemID="1687884963">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+				<enum_table name="upkeep_per_pop_per_minute_override">
+					<float name="manpower" value="1.5" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_reinforce_ext" List.ItemID="1352158748" List.ParentItemID="1352158748">
+				<group name="time_cost_percentage">
+					<float name="cost_percentage" value="0.5" overrideParent="True" />
+				</group>
+				<group name="ui_info">
+					<file name="symbol_icon_name" value="" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_type_ext" List.ItemID="-828273829" List.ParentItemID="-828273829">
+				<list name="squad_type_list" removedIds="-797908627, 1630635107, -526972046, -1049863760">
+				</list>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_action_tree_ext" List.ItemID="494367626" List.ParentItemID="494367626">
+				<instance_reference name="alternate_command_weight" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_speech_ext" List.ItemID="-1495675653" List.ParentItemID="-1495675653">
+				<string name="squad_speaker_code" value="guastatori" overrideParent="True" />
+				<group name="squad_speech_parameters">
+					<string name="squad_class_code" value="squad_size_variants" overrideParent="True" />
+					<string name="squad_name_code" value="guastatori" overrideParent="True" />
+					<string name="squad_unit_code" value="guastatori_2_man_ger_sp" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_inventory_ext" List.ItemID="1456194728" List.ParentItemID="1456194728">
+				<enum_table name="category_capacity">
+					<int name="upgrade" value="1" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="1709067478" List.ParentItemID="1709067478">
+				<enum name="unit_type" value="" overrideParent="True" />
+				<int name="importance" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="squadexts" value="sbpextensions\squad_breach_ext" List.ItemID="-684080850" List.ParentItemID="-684080850">
+				<bool name="is_special_weapon_breach" value="True" overrideParent="True" />
+				<enum name="breach_type" value="flamer" overrideParent="True" />
+				<group name="door_kicker_animation_start_positions">
+					<template_reference name="forward" value="basic_data_types\vector3">
+						<float name="x" value="0.966" overrideParent="True" />
+						<float name="z" value="-3.16" overrideParent="True" />
+					</template_reference>
+					<template_reference name="left_45" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+					<template_reference name="right_45" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+					<template_reference name="left_90" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+					<template_reference name="right_90" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+				</group>
+				<group name="executor_animation_start_positions">
+					<template_reference name="forward" value="basic_data_types\vector3">
+						<float name="x" value="-0.754" overrideParent="True" />
+						<float name="z" value="-3.19" overrideParent="True" />
+					</template_reference>
+					<template_reference name="left_45" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+					<template_reference name="left_90" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+					<template_reference name="right_45" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+					<template_reference name="right_90" value="basic_data_types\vector3">
+						<float name="x" value="0" overrideParent="True" />
+						<float name="z" value="0" overrideParent="True" />
+					</template_reference>
+				</group>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2062062" />
+		<instance_reference name="parent_pbg" value="sbps\races\german\infantry\guastatori_ger" />
+	</variant>
+</instance>

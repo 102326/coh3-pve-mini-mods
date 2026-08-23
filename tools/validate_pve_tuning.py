@@ -1,0 +1,298 @@
+from __future__ import annotations
+
+import math
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+
+REFERENCE = Path(r"E:\daima\CoH3\_coh3_reference\ReferenceAttributes\instances")
+PROJECT = Path(r"E:\daima\CoH3\PVE_MINI_TUNING")
+OUTPUT = PROJECT / "assets" / "attrib" / "instances"
+POPULATION_EXT = r"ebpextensions\population_ext"
+SQUAD_POPULATION_EXT = r"sbpextensions\squad_population_ext"
+SALVAGE = r"abilities\races\common\buildings\salvage_emplacement_common"
+VEHICLE_WITHDRAW = (
+    r"abilities\races\british\building\withdraw_and_refit_tanks_uk"
+)
+PRIEST_RELATIVE = Path(
+    r"ebps\races\british_africa\vehicles\priest_africa_uk.xml"
+)
+TANKHUNTER_SPECIALIST_RELATIVE = Path(
+    r"sbps\races\german\infantry\specialist\panzergrenadier_tankhunter_specialist_ger.xml"
+)
+BROKEN_STOCK_INSTANCE_VALUES = {
+    r"ebps\races\american\vehicles\m20_utility_car_us",
+    r"sbps\races\american\vehicles\m20_utility_car_us",
+    r"attachments\attachment_lists\races\british_africa\vehicles\priest_africa",
+    r"ebps\races\british_africa\wrecks\priest_wreck_africa_uk",
+    r"ebps\races\british_africa\weapons\explosive_weapons\heavy_artillery\w_25pdr_priest_dummy_africa_uk",
+    r"ebps\races\british\weapons\explosive_weapons\heavy_artillery\w_25pdr_priest_uk",
+    r"ebps\races\british\weapons\explosive_weapons\heavy_artillery\w_25pdr_priest_ap_uk",
+    r"upgrade\american\campaign\company\infantry\active_unlocks\c_infantry_unlock_105mm_howitzer_core_us",
+    r"upgrade\american\campaign\company\infantry\active_unlocks\specialization_unlocks\c_infantry_105mm_howitzer_cost_reduction_us",
+    r"upgrade\american\campaign\company\infantry\active_unlocks\specialization_unlocks\c_infantry_105mm_howitzer_zero_in_us",
+    r"abilities\races\american\infantry\c_infantry_rangers_recon_training_fow_detection_us",
+    r"attachments\attachment_lists\races\afrika_korps\vehicles\halftrack_logistics_ak",
+    r"abilities\races\german\veterancy\mountain\flare_gebirgsjagers_vet_ger",
+    r"abilities\races\german\infantry\mountain_zeal_squad_ger",
+    r"ebps\races\british\weapons\explosive_weapons\grenade\w_hand_mortar_flare_canadian_uk",
+}
+
+
+def population_extensions(root: ET.Element, extension: str) -> list[ET.Element]:
+    return root.findall(f".//template_reference[@value='{extension}']")
+
+
+def check_value(
+    relative: Path,
+    extension: str,
+    field_name: str,
+    expected: float,
+    errors: list[str],
+) -> None:
+    root = ET.parse(OUTPUT / relative).getroot()
+    extensions = population_extensions(root, extension)
+    if not extensions:
+        errors.append(f"{relative}: missing {extension}")
+        return
+    for item in extensions:
+        field = item.find(f"float[@name='{field_name}']")
+        if field is None or float(field.get("value", "nan")) != expected:
+            errors.append(f"{relative}: {field_name} is not {expected:g}")
+
+
+def check_infantry_population(relative: Path, errors: list[str]) -> None:
+    source_root = ET.parse(REFERENCE / relative).getroot()
+    output_root = ET.parse(OUTPUT / relative).getroot()
+    source_variants = source_root.findall("variant")
+    output_variants = output_root.findall("variant")
+    if len(source_variants) != len(output_variants):
+        errors.append(f"{relative}: infantry variant count mismatch")
+        return
+
+    for variant_index, (source_variant, output_variant) in enumerate(
+        zip(source_variants, output_variants)
+    ):
+        source_ext = source_variant.find(
+            f"list[@name='extensions']/template_reference[@value='{POPULATION_EXT}']"
+        )
+        source_field = (
+            source_ext.find("float[@name='personnel_pop']")
+            if source_ext is not None
+            else None
+        )
+        explicitly_zero = (
+            source_field is not None
+            and float(source_field.get("value", "0")) == 0
+        )
+        expected = 0 if explicitly_zero else 1
+
+        output_ext = output_variant.find(
+            f"list[@name='extensions']/template_reference[@value='{POPULATION_EXT}']"
+        )
+        output_field = (
+            output_ext.find("float[@name='personnel_pop']")
+            if output_ext is not None
+            else None
+        )
+        actual = (
+            float(output_field.get("value", "nan"))
+            if output_field is not None
+            else math.nan
+        )
+        if actual != expected:
+            errors.append(
+                f"{relative} variant {variant_index}: "
+                f"personnel_pop is {actual:g}, expected {expected}"
+            )
+
+
+def check_discounted_population(
+    relative: Path,
+    output_root: ET.Element,
+    errors: list[str],
+    multiplier: float,
+    minimum: int = 1,
+) -> bool:
+    source_root = ET.parse(REFERENCE / relative).getroot()
+    old_exts = population_extensions(source_root, POPULATION_EXT)
+    new_exts = population_extensions(output_root, POPULATION_EXT)
+    if len(old_exts) != len(new_exts):
+        errors.append(f"{relative}: population extension mismatch")
+        return False
+    had_positive_population = False
+    for variant_index, (old_ext, new_ext) in enumerate(zip(old_exts, new_exts)):
+        for field_name in ("personnel_pop", "vehicle_pop", "medic_pop"):
+            old_field = old_ext.find(f"float[@name='{field_name}']")
+            if old_field is None:
+                continue
+            old_value = float(old_field.get("value", "0"))
+            if old_value <= 0:
+                continue
+            had_positive_population = True
+            expected = max(minimum, math.floor(old_value * multiplier))
+            new_field = new_ext.find(f"float[@name='{field_name}']")
+            actual = (
+                float(new_field.get("value", "nan"))
+                if new_field is not None
+                else math.nan
+            )
+            if actual != expected:
+                errors.append(
+                    f"{relative} variant {variant_index}: "
+                    f"{field_name} {old_value:g} -> {actual:g}, expected {expected}"
+                )
+    return had_positive_population
+
+
+def main() -> None:
+    errors: list[str] = []
+    files = sorted(OUTPUT.rglob("*.xml"))
+    salvage_files = 0
+    vehicle_withdraw_files = 0
+    categories = {
+        "infantry_entity": 0,
+        "squad_extra": 0,
+        "special_squad_extra": 0,
+        "vehicle": 0,
+        "team_weapon_entity": 0,
+        "defense": 0,
+        "defense_discounted": 0,
+        "other": 0,
+    }
+
+    for output_file in files:
+        relative = output_file.relative_to(OUTPUT)
+        lowered = str(relative).lower()
+        try:
+            output_root = ET.parse(output_file).getroot()
+        except ET.ParseError as exc:
+            errors.append(f"{relative}: XML parse failed: {exc}")
+            continue
+
+        values = [node.get("value", "") for node in output_root.iter()]
+        if SALVAGE in values:
+            salvage_files += 1
+        if VEHICLE_WITHDRAW in values:
+            vehicle_withdraw_files += 1
+
+        if lowered.startswith("ebps\\races\\") and "\\infantry\\" in lowered:
+            categories["infantry_entity"] += 1
+            check_infantry_population(relative, errors)
+        elif lowered.startswith("sbps\\races\\") and (
+            "\\infantry\\" in lowered or "\\team_weapons\\" in lowered
+        ):
+            categories["squad_extra"] += 1
+            check_value(relative, SQUAD_POPULATION_EXT, "personnel_pop", 0, errors)
+        elif lowered.startswith("sbps\\races\\") and (
+            "\\emplacements\\" in lowered
+            or "\\squad_size_variants\\" in lowered
+        ):
+            categories["special_squad_extra"] += 1
+            check_value(relative, SQUAD_POPULATION_EXT, "personnel_pop", 0, errors)
+        elif lowered.startswith("ebps\\races\\") and "\\vehicles\\" in lowered:
+            categories["vehicle"] += 1
+            check_discounted_population(relative, output_root, errors, 0.5)
+        elif lowered.startswith("ebps\\races\\") and "\\team_weapons\\" in lowered:
+            categories["team_weapon_entity"] += 1
+            check_discounted_population(
+                relative,
+                output_root,
+                errors,
+                0,
+                minimum=0,
+            )
+        elif lowered.startswith("ebps\\races\\") and (
+            "\\buildings\\defensive\\" in lowered
+            or "\\emplacements\\" in lowered
+        ):
+            categories["defense"] += 1
+            if check_discounted_population(relative, output_root, errors, 0.5):
+                categories["defense_discounted"] += 1
+            source_root = ET.parse(REFERENCE / relative).getroot()
+            resource_names = {"manpower", "munition", "fuel"}
+            old_resources = [
+                (node.get("name"), node.get("value"))
+                for node in source_root.iter("float")
+                if node.get("name") in resource_names
+            ]
+            new_resources = [
+                (node.get("name"), node.get("value"))
+                for node in output_root.iter("float")
+                if node.get("name") in resource_names
+            ]
+            if old_resources != new_resources:
+                errors.append(f"{relative}: resource cost field changed")
+        else:
+            categories["other"] += 1
+
+        if relative.name.lower().startswith("hq_"):
+            errors.append(f"{relative}: headquarters must not be tuning-overridden")
+
+    if len(files) != 445:
+        errors.append(f"override file count is {len(files)}, expected 445")
+    if salvage_files != 39:
+        errors.append(f"salvage building count is {salvage_files}, expected 39")
+    if vehicle_withdraw_files != 13:
+        errors.append(
+            f"vehicle withdraw building count is {vehicle_withdraw_files}, expected 13"
+        )
+    if categories["defense_discounted"] != 11:
+        errors.append(
+            "defensive-structure population discount count is "
+            f"{categories['defense_discounted']}, expected 11"
+        )
+    if categories["special_squad_extra"] != 6:
+        errors.append(
+            f"special squad-extra cleanup count is {categories['special_squad_extra']}, expected 6"
+        )
+
+    priest_root = ET.parse(OUTPUT / PRIEST_RELATIVE).getroot()
+    bad_priest_fields = [
+        field
+        for field in priest_root.findall(".//file[@name='alternate_sua']")
+        if "m7b1_priest\\body\\chassis\\chassis" in field.get("value", "").lower()
+    ]
+    if bad_priest_fields:
+        errors.append("Priest still contains the broken stock alternate_sua reference")
+
+    remaining_broken_refs = []
+    for output_file in files:
+        root = ET.parse(output_file).getroot()
+        for reference in root.findall(".//instance_reference"):
+            value = reference.get("value", "").lower()
+            if value in BROKEN_STOCK_INSTANCE_VALUES:
+                remaining_broken_refs.append(
+                    f"{output_file.relative_to(OUTPUT)}: {value}"
+                )
+    if remaining_broken_refs:
+        errors.append(
+            "known broken stock instance references remain: "
+            + "; ".join(remaining_broken_refs)
+        )
+
+    print(f"override XML files: {len(files)}")
+    print(f"infantry entity population files: {categories['infantry_entity']}")
+    print(f"squad extra population files: {categories['squad_extra']}")
+    print(f"special squad-extra cleanup files: {categories['special_squad_extra']}")
+    print(f"vehicle population files: {categories['vehicle']}")
+    print(f"team-weapon entity population files: {categories['team_weapon_entity']}")
+    print(f"defensive-structure population files: {categories['defense']}")
+    print(
+        "defensive structures with positive discounted population: "
+        f"{categories['defense_discounted']}"
+    )
+    print(f"building/recycle-only files: {categories['other']}")
+    print(f"buildings with salvage: {salvage_files}")
+    print(f"vehicle factories with withdraw/refit: {vehicle_withdraw_files}")
+
+    if errors:
+        print("FAILED")
+        for error in errors:
+            print(f"  {error}")
+        raise SystemExit(1)
+    print("PASS")
+
+
+if __name__ == "__main__":
+    main()

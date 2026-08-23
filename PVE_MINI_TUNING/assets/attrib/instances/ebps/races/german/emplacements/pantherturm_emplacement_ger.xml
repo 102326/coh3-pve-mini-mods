@@ -1,0 +1,1281 @@
+<instance version="5" description="" template="ebps">
+	<variant name="default">
+		<list name="extensions" removedIds="-666148685">
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-950802510" List.ParentItemID="-950802510">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="-1767603697" List.ParentItemID="-1767603697">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-915817181" List.ParentItemID="-915817181">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\ballistic_weapon\tank_gun\w_75mm_pantherturm_ger" overrideParent="True" />
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="turret_attachment_point" overrideParent="True" />
+										</template_reference>
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+						<string name="base_marker" value="" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-244230278" List.ParentItemID="-244230278">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\german\buildings\pantherturm_base" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="-1477088637" List.ParentItemID="-1477088637">
+				<float name="hitpoints" value="1080" overrideParent="True" />
+				<float name="weapon_priority" value="0" overrideParent="True" />
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_uniform">
+					<float name="armor" value="35" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="227087905" List.ParentItemID="227087905">
+				<list name="race_type_list" removedIds="-767654244">
+					<instance_reference name="race_type" value="racebps\british_africa" List.ItemID="525616219" List.ListAction="Append" />
+				</list>
+				<list name="unit_type_list" removedIds="1150961226, -339950148">
+					<enum name="unit_type" value="emplacement_atg" List.ItemID="-445494406" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="645934729" List.ParentItemID="645934729">
+				<float name="decorator_height" value="3" overrideParent="True" />
+				<string name="hotkey_name" value="D" overrideParent="True" />
+				<file name="icon_name" value="races\german\buildings\pantherturm_ger" overrideParent="True" />
+				<bool name="minimap_teamcolor" value="True" overrideParent="True" />
+				<float name="minimap_icon_scale" value="0.2" overrideParent="True" />
+				<file name="portrait_name" value="races\german\buildings\pantherturm_ger_portrait" overrideParent="True" />
+				<locstring name="brief_text" value="11270116" overrideParent="True" />
+				<locstring name="extra_text" value="0" overrideParent="True" />
+				<locstring name="screen_name" value="11270115" overrideParent="True" />
+				<file name="minimap_icon" value="common\units\symbols\emplacement_symbol" overrideParent="True" />
+				<file name="symbol_icon_name" value="races\german\symbols\pantherturm" overrideParent="True" />
+				<locstring name="help_text" value="11235812" overrideParent="True" />
+				<int name="global_unit_control_row" value="3" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="-961217763" List.ParentItemID="-961217763">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="fuel" value="35" overrideParent="True" />
+						<float name="manpower" value="200" overrideParent="True" />
+					</enum_table>
+					<float name="time_seconds" value="35" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\presentation_override_ext" List.ItemID="-1539987219" List.ParentItemID="-1539987219">
+				<list name="race_mapping_list">
+					<group name="race_mapping" List.ItemID="-68442601" List.ParentItemID="-68442601">
+						<instance_reference name="race_key" value="racebps\british" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="-847487491" List.ParentItemID="-847487491">
+						<instance_reference name="race_key" value="racebps\germans" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="-1171150224" List.ParentItemID="-1171150224">
+						<instance_reference name="race_key" value="racebps\afrika_korps" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="545687160" List.ParentItemID="545687160">
+						<instance_reference name="race_key" value="racebps\americans" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="-1369668259" List.ListAction="Append">
+						<instance_reference name="race_key" value="racebps\british_africa" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_react_tree_ext" List.ItemID="-247681698" List.ParentItemID="-247681698">
+				<state_tree_node name="ActionTree_OpeningBranch" value="hit_basebuilding" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-1913826462" List.ParentItemID="-1913826462">
+				<enum name="flavour_key" value="british" overrideParent="True" />
+				<instance_reference name="default_role" value="animation_role\buildings\defenses\pantherturm" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="-1126891653" List.ParentItemID="-1126891653">
+				<group name="speech_parameters">
+					<string name="name_code" value="tw_howitzer_105mm_us" overrideParent="True" />
+					<string name="unit_code" value="pantherturm_artillery" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="724727041" List.ParentItemID="724727041">
+				<float name="construction_transition_time" value="1.36666" overrideParent="True" />
+				<instance_reference name="on_construction_squad" value="sbps\races\german\emplacements\pantherturm_emplacement_ger" overrideParent="True" />
+				<float name="ui_range_radius" value="50" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\impass_ext" List.ItemID="1940997599" List.ParentItemID="1940997599">
+				<list name="block_path">
+					<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="-1026639036" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\requirement_ext" List.ItemID="-864907196" List.ParentItemID="-864907196">
+				<list name="requirement_table" removedIds="350777801">
+					<template_reference name="required" value="requirements\required_player_upgrade" List.ItemID="692206523" List.ParentItemID="692206523">
+						<enum name="reason" value="usage_and_display" overrideParent="True" />
+						<instance_reference name="upgrade_name" value="upgrade\german\battlegroups\last_stand\last_stand_last_ditch_defenses_ger" overrideParent="True" />
+					</template_reference>
+					<template_reference name="required" value="requirements\required_any_in_list" List.ItemID="28471005" List.ListAction="Append">
+						<enum name="reason" value="usage" />
+						<locstring name="ui_name" value="0" />
+						<list name="requirements">
+							<template_reference name="requirement" value="requirements\required_structure" List.ItemID="-845614277">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<instance_reference name="structure_name" value="ebps\races\german\buildings\production\mechanized_kompanie_ger" />
+								<int name="required_structure_count" value="1" />
+								<bool name="check_team" value="False" />
+								<bool name="require_construction_complete" value="True" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_structure" List.ItemID="-200694094">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<instance_reference name="structure_name" value="ebps\races\german\buildings\production\support_armory_ger" />
+								<int name="required_structure_count" value="1" />
+								<bool name="check_team" value="False" />
+								<bool name="require_construction_complete" value="True" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_structure" List.ItemID="-1271435102">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<instance_reference name="structure_name" value="ebps\races\german\buildings\production\panzer_armory_ger" />
+								<int name="required_structure_count" value="1" />
+								<bool name="check_team" value="False" />
+								<bool name="require_construction_complete" value="True" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+							</template_reference>
+						</list>
+					</template_reference>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="-1337819682" List.ParentItemID="-1337819682">
+				<list name="race_list" removedIds="247152992, -430306355, 1763638940, 482250342, 1417233971">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_tree_ext" List.ItemID="-2004874906" List.ParentItemID="-2004874906">
+				<state_tree_node name="ActionTree_OpeningBranch" value="entity_emplacement_root" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\audio_ext" overrideParent="True" List.ItemID="-1775479576" List.ListAction="Append">
+				<string name="single_select_event" value="sfx_ui_buildings_select_bunker" overrideParent="True" />
+				<int name="combat_importance" value="0" />
+				<int name="music_importance" value="0" />
+				<list name="rtpc_events">
+				</list>
+				<list name="select_audible_to_relation_list">
+				</list>
+				<bool name="migrate_to_squad_audio_object" value="False" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="1449645118">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="2062516246" List.ListAction="Append" />
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2166155" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\emplacements\emplacement_direct_fire_parent" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="1008722808">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="366238037">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-1147806559">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\ballistic_weapon\tank_gun\w_75mm_pantherturm_ger" />
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="turret_attachment_point" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="False" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+								</template_reference>
+								<group name="heading">
+									<float name="x" value="0" />
+									<float name="y" value="0" />
+									<float name="z" value="1" />
+								</group>
+								<float name="length" value="3" />
+								<group name="origin">
+									<float name="x" value="-0.00511" />
+									<float name="y" value="4" />
+									<float name="z" value="-0.31433" />
+								</group>
+								<enum name="type" value="default" />
+							</group>
+						</list>
+						<float name="parent_hardpoint" value="-1" />
+						<bool name="receives_attack_commands" value="True" />
+						<string name="base_marker" value="" />
+						<list name="preferred_inventory_item_categories">
+						</list>
+						<list name="firing_offset_markers">
+						</list>
+						<string name="offhand_marker" value="" />
+						<bool name="initialize_weapons_on_creation" value="True" />
+					</group>
+				</list>
+				<bool name="reject_attack_command" value="False" />
+				<int name="sight_hardpoint" value="-1" />
+				<group name="attack_move">
+					<float name="attack_move_targeting_range" value="30" />
+				</group>
+				<group name="idle_targeting">
+					<float name="idle_targeting_range" value="15" />
+				</group>
+				<template_reference name="kill_action_tree" value="state_tree_reference_info">
+					<state_tree_node name="ActionTree_OpeningBranch" value="" />
+				</template_reference>
+				<bool name="unequip_weapons_on_death" value="True" />
+				<bool name="ui_show_most_progressed_weapon_reload" value="False" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-582180837">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\german\buildings\pantherturm_base" />
+				<file name="alternate_sua" value="" />
+				<bool name="always_revealed_in_fow" value="False" />
+				<bool name="is_visible_in_game" value="True" />
+				<int name="precise_size" value="-1" />
+				<enum name="default_spawn_type" value="" />
+				<instance_reference name="unit_badge" value="" />
+				<bool name="is_spawned_when_not_in_interactive_area" value="True" />
+				<bool name="is_wreck" value="False" />
+				<float name="animator_scale" value="100" />
+				<bool name="browsable_in_editor" value="True" />
+				<float name="entity_scale" value="100" />
+				<enum name="subclass_type" value="Generic" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="1600308909">
+				<bool name="regeneration_disabled" value="False" />
+				<bool name="reveal_to_all_on_death" value="False" />
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_uniform">
+					<float name="armor" value="35" />
+				</template_reference>
+				<bool name="can_repair" value="True" />
+				<bool name="cuttable" value="False" />
+				<string name="death_event_name" value="Death" />
+				<float name="death_seconds" value="1" />
+				<bool name="delete_when_dead" value="True" />
+				<bool name="force_attacker_memory" value="False" />
+				<float name="hitpoints" value="1080" />
+				<bool name="is_invincible" value="False" />
+				<bool name="is_salvagable_wreck" value="False" />
+				<instance_reference name="rebuilt_entity" value="" />
+				<instance_reference name="rebuilt_squad" value="" />
+				<bool name="rebuilt_use_wreck_owner" value="True" />
+				<bool name="receive_weapon_cover_modifiers" value="False" />
+				<float name="regeneration" value="0" />
+				<bool name="remove_from_pathfinding_on_death" value="True" />
+				<bool name="ui_can_scuttle" value="False" />
+				<float name="target_size" value="26" />
+				<float name="weapon_priority" value="-80" />
+				<template_reference name="wreck_entity_option" value="options\none">
+				</template_reference>
+				<enum name="armor_type" value="None" />
+				<enum name="allegiance_override" value="none" />
+				<bool name="not_default_attackable" value="False" />
+				<bool name="can_be_damaged_by_ally" value="False" />
+				<enum_table name="armor_scaler_by_damage_type">
+					<float name="True Damage" value="1" />
+					<float name="flame" value="1" />
+					<float name="ballistic" value="1" />
+					<float name="explosive" value="1" />
+				</enum_table>
+				<state_tree_node name="death_action_tree" value="" />
+				<template_reference name="self_destruct_action_tree" value="state_tree_reference_info">
+					<state_tree_node name="ActionTree_OpeningBranch" value="" />
+				</template_reference>
+				<template_reference name="rebuilt_entity_action_tree" value="state_tree_reference_info">
+					<state_tree_node name="ActionTree_OpeningBranch" value="" />
+				</template_reference>
+				<template_reference name="on_received_damage_action_tree" value="state_tree_reference_info">
+					<state_tree_node name="ActionTree_OpeningBranch" value="" />
+				</template_reference>
+				<state_tree_node name="on_reach_invulnerable_min_cap_entity_state_tree_ref" value="" />
+				<state_tree_node name="on_reach_max_health_entity_state_tree_ref" value="" />
+				<list name="restore_hook_offsets">
+				</list>
+				<bool name="can_be_restored" value="False" />
+				<bool name="can_be_damaged_by_ally_default_attack_allowed" value="True" />
+				<bool name="can_be_targeted_by_ally" value="False" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_object_ext" List.ItemID="1272800580">
+				<instance_reference name="hit_material" value="hit_material\metal" />
+				<float name="hit_chance" value="1" />
+				<template_reference name="projectile_reflect_option" value="options\none">
+				</template_reference>
+				<enum name="projectile_collision_check_type" value="main_simbox_only" />
+				<group name="shot_collision">
+					<enum_table name="pass_through_relation">
+						<bool name="undefined" value="False" />
+						<bool name="enemy" value="False" />
+						<bool name="ally" value="True" />
+						<bool name="neutral" value="False" />
+					</enum_table>
+					<enum_table name="pass_through_projectile">
+						<bool name="tp_artillery" value="False" />
+						<bool name="tp_collide" value="False" />
+						<bool name="tp_vehicle_collide" value="True" />
+						<bool name="tp_piercing_blockers_only" value="True" />
+						<bool name="tp_throw" value="True" />
+					</enum_table>
+					<bool name="pass_through_weapon_ranged_non_projectile" value="False" />
+					<bool name="collide_with_missed_ranged_weapon_shots" value="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\holdable_ext" List.ItemID="436173586">
+				<enum name="holdable" value="hold_large_gun" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\marker_ext" List.ItemID="-2014137847">
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\modifier_ext" List.ItemID="-496591834">
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\sight_ext" List.ItemID="1645465662">
+				<float name="reveal_area_on_death_time" value="3" />
+				<float name="reveal_area_on_death_radius" value="5" />
+				<group name="detect_camouflage">
+					<float name="tp_global" value="10" />
+					<float name="tp_mine" value="-1" />
+					<float name="tp_unit" value="-1" />
+					<float name="tp_democharge" value="-1" />
+				</group>
+				<bool name="extended_sight" value="False" />
+				<float name="extended_sight_radius" value="90" />
+				<group name="sight_package">
+					<float name="inner_height" value="2.5" />
+					<float name="inner_radius" value="0" />
+					<float name="outer_height" value="0" />
+					<float name="outer_radius" value="35" />
+					<float name="cone_angle" value="360" />
+					<float name="cone_start_radius" value="0" />
+				</group>
+				<list name="specific_detector_actions">
+				</list>
+				<group name="vertical_truesight">
+					<bool name="enable" value="True" />
+					<float name="tolerance" value="1" />
+					<float name="eye_height" value="2.5" />
+				</group>
+				<bool name="blockers_check_bounding_box" value="True" />
+				<bool name="camouflage_detection_enabled" value="True" />
+				<bool name="camouflage_detection_respects_fog_of_war_vision" value="True" />
+				<bool name="camouflage_detection_respects_shot_blockers" value="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\sim_entity_ext" List.ItemID="-810352152">
+				<float name="rotate_snap" value="360" />
+				<bool name="kill_paradrop" value="False" />
+				<enum name="transferable" value="None" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="1972581791">
+				<list name="race_type_list">
+					<instance_reference name="race_type" value="racebps\british_africa" List.ItemID="-1069182960" />
+				</list>
+				<list name="unit_type_list">
+					<enum name="unit_type" value="cover_object" List.ItemID="-809249382" />
+					<enum name="unit_type" value="building" List.ItemID="879458452" />
+					<enum name="unit_type" value="emplacement" List.ItemID="-1856229357" />
+				</list>
+				<enum name="weapon_targeting" value="automatic" />
+				<enum_table name="weapon_category_targeting_filter">
+					<bool name="1melee" value="True" />
+					<bool name="2ranged" value="True" />
+					<bool name="3siege" value="True" />
+					<bool name="4charge" value="True" />
+					<bool name="5brace" value="True" />
+					<bool name="6auto_ability_cast" value="True" />
+					<bool name="7single_cast_ability" value="True" />
+					<bool name="8dummy" value="True" />
+				</enum_table>
+				<bool name="intersection_testing" value="True" />
+				<list name="attack_target_restriction_on_attacker">
+				</list>
+				<list name="attack_target_restriction_on_victim">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="-575306905">
+				<locstring name="help_text" value="11235812" />
+				<locstring name="brief_text" value="11270116" />
+				<locstring name="extra_text" value="0" />
+				<bool name="ap_killed_kicker" value="True" />
+				<bool name="ap_loss_kicker" value="True" />
+				<float name="decorator_height" value="3" />
+				<string name="extra_text_deprecated" value="" />
+				<bool name="ghost_enable" value="True" />
+				<string name="hotkey_name" value="D" />
+				<file name="icon_name" value="races\german\buildings\pantherturm_ger" />
+				<enum name="kill_type" value="building" />
+				<colour name="minimap_color" value="*" />
+				<bool name="minimap_enable" value="True" />
+				<bool name="minimap_team_only" value="False" />
+				<bool name="minimap_teamcolor" value="True" />
+				<string name="overlay_name" value="" />
+				<bool name="reveal_for_decryption" value="False" />
+				<locstring name="screen_name" value="11270115" />
+				<enum name="selection_name" value="building" />
+				<float name="selection_scale" value="1" />
+				<enum name="selection_type" value="single_entity_select" />
+				<locstring name="tooltip_txt" value="0" />
+				<int name="ui_priority" value="0" />
+				<file name="minimap_icon" value="common\units\symbols\emplacement_symbol" />
+				<float name="minimap_icon_scale" value="0.2" />
+				<file name="portrait_icon" value="" />
+				<locstring name="screen_name_short" value="0" />
+				<bool name="show_in_build_log" value="True" />
+				<bool name="show_entity_appearance" value="True" />
+				<locstring name="screen_name_world" value="0" />
+				<locstring name="help_text_world" value="0" />
+				<locstring name="extra_text_world" value="0" />
+				<enum name="map_rotation_type_override" value="heading" />
+				<file name="symbol_icon_name" value="races\german\symbols\pantherturm" />
+				<enum name="occlusion_state" value="occlude_others" />
+				<enum name="decorator_visibility" value="default" />
+				<bool name="skin_pack_override" value="False" />
+				<string name="skin_summer" value="" />
+				<string name="skin_winter" value="" />
+				<enum name="targeting_and_bandbox_selection_priority" value="lowest" />
+				<enum name="selection_method" value="terrain_obb_mesh" />
+				<group name="terrain_info_display_offset">
+					<float name="x" value="0" />
+					<float name="y" value="0" />
+				</group>
+				<string name="decorator_ledger_key" value="" />
+				<instance_reference name="decorator_ledger_bar_style" value="" />
+				<enum name="selection_name_squad_override" value="" />
+				<string name="selection_grouping_ledger_key" value="" />
+				<string name="debug_text" value="" />
+				<string name="selection_datatemplate" value="" />
+				<bool name="use_construction_range_on_selection" value="False" />
+				<bool name="use_combat_range_on_selection" value="True" />
+				<bool name="is_armoured" value="False" />
+				<string name="decorator_data_template" value="" />
+				<enum name="ui_combine_type" value="intersection" />
+				<bool name="spotted_on_spawn" value="False" />
+				<instance_reference name="district_info" value="" />
+				<bool name="force_facing_and_range_visual_to_center_on_entity" value="False" />
+				<bool name="is_unique_to_race" value="False" />
+				<float name="kicker_offset" value="0" />
+				<file name="portrait_name" value="races\german\buildings\pantherturm_ger_portrait" />
+				<group name="selection_secondary_bounds_scale">
+					<float name="x" value="1" />
+					<float name="y" value="1" />
+					<float name="z" value="1" />
+				</group>
+				<enum name="decorator" value="" />
+				<int name="map_layer" value="0" />
+				<enum name="map_mark" value="" />
+				<group name="ui_codex_info">
+					<int name="priority" value="0" />
+					<bool name="exclusive" value="False" />
+					<group name="ui_position">
+						<int name="ui_position_column" value="-1" />
+						<int name="ui_position_row" value="-1" />
+					</group>
+				</group>
+				<list name="custom_selection_obbs">
+				</list>
+				<list name="ui_extra_infos">
+				</list>
+				<enum name="screen_name_visibility" value="visible" />
+				<template_reference name="help_text_formatter" value="">
+				</template_reference>
+				<template_reference name="extra_text_formatter" value="">
+				</template_reference>
+				<template_reference name="extra_text_world_formatter" value="">
+				</template_reference>
+				<template_reference name="help_text_world_formatter" value="">
+				</template_reference>
+				<template_reference name="screen_name_formatter" value="">
+				</template_reference>
+				<template_reference name="screen_name_short_formatter" value="">
+				</template_reference>
+				<template_reference name="screen_name_world_formatter" value="">
+				</template_reference>
+				<template_reference name="brief_text_formatter" value="">
+				</template_reference>
+				<sound name="sound" value="" />
+				<sound name="sound_alternative" value="" />
+				<string name="telemetry_name" value="" />
+				<group name="selection_obb_size">
+					<float name="x" value="1" />
+					<float name="y" value="1" />
+					<float name="z" value="1" />
+				</group>
+				<bool name="selectable_in_non_interactive_area" value="True" />
+				<enum name="target_selection_priority_by_owner" value="none" />
+				<float name="turn_in_place_distance" value="0" />
+				<enum name="bandbox_selection_priority_override" value="" />
+				<state_tree_node name="decorator_visibility_statetree_node_condition" value="" />
+				<state_tree_node name="selection_ui_visibility_statetree_node_condition" value="" />
+				<int name="global_unit_control_row" value="-1" />
+				<int name="global_unit_control_row_special" value="-1" />
+				<bool name="disable_UI_if_garrison_disabled" value="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\upgrade_ext" List.ItemID="886445952">
+				<bool name="must_be_in_supply" value="False" />
+				<float name="number_of_standard_slots" value="-1" />
+				<list name="standard_upgrades">
+				</list>
+				<int name="max_queue_size_override" value="-1" />
+				<state_tree_node name="production_item_completed_openingbranch" value="" />
+				<bool name="shared_team_production" value="False" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cover_ext" List.ItemID="-486043978">
+				<enum_table name="cover_types">
+					<template_reference name="tp_defcover" value="cover_ext_cover_type">
+						<group name="posture">
+							<bool name="prevent_prone" value="False" />
+							<bool name="prevent_standing" value="False" />
+						</group>
+						<float name="safety_value" value="0" />
+						<float name="speed_multiplier" value="1" />
+						<template_reference name="entering_action_tree" value="state_tree_reference_info">
+							<state_tree_node name="ActionTree_OpeningBranch" value="" />
+						</template_reference>
+					</template_reference>
+					<template_reference name="tp_heavy_cover" value="cover_ext_cover_type">
+						<group name="posture">
+							<bool name="prevent_prone" value="False" />
+							<bool name="prevent_standing" value="False" />
+						</group>
+						<float name="safety_value" value="0" />
+						<float name="speed_multiplier" value="1" />
+						<template_reference name="entering_action_tree" value="state_tree_reference_info">
+							<state_tree_node name="ActionTree_OpeningBranch" value="" />
+						</template_reference>
+					</template_reference>
+					<template_reference name="tp_light_cover" value="cover_ext_cover_type">
+						<group name="posture">
+							<bool name="prevent_prone" value="False" />
+							<bool name="prevent_standing" value="False" />
+						</group>
+						<float name="safety_value" value="0" />
+						<float name="speed_multiplier" value="1" />
+						<template_reference name="entering_action_tree" value="state_tree_reference_info">
+							<state_tree_node name="ActionTree_OpeningBranch" value="" />
+						</template_reference>
+					</template_reference>
+					<template_reference name="tp_negative_cover" value="cover_ext_cover_type">
+						<group name="posture">
+							<bool name="prevent_prone" value="False" />
+							<bool name="prevent_standing" value="False" />
+						</group>
+						<float name="safety_value" value="0" />
+						<float name="speed_multiplier" value="1" />
+						<template_reference name="entering_action_tree" value="state_tree_reference_info">
+							<state_tree_node name="ActionTree_OpeningBranch" value="" />
+						</template_reference>
+					</template_reference>
+					<template_reference name="tp_water_cover" value="cover_ext_cover_type">
+						<group name="posture">
+							<bool name="prevent_prone" value="False" />
+							<bool name="prevent_standing" value="False" />
+						</group>
+						<float name="safety_value" value="0" />
+						<float name="speed_multiplier" value="1" />
+						<template_reference name="entering_action_tree" value="state_tree_reference_info">
+							<state_tree_node name="ActionTree_OpeningBranch" value="" />
+						</template_reference>
+					</template_reference>
+					<template_reference name="tp_smoke_cover" value="cover_ext_cover_type">
+						<group name="posture">
+							<bool name="prevent_prone" value="False" />
+							<bool name="prevent_standing" value="False" />
+						</group>
+						<float name="safety_value" value="0" />
+						<float name="speed_multiplier" value="1" />
+						<template_reference name="entering_action_tree" value="state_tree_reference_info">
+							<state_tree_node name="ActionTree_OpeningBranch" value="" />
+						</template_reference>
+					</template_reference>
+					<template_reference name="tp_garrison_cover" value="cover_ext_cover_type">
+						<group name="posture">
+							<bool name="prevent_prone" value="False" />
+							<bool name="prevent_standing" value="False" />
+						</group>
+						<float name="safety_value" value="0" />
+						<float name="speed_multiplier" value="1" />
+						<template_reference name="entering_action_tree" value="state_tree_reference_info">
+							<state_tree_node name="ActionTree_OpeningBranch" value="" />
+						</template_reference>
+					</template_reference>
+					<template_reference name="tp_trench_cover" value="cover_ext_cover_type">
+						<group name="posture">
+							<bool name="prevent_prone" value="False" />
+							<bool name="prevent_standing" value="False" />
+						</group>
+						<float name="safety_value" value="0" />
+						<float name="speed_multiplier" value="1" />
+						<template_reference name="entering_action_tree" value="state_tree_reference_info">
+							<state_tree_node name="ActionTree_OpeningBranch" value="" />
+						</template_reference>
+					</template_reference>
+					<template_reference name="tp_road_light_cover" value="cover_ext_cover_type">
+						<group name="posture">
+							<bool name="prevent_prone" value="False" />
+							<bool name="prevent_standing" value="False" />
+						</group>
+						<float name="safety_value" value="0" />
+						<float name="speed_multiplier" value="1" />
+						<template_reference name="entering_action_tree" value="state_tree_reference_info">
+							<state_tree_node name="ActionTree_OpeningBranch" value="" />
+						</template_reference>
+					</template_reference>
+					<template_reference name="tp_road_heavy_cover" value="cover_ext_cover_type">
+						<group name="posture">
+							<bool name="prevent_prone" value="False" />
+							<bool name="prevent_standing" value="False" />
+						</group>
+						<float name="safety_value" value="0" />
+						<float name="speed_multiplier" value="1" />
+						<template_reference name="entering_action_tree" value="state_tree_reference_info">
+							<state_tree_node name="ActionTree_OpeningBranch" value="" />
+						</template_reference>
+					</template_reference>
+				</enum_table>
+				<bool name="use_zero_heuristic" value="False" />
+				<float name="max_effective_speed_range" value="2.5" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="1624970811">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="action" value="0" />
+						<float name="command" value="0" />
+						<float name="popcap" value="0" />
+						<float name="fuel" value="35" />
+						<float name="munition" value="0" />
+						<float name="manpower" value="200" />
+						<float name="requisition" value="0" />
+						<float name="ultimate" value="0" />
+						<float name="ability_resource_1" value="0" />
+						<float name="ability_resource_2" value="0" />
+					</enum_table>
+					<float name="time_seconds" value="35" />
+					<int name="time_turns" value="0" />
+					<group name="builder_cost">
+						<float name="action_points" value="0" />
+					</group>
+					<enum_table name="squad_cost">
+						<float name="action" value="0" />
+						<float name="command" value="0" />
+						<float name="popcap" value="0" />
+						<float name="fuel" value="0" />
+						<float name="munition" value="0" />
+						<float name="manpower" value="0" />
+						<float name="requisition" value="0" />
+						<float name="ultimate" value="0" />
+						<float name="ability_resource_1" value="0" />
+						<float name="ability_resource_2" value="0" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\camouflage_ext" List.ItemID="-126969639">
+				<float name="attack_priority" value="5" />
+				<enum name="camouflage_type" value="tp_global" />
+				<bool name="chain_revealer" value="False" />
+				<float name="detection_radius" value="10" />
+				<bool name="must_be_fully_constructed" value="False" />
+				<bool name="permanently_activated" value="False" />
+				<float name="combat_reset_time" value="5" />
+				<float name="first_strike_shots" value="1" />
+				<float name="revert_max" value="25" />
+				<float name="revert_multiplier" value="2" />
+				<float name="revert_time" value="1.5" />
+				<float name="revert_time_on_detection" value="1" />
+				<enum name="camouflaged_combat_stance" value="attack" />
+				<template_reference name="camouflage_action_tree" value="state_tree_reference_info">
+					<state_tree_node name="ActionTree_OpeningBranch" value="" />
+				</template_reference>
+				<template_reference name="first_strike_tree" value="state_tree_reference_info">
+					<state_tree_node name="ActionTree_OpeningBranch" value="" />
+				</template_reference>
+				<template_reference name="on_observed_by_detector_tree" value="state_tree_reference_info">
+					<state_tree_node name="ActionTree_OpeningBranch" value="" />
+				</template_reference>
+				<float name="on_observed_wear_off_seconds" value="2" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\presentation_override_ext" List.ItemID="1757202690">
+				<list name="race_mapping_list">
+					<group name="race_mapping" List.ItemID="-1263145799">
+						<instance_reference name="race_key" value="racebps\british" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" />
+					</group>
+					<group name="race_mapping" List.ItemID="-646089014">
+						<instance_reference name="race_key" value="racebps\germans" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" />
+					</group>
+					<group name="race_mapping" List.ItemID="1429230443">
+						<instance_reference name="race_key" value="racebps\afrika_korps" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" />
+					</group>
+					<group name="race_mapping" List.ItemID="-1022989221">
+						<instance_reference name="race_key" value="racebps\americans" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" />
+					</group>
+					<group name="race_mapping" List.ItemID="-368505517">
+						<instance_reference name="race_key" value="racebps\british_africa" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" />
+					</group>
+				</list>
+				<bool name="only_after_repossession" value="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\modifier_apply_ext" List.ItemID="-148388073">
+				<list name="modifiers">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-393435191">
+				<float name="personnel_pop" value="3" overrideParent="True" />
+				<enum_table name="upkeep_per_pop_per_minute_override">
+					<float name="manpower" value="1.25" />
+					<float name="action" value="0" />
+					<float name="command" value="0" />
+					<float name="popcap" value="0" />
+					<float name="fuel" value="0" />
+					<float name="munition" value="0" />
+					<float name="requisition" value="0" />
+					<float name="ultimate" value="0" />
+					<float name="ability_resource_1" value="0" />
+					<float name="ability_resource_2" value="0" />
+				</enum_table>
+				<float name="medic_pop" value="0" />
+				<float name="vehicle_pop" value="0" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_tree_ext" List.ItemID="-1589735735">
+				<state_tree_node name="ActionTree_OpeningBranch" value="entity_emplacement_root" />
+				<state_tree_node name="fallback_default_move_command_conditions" value="" />
+				<enum name="stop_on_death" value="Default" />
+				<list name="events">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_react_tree_ext" List.ItemID="720504951">
+				<state_tree_node name="ActionTree_OpeningBranch" value="hit_recrewable_emplacement" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_targeting_ext" List.ItemID="1415965856">
+				<bool name="allow_weapon_target_scanning" value="False" />
+				<int name="history_size" value="2" />
+				<bool name="allow_entity_scan_close_enemies" value="False" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\stimulus_perception_ext" List.ItemID="-939848767">
+				<enum_table name="stimulus_perception_info">
+					<group name="tense">
+						<bool name="enable_perception" value="True" />
+						<template_reference name="perception_requirement" value="">
+						</template_reference>
+					</group>
+					<group name="shock">
+						<bool name="enable_perception" value="True" />
+						<template_reference name="perception_requirement" value="">
+						</template_reference>
+					</group>
+					<group name="evacuate_area">
+						<bool name="enable_perception" value="True" />
+						<template_reference name="perception_requirement" value="">
+						</template_reference>
+					</group>
+					<group name="under_attack">
+						<bool name="enable_perception" value="False" />
+						<template_reference name="perception_requirement" value="">
+						</template_reference>
+					</group>
+				</enum_table>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\statemodel_ext" List.ItemID="-1927892673">
+				<instance_reference name="schema" value="statemodel_schema\emplacement" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="477470211">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="233353344" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\recrewable_ext" List.ItemID="-177625064">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="1016058338">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\vehicles\panther_ger" />
+							<float name="max_capture_crew_size" value="3" />
+							<float name="min_capture_crew_size" value="3" />
+							<float name="abandon_animation_seconds" value="0" />
+							<int name="recrew_max_squad_size" value="4" />
+							<bool name="abandoned_allows_pass_through" value="False" />
+							<float name="driver_death_chance_on_entity_death" value="1" />
+							<instance_reference name="driver_squad_blueprint" value="" />
+							<bool name="hide_selection_visual_when_crewed" value="False" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\american\infantry\crew_howitzer_emplacement_us" />
+							<bool name="is_abandoned_on_spawn" value="False" />
+						</group>
+						<instance_reference name="ext_key" value="racebps\americans" />
+					</group>
+					<group name="race_data" List.ItemID="225553425">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\vehicles\panther_ger" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\german\infantry\crew_howitzer_emplacement_ger" />
+							<float name="max_capture_crew_size" value="3" />
+							<float name="min_capture_crew_size" value="3" />
+							<float name="abandon_animation_seconds" value="0" />
+							<int name="recrew_max_squad_size" value="4" />
+							<bool name="abandoned_allows_pass_through" value="False" />
+							<float name="driver_death_chance_on_entity_death" value="1" />
+							<instance_reference name="driver_squad_blueprint" value="" />
+							<bool name="hide_selection_visual_when_crewed" value="False" />
+							<bool name="is_abandoned_on_spawn" value="False" />
+						</group>
+						<instance_reference name="ext_key" value="racebps\germans" />
+					</group>
+					<group name="race_data" List.ItemID="-876729051">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\vehicles\panther_ger" />
+							<float name="max_capture_crew_size" value="3" />
+							<float name="min_capture_crew_size" value="3" />
+							<float name="abandon_animation_seconds" value="0" />
+							<int name="recrew_max_squad_size" value="4" />
+							<bool name="abandoned_allows_pass_through" value="False" />
+							<float name="driver_death_chance_on_entity_death" value="1" />
+							<instance_reference name="driver_squad_blueprint" value="" />
+							<bool name="hide_selection_visual_when_crewed" value="False" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\british\infantry\crew_howitzer_base_uk" />
+							<bool name="is_abandoned_on_spawn" value="False" />
+						</group>
+						<instance_reference name="ext_key" value="racebps\british" />
+					</group>
+					<group name="race_data" List.ItemID="423475751">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\vehicles\panther_ger" />
+							<float name="max_capture_crew_size" value="3" />
+							<float name="min_capture_crew_size" value="3" />
+							<float name="abandon_animation_seconds" value="0" />
+							<int name="recrew_max_squad_size" value="4" />
+							<bool name="abandoned_allows_pass_through" value="False" />
+							<float name="driver_death_chance_on_entity_death" value="1" />
+							<instance_reference name="driver_squad_blueprint" value="" />
+							<bool name="hide_selection_visual_when_crewed" value="False" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\british_africa\infantry\crew_howitzer_base_africa_uk" />
+							<bool name="is_abandoned_on_spawn" value="False" />
+						</group>
+						<instance_reference name="ext_key" value="racebps\british_africa" />
+					</group>
+					<group name="race_data" List.ItemID="694356709">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\vehicles\panther_ger" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\afrika_korps\infantry\crew_howitzer_emplacement_ak" />
+							<float name="max_capture_crew_size" value="3" />
+							<float name="min_capture_crew_size" value="3" />
+							<float name="abandon_animation_seconds" value="0" />
+							<int name="recrew_max_squad_size" value="4" />
+							<bool name="abandoned_allows_pass_through" value="False" />
+							<float name="driver_death_chance_on_entity_death" value="1" />
+							<instance_reference name="driver_squad_blueprint" value="" />
+							<bool name="hide_selection_visual_when_crewed" value="False" />
+							<bool name="is_abandoned_on_spawn" value="False" />
+						</group>
+						<instance_reference name="ext_key" value="racebps\afrika_korps" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-2057424987">
+				<instance_reference name="default_role" value="animation_role\buildings\defenses\pantherturm" />
+				<enum name="flavour_key" value="british" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_inventory_ext" List.ItemID="-1906448492">
+				<enum_table name="category_capacity">
+					<int name="special" value="0" />
+					<int name="default" value="-1" />
+					<int name="upgrade" value="0" />
+					<int name="casualty" value="0" />
+					<int name="vehicle_wreck" value="0" />
+					<int name="hold_weapon" value="0" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="-617036446">
+				<string name="speaker_code" value="" />
+				<group name="speech_parameters">
+					<string name="class_code" value="team_weapons" />
+					<string name="name_code" value="tw_howitzer_105mm_us" />
+					<string name="unit_code" value="pantherturm_artillery" />
+				</group>
+				<int name="importance" value="1" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\obj_cover_ext" List.ItemID="-461065055">
+				<enum name="cover_type" value="tp_heavy_cover" />
+				<bool name="is_cover_directional" value="True" />
+				<bool name="is_shoot_through" value="False" />
+				<bool name="use_simbox_range" value="True" />
+				<bool name="absorb_explosions" value="False" />
+				<bool name="generate_cover_spots" value="True" />
+				<bool name="absorb_non_damaging_shots_and_their_on_penetrated_actions" value="False" />
+				<template_reference name="additional_sim_box_option" value="options\none">
+				</template_reference>
+				<bool name="block_enemy_path" value="False" />
+				<bool name="always_block_shoot_through_projectiles" value="False" />
+				<bool name="start_enabled" value="True" />
+				<float name="cover_spot_distance_from_simbox" value="0.25" />
+				<float name="cover_spot_width" value="1.75" />
+				<float name="cover_hit_hox_expansion_amount" value="0" />
+				<enum name="terrain_cover_type" value="" />
+				<bool name="is_solid_cover_object" value="False" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1329067932">
+				<bool name="automatic_fit_on_placement" value="True" />
+				<float name="cancel_refund_percentage" value="100" />
+				<string name="construction_state_name" value="Shovel_digin_State" />
+				<float name="construction_transition_time" value="1.36666" />
+				<bool name="force_construction" value="False" />
+				<float name="max_engineers" value="8" />
+				<instance_reference name="on_construction_squad" value="sbps\races\german\emplacements\pantherturm_emplacement_ger" />
+				<float name="orientation" value="0" />
+				<enum name="placement_type" value="tp_structure" />
+				<bool name="prefer_spots_on_side_with_leader" value="False" />
+				<bool name="query_abilities_for_range_ui" value="True" />
+				<bool name="random_rotation" value="False" />
+				<float name="replace_ghost_distance" value="0" />
+				<bool name="self_construct" value="False" />
+				<group name="field_placement_info">
+					<instance_reference name="border_entity" value="" />
+					<instance_reference name="replace_entity" value="" />
+					<int name="replace_count" value="0" />
+					<float name="replace_retry_distance" value="0" />
+					<int name="column_count" value="2" />
+					<int name="row_count" value="2" />
+				</group>
+				<instance_reference name="placement_valid" value="" />
+				<instance_reference name="placement_invalid" value="" />
+				<instance_reference name="ui_range" value="" />
+				<float name="ui_range_radius" value="50" />
+				<instance_reference name="ui_setfacing" value="ui_setfacing\structures\weapon_default" />
+				<bool name="query_weapon_for_range_ui" value="True" />
+				<bool name="squad_ignore_pathfinding" value="True" />
+				<group name="placement_requirements">
+					<bool name="must_be_in_line_of_sight" value="False" />
+					<bool name="must_not_be_in_walkable_surfaces" value="False" />
+					<bool name="must_be_on_strategic_point" value="False" />
+					<list name="requirements">
+						<template_reference name="requirement" value="requirements\required_in_territory" List.ItemID="-1518974615">
+							<enum name="reason" value="usage" />
+							<locstring name="ui_name" value="0" />
+							<bool name="in_supply" value="True" />
+							<bool name="is_secured" value="False" />
+							<bool name="is_secured_by_checkpoint" value="False" />
+							<bool name="not_in_transition" value="False" />
+							<bool name="relative_to_caster" value="False" />
+						</template_reference>
+					</list>
+					<float name="spacing_distance" value="0" />
+					<bool name="skip_impass_checks_and_ignore_immovable_entities" value="False" />
+					<state_tree_node name="state_tree_conditions" value="" />
+					<bool name="must_be_in_explored_area" value="False" />
+					<bool name="must_be_on_movement_node" value="False" />
+					<list name="placement_requirement_options">
+					</list>
+					<locstring name="ui_usage_txt" value="0" />
+				</group>
+				<bool name="can_be_cancelled" value="True" />
+				<template_reference name="construction_health_option" value="options\none">
+				</template_reference>
+				<float name="min_music_intensity" value="0" />
+				<string name="tooltip_data_template" value="" />
+				<enum name="placement_set_facing_style" value="two_clicks" />
+				<group name="facing_quadrants">
+					<int name="search_radius_metres" value="0" />
+					<int name="radius_metres" value="0" />
+					<group name="quadrants">
+						<enum name="front" value="None" />
+						<enum name="rear" value="None" />
+						<enum name="left" value="None" />
+						<enum name="right" value="None" />
+					</group>
+				</group>
+				<bool name="facing_surface_normal" value="False" />
+				<group name="fixed_rotation_impass_avoidance">
+					<int name="minimum_search_radius_cells" value="5" />
+					<bool name="use_impass_avoidance" value="False" />
+				</group>
+				<group name="on_construction_complete_state_tree_refs">
+					<state_tree_node name="on_construction_complete_entity_state_tree_ref" value="" />
+					<state_tree_node name="on_construction_complete_physical_state_tree_ref" value="" />
+					<state_tree_node name="on_construction_complete_squad_state_tree_ref" value="" />
+					<state_tree_node name="on_construction_plan_complete_global_state_tree_ref" value="" />
+					<state_tree_node name="while_construction_complete_entity_state_tree_ref" value="" />
+					<state_tree_node name="while_construction_complete_physical_state_tree_ref" value="" />
+				</group>
+				<state_tree_node name="can_be_cancelled_state_tree_conditions" value="" />
+				<bool name="query_movement_node_modifier_for_range_ui" value="True" />
+				<bool name="construction_site_erase_inactive" value="True" />
+				<enum name="entity_placement_class" value="" />
+				<bool name="show_ability_range_in_construction_item_preview" value="False" />
+				<group name="preview_upgrade_effects">
+					<string name="statemachine_key" value="" />
+					<string name="on_key" value="" />
+					<string name="off_key" value="" />
+					<enum name="unit_type" value="" />
+					<instance_reference name="reticule" value="" />
+					<float name="reticule_radius" value="0" />
+					<template_reference name="area_info" value="">
+					</template_reference>
+				</group>
+				<bool name="placement_position_ignores_walkable_surfaces" value="False" />
+				<bool name="construction_site_erase_inactive_in_progress" value="False" />
+				<int name="max_fence_placement_count" value="0" />
+				<instance_reference name="placement_weapon" value="" />
+				<float name="started_and_inactive_max_duration_seconds" value="0" />
+				<float name="started_and_inactive_max_distance_from_builders" value="0" />
+				<bool name="too_light_to_destroy_built_over_entities" value="False" />
+				<enum name="default_facing_mode" value="towards_enemy_base" />
+				<float name="random_rotation_step" value="0" />
+				<bool name="block_pathing_only_on_construction_complete" value="False" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\impass_ext" List.ItemID="-1612604860">
+				<bool name="cant_build" value="True" />
+				<group name="impass_simboxes">
+					<bool name="default_simbox" value="True" />
+					<list name="named_simboxes">
+					</list>
+				</group>
+				<list name="block_path">
+					<instance_reference name="path_type" value="pass_types\infantry" List.ItemID="81147598" />
+					<instance_reference name="path_type" value="pass_types\vaulting_infantry" List.ItemID="1314076285" />
+					<instance_reference name="path_type" value="pass_types\vehicle_heavy" List.ItemID="317239493" />
+					<instance_reference name="path_type" value="pass_types\vehicle_light" List.ItemID="-1414690614" />
+					<instance_reference name="path_type" value="pass_types\vehicle_medium" List.ItemID="239650145" />
+					<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_light" List.ItemID="668826806" />
+					<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_medium" List.ItemID="1402305335" />
+					<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_heavy" List.ItemID="1404430329" />
+					<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="-1337177918" />
+				</list>
+				<bool name="should_rasterize_partial_cells" value="False" />
+				<enum name="blocker_lifetime_type" value="match_entity" />
+				<file name="stamp_blockers" value="" />
+				<group name="center_cell">
+					<bool name="cant_build" value="False" />
+					<list name="block_path">
+					</list>
+				</group>
+				<list name="cant_build_exemptions">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\site_ext" List.ItemID="1186998424">
+				<bool name="snap_to_terrain" value="False" />
+				<bool name="lock_to_impass" value="True" />
+				<float name="extra_build_test_footprint_x" value="0.8" />
+				<float name="extra_build_test_footprint_z" value="0.8" />
+				<float name="extra_build_test_footprint_offset_x" value="0" />
+				<float name="extra_build_test_footprint_offset_z" value="0" />
+				<float name="minimum_build_test_footprint_x" value="0" />
+				<float name="minimum_build_test_footprint_z" value="0" />
+				<enum name="impass_cell_check" value="AllCellsFree" />
+				<group name="footprint_scale">
+					<float name="x" value="0" />
+					<float name="y" value="0" />
+				</group>
+				<bool name="forced_axis_aligned_footprint" value="False" />
+				<bool name="remove_if_constructed_over" value="False" />
+				<list name="snap_to_surface_types">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\requirement_ext" List.ItemID="296673070">
+				<list name="requirement_table">
+					<template_reference name="required" value="requirements\required_player_upgrade" List.ItemID="692206523" List.ParentItemID="692206523">
+						<enum name="reason" value="usage_and_display" />
+						<instance_reference name="upgrade_name" value="upgrade\german\battlegroups\last_stand\last_stand_last_ditch_defenses_ger" />
+						<bool name="include_completed" value="True" />
+						<group name="include_pbg_parenting">
+							<bool name="include_child_pbgs" value="False" />
+							<bool name="include_parent_pbgs" value="False" />
+						</group>
+						<bool name="include_queued" value="False" />
+						<bool name="is_present" value="True" />
+						<int name="max_completed" value="100" />
+						<int name="min_completed" value="1" />
+						<locstring name="ui_name" value="0" />
+					</template_reference>
+					<template_reference name="required" value="requirements\required_any_in_list" List.ItemID="992740132">
+						<enum name="reason" value="usage" />
+						<locstring name="ui_name" value="0" />
+						<list name="requirements">
+							<template_reference name="requirement" value="requirements\required_structure" List.ItemID="-845614277">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<instance_reference name="structure_name" value="ebps\races\german\buildings\production\mechanized_kompanie_ger" />
+								<int name="required_structure_count" value="1" />
+								<bool name="check_team" value="False" />
+								<bool name="require_construction_complete" value="True" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_structure" List.ItemID="-200694094">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<instance_reference name="structure_name" value="ebps\races\german\buildings\production\support_armory_ger" />
+								<int name="required_structure_count" value="1" />
+								<bool name="check_team" value="False" />
+								<bool name="require_construction_complete" value="True" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_structure" List.ItemID="-1271435102">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<instance_reference name="structure_name" value="ebps\races\german\buildings\production\panzer_armory_ger" />
+								<int name="required_structure_count" value="1" />
+								<bool name="check_team" value="False" />
+								<bool name="require_construction_complete" value="True" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+							</template_reference>
+						</list>
+					</template_reference>
+				</list>
+				<state_tree_node name="requirement_statetree" value="" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\territory_ext" List.ItemID="287228995">
+				<bool name="command_provider" value="False" />
+				<bool name="default_on" value="False" />
+				<bool name="secures_territory_sector" value="False" />
+				<enum name="sector_entity_type" value="sector_independent" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\line_of_sight_ext" List.ItemID="1955996831">
+				<group name="blocking_box">
+					<float name="x" value="0.01" />
+					<float name="y" value="0.01" />
+					<float name="z" value="0.01" />
+				</group>
+				<bool name="is_shot_blocking" value="False" />
+				<bool name="use_blocking_box" value="False" />
+				<bool name="reveal_center_when_outside_is_visible" value="True" />
+				<enum name="does_block_line_of_sight" value="never" />
+				<bool name="disable_shot_blocking_on_death" value="False" />
+				<bool name="blocks_ground_targeting_if_shot_block" value="False" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="1331371808">
+				<list name="race_list">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\interactive_object_ext" List.ItemID="-1009543536">
+				<list name="type_list">
+					<group name="type" List.ItemID="24472319">
+						<enum name="interaction_type" value="construct" />
+						<int name="prefer_number" value="-1" />
+						<int name="max_number" value="-1" />
+						<enum name="interaction_target_type" value="entity" />
+						<template_reference name="node_list_option" value="options\ebpextensions\interactive\node_list_option">
+							<list name="nodes">
+							</list>
+						</template_reference>
+						<bool name="block_pathing_when_interacted" value="True" />
+					</group>
+					<group name="type" List.ItemID="-1628250832">
+						<enum name="interaction_type" value="repair" />
+						<int name="prefer_number" value="-1" />
+						<int name="max_number" value="-1" />
+						<enum name="interaction_target_type" value="entity" />
+						<template_reference name="node_list_option" value="options\none">
+						</template_reference>
+						<bool name="block_pathing_when_interacted" value="False" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_apply_ext" List.ItemID="-829288143">
+				<list name="action_state_trees">
+				</list>
+				<bool name="reset_on_load" value="True" />
+				<list name="physical_state_trees">
+				</list>
+				<list name="deferred_action_state_trees">
+				</list>
+				<list name="action_state_trees_run_once">
+					<group name="container" List.ItemID="-1297170859">
+						<state_tree_node name="state_tree" value="sp_building_under_construction_vulnerability" />
+					</group>
+				</list>
+				<list name="deferred_action_state_trees_run_once">
+				</list>
+				<list name="physical_state_trees_run_once">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_action_tree_ext" List.ItemID="-1931670826">
+				<state_tree_node name="ActionTree_OpeningBranch" value="physical_building_production" />
+				<bool name="use_root_motion" value="False" />
+				<enum name="entity_statetree_sort_tag" value="aaa_team_weapon" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\audio_ext" List.ItemID="342455480">
+				<string name="single_select_event" value="sfx_ui_buildings_select_bunker" />
+				<int name="combat_importance" value="0" />
+				<int name="music_importance" value="0" />
+				<list name="rtpc_events">
+				</list>
+				<list name="select_audible_to_relation_list">
+				</list>
+				<bool name="migrate_to_squad_audio_object" value="False" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2166155" />
+		<instance_reference name="parent_pbg" value="" />
+		<template_reference name="custom_properties" value="custom_property_template">
+			<list name="child_custom_properties">
+			</list>
+			<list name="custom_bool_properties">
+			</list>
+			<list name="custom_deferred_entity_state_tree_reference_properties">
+			</list>
+			<list name="custom_entity_state_tree_reference_properties">
+			</list>
+			<list name="custom_enum_properties">
+			</list>
+			<list name="custom_float_properties">
+			</list>
+			<list name="custom_global_state_tree_reference_properties">
+			</list>
+			<list name="custom_hash_key_properties">
+			</list>
+			<list name="custom_int32_properties">
+			</list>
+			<list name="custom_loc_string_properties">
+			</list>
+			<list name="custom_pbgid_properties">
+			</list>
+			<list name="custom_physical_state_tree_reference_properties">
+			</list>
+			<list name="custom_reflected_enum_properties">
+			</list>
+			<list name="custom_squad_state_tree_reference_properties">
+			</list>
+			<list name="custom_vector3f_properties">
+			</list>
+		</template_reference>
+	</variant>
+</instance>

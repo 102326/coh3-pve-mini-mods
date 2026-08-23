@@ -1,0 +1,680 @@
+<instance version="5" description="" template="ebps">
+	<variant name="default">
+		<list name="extensions" removedIds="-666148685">
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-950802510" List.ParentItemID="-950802510">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="-1767603697" List.ParentItemID="-1767603697">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-915817181" List.ParentItemID="-915817181">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\american\weapons\ballistic_weapon\tank_gun\w_75mm_tourelle_us" overrideParent="True" />
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="turret_attachment_point" overrideParent="True" />
+										</template_reference>
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+						<string name="base_marker" value="" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-244230278" List.ParentItemID="-244230278">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\american\buildings\french_tourelle_us" overrideParent="True" />
+				<file name="alternate_sua" value="" overrideParent="True" />
+				<float name="entity_scale" value="125" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="-1477088637" List.ParentItemID="-1477088637">
+				<float name="hitpoints" value="720" overrideParent="True" />
+				<float name="weapon_priority" value="0" overrideParent="True" />
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_uniform">
+					<float name="armor" value="35" overrideParent="True" />
+				</template_reference>
+				<template_reference name="on_received_damage_action_tree" value="state_tree_reference_info">
+					<state_tree_node name="ActionTree_OpeningBranch" value="french_tourelle_emplacement\defensive_artillery\confirm_firing_available" overrideParent="True" />
+				</template_reference>
+				<float name="target_size" value="20" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="227087905" List.ParentItemID="227087905">
+				<list name="race_type_list" removedIds="-767654244">
+					<instance_reference name="race_type" value="racebps\british_africa" List.ItemID="873192747" List.ListAction="Append" />
+				</list>
+				<list name="unit_type_list" removedIds="1150961226, -339950148">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="645934729" List.ParentItemID="645934729">
+				<float name="decorator_height" value="3" overrideParent="True" />
+				<string name="hotkey_name" value="D" overrideParent="True" />
+				<file name="icon_name" value="races\american\buildings\tourelle_emplacement_us" overrideParent="True" />
+				<bool name="minimap_teamcolor" value="True" overrideParent="True" />
+				<float name="minimap_icon_scale" value="0.2" overrideParent="True" />
+				<file name="portrait_name" value="races\american\buildings\tourelle_emplacement_us_portrait" overrideParent="True" />
+				<locstring name="brief_text" value="11272764" overrideParent="True" />
+				<locstring name="extra_text" value="0" overrideParent="True" />
+				<locstring name="screen_name" value="11272766" overrideParent="True" />
+				<file name="minimap_icon" value="common\units\symbols\emplacement_symbol" overrideParent="True" />
+				<file name="symbol_icon_name" value="races\american\symbols\tourelle_emplacement_us" overrideParent="True" />
+				<string name="debug_text" value="" overrideParent="True" />
+				<locstring name="help_text_world" value="0" overrideParent="True" />
+				<locstring name="tooltip_txt" value="0" overrideParent="True" />
+				<group name="ui_codex_info">
+					<group name="ui_position">
+						<int name="ui_position_column" value="3" overrideParent="True" />
+						<int name="ui_position_row" value="3" overrideParent="True" />
+					</group>
+				</group>
+				<locstring name="help_text" value="11235763" overrideParent="True" />
+				<template_reference name="extra_text_formatter" value="ui_text_formatter" overrideParent="True">
+					<locstring name="formatter" value="11265763" overrideParent="True" />
+					<list name="formatter_arguments">
+						<locstring name="locstring_value" value="11274273" overrideParent="True" List.ItemID="-1712321580" />
+						<locstring name="locstring_value" value="11274272" overrideParent="True" List.ItemID="231984122" />
+					</list>
+				</template_reference>
+				<int name="global_unit_control_row" value="3" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\upgrade_ext" List.ItemID="1120487185" List.ParentItemID="1120487185">
+				<list name="standard_upgrades" overrideParent="True">
+					<instance_reference name="upgrade" value="upgrade\american\defense\french_tourelle_forward_medical_point_unlock_us" List.ItemID="1878019547" />
+					<instance_reference name="upgrade" value="upgrade\american\defense\french_tourelle_reinforcement_railway_unlock_us" List.ItemID="1597040921" />
+					<instance_reference name="upgrade" value="upgrade\american\defense\french_tourelle_defensive_artillery_unlock_us" List.ItemID="1210850536" />
+					<instance_reference name="upgrade" value="upgrade\american\defense\french_tourelle_heavy_at_unlock_us" List.ItemID="-686466276" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="-961217763" List.ParentItemID="-961217763">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="fuel" value="20" overrideParent="True" />
+						<float name="manpower" value="240" overrideParent="True" />
+					</enum_table>
+					<float name="time_seconds" value="35" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\presentation_override_ext" List.ItemID="-1539987219" List.ParentItemID="-1539987219">
+				<list name="race_mapping_list">
+					<group name="race_mapping" List.ItemID="-68442601" List.ParentItemID="-68442601">
+						<instance_reference name="race_key" value="racebps\british" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="-847487491" List.ParentItemID="-847487491">
+						<instance_reference name="race_key" value="racebps\germans" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="-1171150224" List.ParentItemID="-1171150224">
+						<instance_reference name="race_key" value="racebps\afrika_korps" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="545687160" List.ParentItemID="545687160">
+						<instance_reference name="race_key" value="racebps\americans" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="2002149202" List.ListAction="Append">
+						<instance_reference name="race_key" value="racebps\british_africa" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_react_tree_ext" List.ItemID="-247681698" List.ParentItemID="-247681698">
+				<state_tree_node name="ActionTree_OpeningBranch" value="hit_basebuilding" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-1913826462" List.ParentItemID="-1913826462">
+				<enum name="flavour_key" value="british" overrideParent="True" />
+				<instance_reference name="default_role" value="animation_role\buildings\defenses\tourelle" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="-1126891653" List.ParentItemID="-1126891653">
+				<group name="speech_parameters">
+					<string name="name_code" value="tw_howitzer_105mm_us" overrideParent="True" />
+					<string name="unit_code" value="tourelle_us" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="724727041" List.ParentItemID="724727041">
+				<float name="construction_transition_time" value="1.36666" overrideParent="True" />
+				<instance_reference name="on_construction_squad" value="sbps\races\american\emplacements\tourelle_emplacement_us" overrideParent="True" />
+				<float name="ui_range_radius" value="45" overrideParent="True" />
+				<group name="preview_upgrade_effects">
+					<enum name="unit_type" value="emplacement" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\impass_ext" List.ItemID="1940997599" List.ParentItemID="1940997599">
+				<list name="block_path">
+					<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="729356504" List.ListAction="Append" />
+				</list>
+				<group name="impass_simboxes">
+					<bool name="default_simbox" value="False" overrideParent="True" />
+					<list name="named_simboxes">
+						<group name="impass_box" List.ItemID="1049490734" List.ListAction="Append">
+							<list name="block_path">
+							</list>
+							<string name="named_simboxes" value="impass_01" overrideParent="True" />
+						</group>
+						<group name="impass_box" List.ItemID="-213550462" List.ListAction="Append">
+							<list name="block_path">
+							</list>
+							<string name="named_simboxes" value="impass_02" overrideParent="True" />
+						</group>
+						<group name="impass_box" List.ItemID="2133189234" List.ListAction="Append">
+							<list name="block_path">
+							</list>
+							<string name="named_simboxes" value="impass_03" overrideParent="True" />
+						</group>
+						<group name="impass_box" List.ItemID="-717527103" List.ListAction="Append">
+							<list name="block_path">
+							</list>
+							<string name="named_simboxes" value="impass_04" overrideParent="True" />
+						</group>
+						<group name="impass_box" List.ItemID="-1250725794" List.ListAction="Append">
+							<list name="block_path">
+							</list>
+							<string name="named_simboxes" value="impass_05" overrideParent="True" />
+						</group>
+					</list>
+				</group>
+				<bool name="should_rasterize_partial_cells" value="False" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\requirement_ext" List.ItemID="-864907196" List.ParentItemID="-864907196">
+				<list name="requirement_table" overrideParent="True">
+					<template_reference name="required" value="requirements\required_player_upgrade" List.ItemID="-1334979793">
+						<bool name="include_completed" value="True" />
+						<group name="include_pbg_parenting">
+							<bool name="include_child_pbgs" value="False" />
+							<bool name="include_parent_pbgs" value="False" />
+						</group>
+						<bool name="include_queued" value="False" />
+						<bool name="is_present" value="True" />
+						<int name="max_completed" value="100" />
+						<int name="min_completed" value="1" />
+						<enum name="reason" value="usage_and_display" overrideParent="True" />
+						<locstring name="ui_name" value="0" />
+						<instance_reference name="upgrade_name" value="upgrade\american\battlegroups\french\french_maginot_line_us" overrideParent="True" />
+					</template_reference>
+					<template_reference name="required" value="requirements\required_any_in_list" List.ItemID="-240992363">
+						<enum name="reason" value="usage" />
+						<locstring name="ui_name" value="11171857" />
+						<list name="requirements">
+							<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="-2115994212">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<bool name="is_present" value="True" />
+								<int name="max_completed" value="100" />
+								<int name="min_completed" value="1" />
+								<instance_reference name="upgrade_name" value="upgrade\american\research\mechanized_support_center_us" />
+								<bool name="include_queued" value="False" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+								<bool name="include_completed" value="True" />
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="592309675">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<bool name="is_present" value="True" />
+								<int name="max_completed" value="100" />
+								<int name="min_completed" value="1" />
+								<instance_reference name="upgrade_name" value="upgrade\american\research\infantry_support_center_us" />
+								<bool name="include_queued" value="False" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+								<bool name="include_completed" value="True" />
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="170953106">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<bool name="is_present" value="True" />
+								<int name="max_completed" value="100" />
+								<int name="min_completed" value="1" />
+								<instance_reference name="upgrade_name" value="upgrade\american\research\air_support_center_us" />
+								<bool name="include_queued" value="False" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+								<bool name="include_completed" value="True" />
+							</template_reference>
+						</list>
+					</template_reference>
+					<template_reference name="required" value="requirements\required_any_in_list" List.ItemID="349095601">
+						<enum name="reason" value="usage_and_display" />
+						<list name="requirements">
+							<template_reference name="requirement" value="requirements\required_unit_type" List.ItemID="-2118724541">
+								<template_reference name="qualify_option" value="options\none">
+								</template_reference>
+								<enum name="reason" value="usage" />
+								<bool name="search_load_out" value="False" />
+								<locstring name="ui_name" value="0" />
+								<enum name="unit_type" value="engineer" />
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_squad_upgrade" List.ItemID="497354062">
+								<bool name="include_completed" value="True" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+								<bool name="include_queued" value="False" />
+								<bool name="is_present" value="True" />
+								<int name="max_completed" value="100" />
+								<int name="min_completed" value="1" />
+								<enum name="reason" value="usage_and_display" />
+								<locstring name="ui_name" value="0" />
+								<instance_reference name="upgrade_name" value="upgrade\american\infantry\french_engineering_upgrade_us" />
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="263222964">
+								<bool name="include_completed" value="True" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+								<bool name="include_queued" value="False" />
+								<bool name="is_present" value="True" />
+								<int name="max_completed" value="100" />
+								<int name="min_completed" value="1" />
+								<enum name="reason" value="usage_and_display" />
+								<locstring name="ui_name" value="0" />
+								<instance_reference name="upgrade_name" value="upgrade\american\battlegroups\french\french_old_guard_us" />
+							</template_reference>
+						</list>
+						<locstring name="ui_name" value="0" />
+					</template_reference>
+				</list>
+				<state_tree_node name="requirement_statetree" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="-1337819682" List.ParentItemID="-1337819682">
+				<list name="race_list" removedIds="247152992, -430306355, 1763638940, 482250342, 1417233971">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_tree_ext" List.ItemID="-2004874906" List.ParentItemID="-2004874906">
+				<state_tree_node name="ActionTree_OpeningBranch" value="entity_emplacement_root" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\audio_ext" overrideParent="True" List.ItemID="1457808970" List.ListAction="Append">
+				<string name="single_select_event" value="sfx_ui_buildings_select_bunker" overrideParent="True" />
+				<int name="combat_importance" value="0" />
+				<int name="music_importance" value="0" />
+				<list name="rtpc_events">
+				</list>
+				<list name="select_audible_to_relation_list">
+				</list>
+				<bool name="migrate_to_squad_audio_object" value="False" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\spawner_ext" overrideParent="True" List.ItemID="-1402437690" List.ListAction="Append">
+				<bool name="always_paradrop_spawn" value="False" />
+				<template_reference name="animated_spawn_option" value="options\none" overrideParent="True">
+				</template_reference>
+				<list name="bonus_xp_from_hold_list">
+				</list>
+				<bool name="can_rally" value="True" />
+				<template_reference name="default_rally_point_offset" value="">
+				</template_reference>
+				<bool name="enforce_minimum_clearance_at_spawn_positions" value="False" />
+				<float name="enforce_minimum_clearance_at_spawn_positions_search_range" value="0" />
+				<bool name="enforce_minimum_clearance_if_entities_blocking" value="True" />
+				<int name="max_queue_size_override" value="-1" />
+				<bool name="must_be_in_supply" value="True" />
+				<int name="parallel_production_count" value="1" />
+				<state_tree_node name="production_item_completed_openingbranch" value="" />
+				<list name="queue_requirements">
+				</list>
+				<state_tree_node name="queue_requirements_openingbranch" value="" />
+				<instance_reference name="rally_pass_type" value="" />
+				<float name="reinforce_radius" value="20" overrideParent="True" />
+				<list name="reinforce_requirements">
+					<template_reference name="required" value="requirements\required_entity_upgrade" List.ItemID="-2082656743">
+						<bool name="include_completed" value="True" />
+						<group name="include_pbg_parenting">
+							<bool name="include_child_pbgs" value="False" />
+							<bool name="include_parent_pbgs" value="False" />
+						</group>
+						<bool name="include_queued" value="False" />
+						<bool name="is_present" value="True" />
+						<int name="max_completed" value="100" />
+						<int name="min_completed" value="1" />
+						<enum name="reason" value="usage_and_display" overrideParent="True" />
+						<locstring name="ui_name" value="0" />
+						<instance_reference name="upgrade_name" value="upgrade\american\defense\french_tourelle_reinforcement_railway_unlock_us" overrideParent="True" />
+					</template_reference>
+				</list>
+				<state_tree_node name="reinforce_requirements_openingbranch" value="" />
+				<bool name="shared_team_production" value="False" />
+				<list name="spawn_items">
+				</list>
+				<bool name="spawn_to_hold_try_first" value="False" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\aide_station_ext" List.ItemID="-2065853295" List.ListAction="Append">
+				<state_tree_node name="casualty_conditions_override" value="" />
+				<float name="casualty_search_radius" value="400" />
+				<instance_reference name="medic_to_spawn" value="ebps\races\american\infantry\medic_us" overrideParent="True" />
+				<float name="number_of_medics" value="1" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-255833876">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="927855218" List.ListAction="Append" />
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2168936" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\emplacements\emplacement_direct_fire_parent" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions" removedIds="-556723096">
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="1637184933" List.ParentItemID="1637184933">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="-1776938804" List.ParentItemID="-1776938804">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="256540634" List.ParentItemID="256540634">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\american\weapons\ballistic_weapon\tank_gun\w_75mm_tourelle_us" overrideParent="True" />
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="turret_attachment_point" overrideParent="True" />
+										</template_reference>
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="1132293379" List.ParentItemID="1132293379">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\american\buildings\french_tourelle_us" overrideParent="True" />
+				<float name="entity_scale" value="125" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="-1545104242" List.ParentItemID="-1545104242">
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_uniform">
+					<float name="armor" value="35" overrideParent="True" />
+				</template_reference>
+				<float name="target_size" value="20" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\sight_ext" List.ItemID="1737660747" List.ParentItemID="1737660747">
+				<group name="vertical_truesight">
+					<float name="eye_height" value="2.5" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="1850756850" List.ParentItemID="1850756850">
+				<list name="race_type_list" removedIds="-1830887945">
+					<instance_reference name="race_type" value="racebps\british_africa" List.ItemID="-791936293" List.ListAction="Append" />
+				</list>
+				<list name="unit_type_list" removedIds="-1479204973, 1602474536">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="-1562330272" List.ParentItemID="-1562330272">
+				<locstring name="help_text" value="11235763" overrideParent="True" />
+				<locstring name="brief_text" value="11272764" overrideParent="True" />
+				<float name="decorator_height" value="3" overrideParent="True" />
+				<string name="hotkey_name" value="D" overrideParent="True" />
+				<file name="icon_name" value="races\american\buildings\tourelle_emplacement_us" overrideParent="True" />
+				<bool name="minimap_teamcolor" value="True" overrideParent="True" />
+				<locstring name="screen_name" value="11272766" overrideParent="True" />
+				<file name="minimap_icon" value="common\units\symbols\emplacement_symbol" overrideParent="True" />
+				<float name="minimap_icon_scale" value="0.2" overrideParent="True" />
+				<file name="symbol_icon_name" value="races\american\symbols\tourelle_emplacement_us" overrideParent="True" />
+				<file name="portrait_name" value="races\american\buildings\tourelle_emplacement_us_portrait" overrideParent="True" />
+				<group name="ui_codex_info">
+					<group name="ui_position">
+						<int name="ui_position_column" value="3" overrideParent="True" />
+						<int name="ui_position_row" value="3" overrideParent="True" />
+					</group>
+				</group>
+				<template_reference name="extra_text_formatter" value="ui_text_formatter" overrideParent="True">
+					<locstring name="formatter" value="11265763" overrideParent="True" />
+					<list name="formatter_arguments">
+						<locstring name="locstring_value" value="11274273" overrideParent="True" List.ItemID="2003349385" />
+						<locstring name="locstring_value" value="11274272" overrideParent="True" List.ItemID="-976790614" />
+					</list>
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\upgrade_ext" List.ItemID="-2105789859" List.ParentItemID="-2105789859">
+				<list name="standard_upgrades" overrideParent="True">
+					<instance_reference name="upgrade" value="upgrade\american\defense\french_tourelle_forward_medical_point_unlock_us" List.ItemID="1897636031" />
+					<instance_reference name="upgrade" value="upgrade\american\defense\french_tourelle_reinforcement_railway_unlock_us" List.ItemID="-1572083849" />
+					<instance_reference name="upgrade" value="upgrade\american\defense\french_tourelle_defensive_artillery_unlock_us" List.ItemID="512057357" />
+					<instance_reference name="upgrade" value="upgrade\american\defense\french_tourelle_heavy_at_unlock_us" List.ItemID="1171724435" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="-1360069743" List.ParentItemID="-1360069743">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="fuel" value="20" overrideParent="True" />
+						<float name="manpower" value="240" overrideParent="True" />
+					</enum_table>
+					<float name="time_seconds" value="35" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_apply_ext" List.ItemID="-299071115" List.ParentItemID="-299071115">
+				<list name="action_state_trees" removedIds="1973606550">
+				</list>
+				<list name="action_state_trees_run_once">
+					<group name="container" List.ItemID="-1604370584" List.ListAction="Append">
+						<state_tree_node name="state_tree" value="sp_building_under_construction_vulnerability" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\presentation_override_ext" List.ItemID="485089809" List.ParentItemID="485089809">
+				<list name="race_mapping_list">
+					<group name="race_mapping" List.ItemID="719232359" List.ParentItemID="719232359">
+						<instance_reference name="race_key" value="racebps\british" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="1107648139" List.ParentItemID="1107648139">
+						<instance_reference name="race_key" value="racebps\germans" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="-1309095463" List.ParentItemID="-1309095463">
+						<instance_reference name="race_key" value="racebps\afrika_korps" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="-599653971" List.ParentItemID="-599653971">
+						<instance_reference name="race_key" value="racebps\americans" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="-1164896144" List.ListAction="Append">
+						<instance_reference name="race_key" value="racebps\british_africa" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\vehicles\panther_ger" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\vehicles\panther_ger" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-697357652" List.ParentItemID="-697357652">
+				<list name="abilities" removedIds="-949865502">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="1078641380" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="259157894" List.ParentItemID="259157894">
+				<instance_reference name="default_role" value="animation_role\buildings\defenses\tourelle" overrideParent="True" />
+				<enum name="flavour_key" value="british" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="447715020" List.ParentItemID="447715020">
+				<group name="speech_parameters">
+					<string name="name_code" value="tw_howitzer_105mm_us" overrideParent="True" />
+					<string name="unit_code" value="tourelle_us" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\obj_cover_ext" List.ItemID="836837933" List.ParentItemID="836837933">
+				<bool name="is_solid_cover_object" value="False" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="37998314" List.ParentItemID="37998314">
+				<float name="construction_transition_time" value="1.36666" overrideParent="True" />
+				<instance_reference name="on_construction_squad" value="sbps\races\american\emplacements\tourelle_emplacement_us" overrideParent="True" />
+				<float name="replace_ghost_distance" value="0" overrideParent="True" />
+				<instance_reference name="placement_valid" value="" overrideParent="True" />
+				<instance_reference name="placement_invalid" value="" overrideParent="True" />
+				<float name="ui_range_radius" value="45" overrideParent="True" />
+				<group name="preview_upgrade_effects">
+					<enum name="unit_type" value="emplacement" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\impass_ext" List.ItemID="-671132067" List.ParentItemID="-671132067">
+				<group name="impass_simboxes">
+					<bool name="default_simbox" value="False" overrideParent="True" />
+					<list name="named_simboxes">
+						<group name="impass_box" List.ItemID="852454070" List.ListAction="Append">
+							<list name="block_path">
+							</list>
+							<string name="named_simboxes" value="impass_01" />
+						</group>
+						<group name="impass_box" List.ItemID="930070730" List.ListAction="Append">
+							<list name="block_path">
+							</list>
+							<string name="named_simboxes" value="impass_02" />
+						</group>
+						<group name="impass_box" List.ItemID="1931133401" List.ListAction="Append">
+							<list name="block_path">
+							</list>
+							<string name="named_simboxes" value="impass_03" />
+						</group>
+						<group name="impass_box" List.ItemID="-225204209" List.ListAction="Append">
+							<list name="block_path">
+							</list>
+							<string name="named_simboxes" value="impass_04" />
+						</group>
+						<group name="impass_box" List.ItemID="1488909444" List.ListAction="Append">
+							<list name="block_path">
+							</list>
+							<string name="named_simboxes" value="impass_05" />
+						</group>
+					</list>
+				</group>
+				<list name="block_path">
+					<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="-526974731" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\requirement_ext" List.ItemID="1446211375" List.ParentItemID="1446211375">
+				<list name="requirement_table" removedIds="1461314612">
+					<template_reference name="required" value="requirements\required_player_upgrade" List.ItemID="559023591" List.ParentItemID="559023591">
+						<enum name="reason" value="usage_and_display" overrideParent="True" />
+						<instance_reference name="upgrade_name" value="upgrade\american\battlegroups\french\french_maginot_line_us" overrideParent="True" />
+					</template_reference>
+					<template_reference name="required" value="requirements\required_any_in_list" List.ItemID="1207923549" List.ListAction="Append">
+						<enum name="reason" value="usage" />
+						<locstring name="ui_name" value="11171857" />
+						<list name="requirements">
+							<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="-2115994212">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<bool name="is_present" value="True" />
+								<int name="max_completed" value="100" />
+								<int name="min_completed" value="1" />
+								<instance_reference name="upgrade_name" value="upgrade\american\research\mechanized_support_center_us" />
+								<bool name="include_queued" value="False" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+								<bool name="include_completed" value="True" />
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="592309675">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<bool name="is_present" value="True" />
+								<int name="max_completed" value="100" />
+								<int name="min_completed" value="1" />
+								<instance_reference name="upgrade_name" value="upgrade\american\research\infantry_support_center_us" />
+								<bool name="include_queued" value="False" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+								<bool name="include_completed" value="True" />
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="170953106">
+								<enum name="reason" value="usage" />
+								<locstring name="ui_name" value="0" />
+								<bool name="is_present" value="True" />
+								<int name="max_completed" value="100" />
+								<int name="min_completed" value="1" />
+								<instance_reference name="upgrade_name" value="upgrade\american\research\air_support_center_us" />
+								<bool name="include_queued" value="False" />
+								<group name="include_pbg_parenting">
+									<bool name="include_child_pbgs" value="False" />
+									<bool name="include_parent_pbgs" value="False" />
+								</group>
+								<bool name="include_completed" value="True" />
+							</template_reference>
+						</list>
+					</template_reference>
+					<template_reference name="required" value="requirements\required_any_in_list" List.ItemID="-827102835" List.ListAction="Append">
+						<enum name="reason" value="usage_and_display" />
+						<list name="requirements">
+						</list>
+						<locstring name="ui_name" value="0" />
+					</template_reference>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="-79550839" List.ParentItemID="-79550839">
+				<list name="race_list" removedIds="-842577964, -752090450, 1890602437, 1589189774, -45437498">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\audio_ext" List.ItemID="592370135" List.ListAction="Append">
+				<string name="single_select_event" value="sfx_ui_buildings_select_bunker" />
+				<int name="combat_importance" value="0" />
+				<int name="music_importance" value="0" />
+				<list name="rtpc_events">
+				</list>
+				<list name="select_audible_to_relation_list">
+				</list>
+				<bool name="migrate_to_squad_audio_object" value="False" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\spawner_ext" List.ItemID="343690200" List.ListAction="Append">
+				<bool name="always_paradrop_spawn" value="False" />
+				<template_reference name="animated_spawn_option" value="options\none">
+				</template_reference>
+				<list name="bonus_xp_from_hold_list">
+				</list>
+				<bool name="can_rally" value="True" />
+				<template_reference name="default_rally_point_offset" value="">
+				</template_reference>
+				<bool name="enforce_minimum_clearance_at_spawn_positions" value="False" />
+				<float name="enforce_minimum_clearance_at_spawn_positions_search_range" value="0" />
+				<bool name="enforce_minimum_clearance_if_entities_blocking" value="True" />
+				<int name="max_queue_size_override" value="-1" />
+				<bool name="must_be_in_supply" value="True" />
+				<int name="parallel_production_count" value="1" />
+				<state_tree_node name="production_item_completed_openingbranch" value="" />
+				<list name="queue_requirements">
+				</list>
+				<state_tree_node name="queue_requirements_openingbranch" value="" />
+				<instance_reference name="rally_pass_type" value="" />
+				<float name="reinforce_radius" value="20" />
+				<list name="reinforce_requirements">
+					<template_reference name="required" value="requirements\required_entity_upgrade" List.ItemID="2126650165">
+						<bool name="include_completed" value="True" />
+						<group name="include_pbg_parenting">
+							<bool name="include_child_pbgs" value="False" />
+							<bool name="include_parent_pbgs" value="False" />
+						</group>
+						<bool name="include_queued" value="False" />
+						<bool name="is_present" value="True" />
+						<int name="max_completed" value="100" />
+						<int name="min_completed" value="1" />
+						<enum name="reason" value="usage_and_display" overrideParent="True" />
+						<locstring name="ui_name" value="0" />
+						<instance_reference name="upgrade_name" value="upgrade\american\defense\french_tourelle_reinforcement_railway_unlock_us" overrideParent="True" />
+					</template_reference>
+				</list>
+				<state_tree_node name="reinforce_requirements_openingbranch" value="" />
+				<bool name="shared_team_production" value="False" />
+				<list name="spawn_items">
+				</list>
+				<bool name="spawn_to_hold_try_first" value="False" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\aide_station_ext" List.ItemID="1812309802" List.ListAction="Append">
+				<state_tree_node name="casualty_conditions_override" value="" />
+				<float name="casualty_search_radius" value="400" />
+				<instance_reference name="medic_to_spawn" value="ebps\races\american\infantry\medic_us" />
+				<float name="number_of_medics" value="1" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2168936" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\emplacements\emplacement_direct_fire_parent" />
+	</variant>
+</instance>
