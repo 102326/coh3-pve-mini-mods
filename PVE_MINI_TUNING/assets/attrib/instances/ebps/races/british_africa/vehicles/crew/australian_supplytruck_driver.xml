@@ -1,0 +1,86 @@
+<instance version="5" description="" template="ebps">
+	<variant name="default">
+		<list name="extensions" removedIds="-1748227896, 523788995, -1295641152, -205748975, -1279485220, 462745794, -1857005710, -427855829, -390229324, 355741741">
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1857756808" List.ParentItemID="-1857756808">
+				<list name="hardpoints" removedIds="-12779701">
+					<group name="hardpoint" List.ItemID="-774663749" List.ListAction="Append">
+						<float name="parent_hardpoint" value="-1" />
+						<list name="weapon_table">
+						</list>
+						<bool name="receives_attack_commands" value="False" />
+						<string name="base_marker" value="" />
+						<list name="preferred_inventory_item_categories">
+						</list>
+						<list name="firing_offset_markers">
+						</list>
+						<string name="offhand_marker" value="" />
+						<bool name="initialize_weapons_on_creation" value="True" />
+					</group>
+				</list>
+				<group name="attack_move">
+					<float name="attack_move_targeting_range" value="30" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="1633401127" List.ParentItemID="1633401127">
+				<float name="hitpoints" value="1" overrideParent="True" />
+				<float name="death_seconds" value="30" overrideParent="True" />
+				<bool name="is_invincible" value="True" overrideParent="True" />
+				<bool name="regeneration_disabled" value="True" overrideParent="True" />
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_uniform">
+					<float name="armor" value="0" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\moving_ext" List.ItemID="331328646" List.ParentItemID="331328646">
+				<instance_reference name="pass_type" value="pass_types\infantry" overrideParent="True" />
+				<template_reference name="pathfinding_option" value="options\ebpextensions\movingext\pathfinding_option" overrideParent="True">
+					<bool name="can_path_through_allies" value="False" />
+					<int name="path_blocking_priority" value="255" />
+					<bool name="right_of_way_evacuate_in_combat_allies" value="True" />
+					<float name="right_of_way_allies_time_in_combat_seconds" value="5" />
+					<bool name="ignore_entity_collision" value="False" />
+				</template_reference>
+				<instance_reference name="pass_type_destination" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="798101727" List.ParentItemID="798101727">
+				<list name="unit_type_list" removedIds="1821368142, 35499643">
+				</list>
+				<list name="race_type_list" removedIds="1027084802">
+				</list>
+				<enum name="weapon_targeting" value="no_targeting" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\upgrade_ext" List.ItemID="1946933594" List.ParentItemID="1946933594">
+				<float name="number_of_standard_slots" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="559878978" List.ParentItemID="559878978">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="manpower" value="0" overrideParent="True" />
+						<float name="action" value="50" overrideParent="True" />
+						<float name="fuel" value="5" overrideParent="True" />
+					</enum_table>
+					<float name="time_seconds" value="1" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\camouflage_ext" List.ItemID="-704111631" List.ParentItemID="-704111631">
+				<float name="detection_radius" value="1" overrideParent="True" />
+				<float name="combat_reset_time" value="16" overrideParent="True" />
+				<float name="revert_max" value="30" overrideParent="True" />
+				<float name="revert_time" value="3" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="832610114" List.ParentItemID="832610114">
+				<instance_reference name="default_role" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_apply_ext" List.ItemID="1454706862" List.ParentItemID="1454706862">
+				<list name="action_state_trees" removedIds="1621420048">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-1680395801">
+				<float name="personnel_pop" value="1" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2151221" />
+		<instance_reference name="parent_pbg" value="ebps\races\british_africa\infantry\australian_light_infantry_africa_uk" />
+	</variant>
+</instance>

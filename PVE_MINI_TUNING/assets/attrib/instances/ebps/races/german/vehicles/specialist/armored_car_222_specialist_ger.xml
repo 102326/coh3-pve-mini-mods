@@ -187,6 +187,8 @@
 				<enum_table name="upkeep_per_pop_per_minute_override">
 					<float name="manpower" value="1.25" overrideParent="True" />
 				</enum_table>
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\statemodel_ext" List.ItemID="-1046500866" List.ParentItemID="-1046500866">
 				<instance_reference name="schema" value="statemodel_schema\races\german\armored_car" overrideParent="True" />
@@ -426,6 +428,8 @@
 				<enum_table name="upkeep_per_pop_per_minute_override">
 					<float name="manpower" value="1.25" overrideParent="True" />
 				</enum_table>
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\statemodel_ext" List.ItemID="-1046500866" List.ParentItemID="-1046500866">
 				<instance_reference name="schema" value="statemodel_schema\races\german\armored_car" overrideParent="True" />

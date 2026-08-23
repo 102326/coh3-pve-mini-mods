@@ -21,6 +21,8 @@
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="14" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="2123400154" List.ParentItemID="2123400154">
 				<list name="race_list">
@@ -86,6 +88,11 @@
 						</group>
 					</group>
 				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1191563452">
+				<float name="personnel_pop" value="9" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>
 		<instance_reference name="parent_pbg" value="ebps\races\afrika_korps\vehicles\tiger_ak" />

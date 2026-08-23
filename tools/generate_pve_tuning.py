@@ -98,6 +98,90 @@ def load_tree(source: Path) -> ET.ElementTree:
     return ET.parse(source, parser=parser())
 
 
+class PopulationResolver:
+    """Resolve stock population values through parent_pbg inheritance."""
+
+    FIELD_NAMES = ("personnel_pop", "vehicle_pop", "medic_pop")
+
+    def __init__(self, reference_root: Path) -> None:
+        self.reference_root = reference_root
+        self._roots: dict[Path, ET.Element] = {}
+        self._values: dict[tuple[Path, str, str], float] = {}
+
+    def _root(self, relative: Path) -> ET.Element | None:
+        if relative not in self._roots:
+            source = self.reference_root / relative
+            if not source.exists():
+                return None
+            self._roots[relative] = ET.parse(source).getroot()
+        return self._roots[relative]
+
+    @staticmethod
+    def _variant(root: ET.Element, variant_name: str) -> ET.Element | None:
+        variants = root.findall("variant")
+        for variant in variants:
+            if variant.get("name") == variant_name:
+                return variant
+        for variant in variants:
+            if variant.get("name") == "default":
+                return variant
+        return variants[0] if variants else None
+
+    def value(
+        self,
+        relative: Path,
+        variant_name: str,
+        field_name: str,
+        resolving: set[tuple[Path, str, str]] | None = None,
+    ) -> float:
+        key = (relative, variant_name, field_name)
+        if key in self._values:
+            return self._values[key]
+        if resolving is None:
+            resolving = set()
+        if key in resolving:
+            return 0
+        resolving.add(key)
+
+        root = self._root(relative)
+        variant = self._variant(root, variant_name) if root is not None else None
+        value = 0.0
+        if variant is not None:
+            extension = variant.find(
+                f"list[@name='extensions']/template_reference[@value='{POPULATION_EXT}']"
+            )
+            field = (
+                extension.find(f"float[@name='{field_name}']")
+                if extension is not None
+                else None
+            )
+            if field is not None:
+                try:
+                    value = float(field.get("value", "0"))
+                except ValueError:
+                    value = 0.0
+            else:
+                parent = variant.find("instance_reference[@name='parent_pbg']")
+                parent_value = parent.get("value", "") if parent is not None else ""
+                if parent_value:
+                    value = self.value(
+                        Path(parent_value + ".xml"),
+                        variant_name,
+                        field_name,
+                        resolving,
+                    )
+
+        resolving.remove(key)
+        self._values[key] = value
+        return value
+
+    def variant_values(self, relative: Path, variant_name: str) -> dict[str, float]:
+        return {
+            field_name: self.value(relative, variant_name, field_name)
+            for field_name in self.FIELD_NAMES
+        }
+
+
 def write_tree(tree: ET.ElementTree, destination: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     ET.indent(tree, space="\t")
@@ -112,7 +196,10 @@ def find_or_add_extension(
 ) -> ET.Element | None:
     extensions = variant.find("list[@name='extensions']")
     if extensions is None:
-        return None
+        # Some stock SP/TWP variants inherit their entire extension list and
+        # therefore contain no local <list>. Create one so the override is
+        # explicit instead of silently falling back to the parent's value.
+        extensions = ET.SubElement(variant, "list", {"name": "extensions"})
     for extension in extensions.findall("template_reference"):
         if extension.get("value") == extension_name:
             return extension
@@ -224,6 +311,57 @@ def discount_population(
             changed = True
             values_changed += 1
     return changed, values_changed
+
+
+def discount_effective_population(
+    root: ET.Element,
+    relative: Path,
+    resolver: PopulationResolver,
+    multiplier: float,
+    minimum: int = 1,
+) -> tuple[bool, int]:
+    """Write discounted explicit values, including values inherited from parents."""
+    variants = root.findall("variant")
+    resolved = [
+        resolver.variant_values(relative, variant.get("name", "default"))
+        for variant in variants
+    ]
+    if not any(value > 0 for values in resolved for value in values.values()):
+        return False, 0
+
+    changed = False
+    values_changed = 0
+    for variant_index, (variant, values) in enumerate(zip(variants, resolved)):
+        extension = find_or_add_extension(
+            variant, POPULATION_EXT, relative, variant_index
+        )
+        if extension is None:
+            continue
+        for field_name, old_value in values.items():
+            new_value = (
+                max(minimum, math.floor(old_value * multiplier))
+                if old_value > 0
+                else 0
+            )
+            if set_float(extension, field_name, new_value):
+                changed = True
+                if old_value > 0:
+                    values_changed += 1
+    return changed, values_changed
+
+
+def has_positive_effective_population(
+    root: ET.Element,
+    relative: Path,
+    resolver: PopulationResolver,
+) -> bool:
+    return any(
+        value > 0
+        for variant in root.findall("variant")
+        for value in resolver.variant_values(
+            relative, variant.get("name", "default")
+        ).values()
+    )
 
 
 def has_positive_entity_population(root: ET.Element) -> bool:
@@ -382,6 +520,7 @@ def main() -> None:
     args = cli.parse_args()
 
     output_root = args.project_root / "assets" / "attrib" / "instances"
+    population_resolver = PopulationResolver(args.reference_root)
     trees: dict[Path, ET.ElementTree] = {}
     reasons: dict[Path, set[str]] = {}
 
@@ -446,7 +585,9 @@ def main() -> None:
                 if is_campaign(relative):
                     continue
                 tree = edit(relative)
-                changed, count = discount_population(tree.getroot(), 0.5)
+                changed, count = discount_effective_population(
+                    tree.getroot(), relative, population_resolver, 0.5
+                )
                 if changed:
                     mark(relative, f"vehicle-pop-half({count})")
 
@@ -459,7 +600,9 @@ def main() -> None:
                 if is_campaign(relative):
                     continue
                 tree = edit(relative)
-                if not has_positive_entity_population(tree.getroot()):
+                if not has_positive_effective_population(
+                    tree.getroot(), relative, population_resolver
+                ):
                     continue
                 if set_team_weapon_entity_pop_zero(tree.getroot(), relative):
                     mark(relative, "team-weapon-entity-pop-zero")

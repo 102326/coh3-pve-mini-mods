@@ -1,0 +1,73 @@
+<instance version="5" description="Panzer IV sdkfz 161 1 tank entity" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\sight_ext" List.ItemID="-64524548" List.ParentItemID="-64524548">
+				<group name="sight_package">
+					<float name="outer_height" comment="Based on the comments, it feels like this should be less than 0 and it traditionally has been. However, through testing, it seems like even if this is set to 0, units are still able to see below them just fine.&#13;&#10;&#13;&#10;NOTE: Jianfu suggested that this may exist just to soften the slope of the lampshade.&#13;&#10;-Brock 2017" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\moving_ext" List.ItemID="-1164819730" List.ParentItemID="-1164819730">
+				<float name="rotation_rate" value="40" overrideParent="True" />
+				<float name="pivot_rate" value="30" overrideParent="True" />
+				<instance_reference name="pass_type" value="pass_types\trench_crossing_vehicle_light" overrideParent="True" />
+				<instance_reference name="pass_type_destination" value="pass_types\vehicle_light" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crush_ext" List.ItemID="1177723462" List.ParentItemID="1177723462">
+				<enum name="default_crush_mode" value="crush_light" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1137803893" List.ParentItemID="-1137803893">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="2009853245" List.ParentItemID="2009853245">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-412662476" List.ParentItemID="-412662476">
+								<enum name="type" value="dummy" overrideParent="True" />
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_action_tree_ext" comment="Temporarily setting the wespe to physical_infantry so it can rotate towards targets with its fixed turret." List.ItemID="-62616970" List.ParentItemID="-62616970">
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1844714754">
+				<float name="personnel_pop" value="6" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="203768" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\vehicles\bishop_parent" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\sight_ext" List.ItemID="-64524548" List.ParentItemID="-64524548">
+				<group name="sight_package">
+					<float name="outer_height" comment="Based on the comments, it feels like this should be less than 0 and it traditionally has been. However, through testing, it seems like even if this is set to 0, units are still able to see below them just fine.&#13;&#10;&#13;&#10;NOTE: Jianfu suggested that this may exist just to soften the slope of the lampshade.&#13;&#10;-Brock 2017" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\moving_ext" List.ItemID="-1164819730" List.ParentItemID="-1164819730">
+				<float name="rotation_rate" value="40" overrideParent="True" />
+				<float name="pivot_rate" value="30" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1137803893" List.ParentItemID="-1137803893">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="2009853245" List.ParentItemID="2009853245">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-412662476" List.ParentItemID="-412662476">
+								<enum name="type" value="dummy" overrideParent="True" />
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_action_tree_ext" comment="Temporarily setting the wespe to physical_infantry so it can rotate towards targets with its fixed turret." List.ItemID="-62616970" List.ParentItemID="-62616970">
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="452144532">
+				<float name="personnel_pop" value="6" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="203768" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\vehicles\bishop_parent" />
+	</variant>
+</instance>

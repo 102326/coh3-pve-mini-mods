@@ -328,6 +328,8 @@
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="6" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-741368874" List.ParentItemID="-741368874">
 				<instance_reference name="default_role" value="animation_role\vehicle\us_sherman_m4a1\v_sherman_m4a1_chassis" overrideParent="True" />
@@ -801,6 +803,8 @@
 				<enum_table name="upkeep_per_pop_per_minute_override">
 					<float name="manpower" value="1.75" overrideParent="True" />
 				</enum_table>
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-741368874" List.ParentItemID="-741368874">
 				<instance_reference name="default_role" value="animation_role\vehicle\us_sherman_m4a1\v_sherman_m4a1_chassis" overrideParent="True" />

@@ -1,0 +1,206 @@
+<instance version="5" description="Halftrack Sdkfz 251 entity.Can transport troops and reinforce nearby squads." template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="2016925706" List.ParentItemID="2016925706">
+				<file name="alternate_sua" value="art\armies\dak\vehicles\sd_kfz_254\body\chassis\chassis" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="433366582" List.ParentItemID="433366582">
+				<float name="hitpoints" value="280" overrideParent="True" />
+				<float name="target_size" value="16" overrideParent="True" />
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_front_rear_side">
+					<float name="front_armor" value="12.5" overrideParent="True" />
+					<float name="side_armor" value="9.375" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\sight_ext" List.ItemID="-64524548" List.ParentItemID="-64524548">
+				<group name="sight_package">
+					<float name="outer_radius" value="35" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="2123400154" List.ParentItemID="2123400154">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-572127992" List.ParentItemID="-572127992">
+						<group name="info">
+							<list name="role_list" removedIds="-1009676953">
+							</list>
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1042928613" List.ParentItemID="-1042928613">
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-1009676953" List.ParentItemID="-1009676953">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<group name="attachment_flags">
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-491443782" List.ListAction="Append">
+						<instance_reference name="ext_key" value="racebps\afrika_korps" overrideParent="True" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="2135835744">
+									<string name="name" value="commander" overrideParent="True" />
+									<bool name="spawn_crew_on_create" value="True" overrideParent="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_commander" overrideParent="True" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\afrika_korps\vehicles\crew\crew_vehicle_binocular_ak" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" overrideParent="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" overrideParent="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\vehicle_turret\us_sherman\vt_sherman_tank_commander" overrideParent="True" />
+									<string name="parent_inventory_slot" value="" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="">
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\interactive_object_ext" List.ItemID="-1921508889" List.ParentItemID="-1921508889">
+				<list name="type_list">
+					<group name="type" List.ItemID="760817374" List.ParentItemID="760817374">
+						<enum name="interaction_type" value="repair" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\towing_tractor_ext" List.ItemID="243632826" List.ParentItemID="243632826">
+				<instance_reference name="turn_plan" value="turn_plan\towing" overrideParent="True" />
+				<instance_reference name="committed_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
+				<instance_reference name="pre_commit_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="16702754">
+				<float name="personnel_pop" value="2" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2090352" />
+		<instance_reference name="parent_pbg" value="ebps\races\afrika_korps\vehicles\armored_tractor_254_ak" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="2016925706" List.ParentItemID="2016925706">
+				<file name="alternate_sua" value="art\armies\dak\vehicles\sd_kfz_254\body\chassis\chassis" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="433366582" List.ParentItemID="433366582">
+				<float name="hitpoints" value="280" overrideParent="True" />
+				<float name="target_size" value="16" overrideParent="True" />
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_front_rear_side">
+					<float name="front_armor" value="12.5" overrideParent="True" />
+					<float name="side_armor" value="9.375" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\sight_ext" List.ItemID="-64524548" List.ParentItemID="-64524548">
+				<group name="sight_package">
+					<float name="outer_radius" value="35" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="2123400154" List.ParentItemID="2123400154">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-572127992" List.ParentItemID="-572127992">
+						<group name="info">
+							<list name="role_list" removedIds="-1009676953">
+							</list>
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1042928613" List.ParentItemID="-1042928613">
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-1009676953" List.ParentItemID="-1009676953">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<group name="attachment_flags">
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-252338113" List.ListAction="Append">
+						<instance_reference name="ext_key" value="racebps\afrika_korps" overrideParent="True" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="1763185793">
+									<string name="name" value="commander" overrideParent="True" />
+									<bool name="spawn_crew_on_create" value="True" overrideParent="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_commander" overrideParent="True" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\afrika_korps\vehicles\crew\crew_vehicle_binocular_ak" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" overrideParent="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" overrideParent="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\vehicle_turret\us_sherman\vt_sherman_tank_commander" overrideParent="True" />
+									<string name="parent_inventory_slot" value="" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="">
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\interactive_object_ext" List.ItemID="-1921508889" List.ParentItemID="-1921508889">
+				<list name="type_list">
+					<group name="type" List.ItemID="760817374" List.ParentItemID="760817374">
+						<enum name="interaction_type" value="repair" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\towing_tractor_ext" List.ItemID="243632826" List.ParentItemID="243632826">
+				<instance_reference name="turn_plan" value="turn_plan\towing" overrideParent="True" />
+				<instance_reference name="committed_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
+				<instance_reference name="pre_commit_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="2012868020">
+				<float name="personnel_pop" value="2" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2090352" />
+		<instance_reference name="parent_pbg" value="ebps\races\afrika_korps\vehicles\armored_tractor_254_ak" />
+	</variant>
+</instance>
