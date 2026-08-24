@@ -189,6 +189,8 @@
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="3" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="2123400154" List.ParentItemID="2123400154">
 				<list name="race_list">
@@ -457,6 +459,8 @@
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="3" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="2123400154" List.ParentItemID="2123400154">
 				<list name="race_list">

@@ -1,0 +1,108 @@
+<instance version="5" description="" template="ebps">
+	<variant name="default">
+		<list name="extensions" removedIds="-427855829, -354040507" comment="Crew should be invincible, non-targetable, non-selectable and NOT re-direct damage to their parents. Not sure if it makes sense for them to have a health_ext or if thats required for their eventual death functionality, so leaving it on.&#13;&#10;&#13;&#10;If you don't do this, crew will make AoE weapons deal extra instances of damage to their parent.">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\british_africa\infantry\tommy_africa_crew_uk" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" comment="Crew should be invincible, non-targetable, non-selectable and NOT re-direct damage to their parents. Not sure if it makes sense for them to have a health_ext or if thats required for their eventual death functionality, so leaving it on.&#13;&#10;&#13;&#10;If you don't do this, crew will make AoE weapons deal extra instances of damage to their parent." List.ItemID="1633401127" List.ParentItemID="1633401127">
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\moving_ext" List.ItemID="331328646" List.ParentItemID="331328646">
+				<float name="acceleration" value="5" overrideParent="True" />
+				<float name="deceleration" value="8" overrideParent="True" />
+				<float name="high_path_look_ahead_max_dist" value="10" overrideParent="True" />
+				<float name="rotation_rate" value="150" overrideParent="True" />
+				<enum_table name="speed_levels">
+					<float name="speed_level_0" value="1" overrideParent="True" />
+					<float name="speed_level_2" value="3" overrideParent="True" />
+					<float name="speed_level_3" value="4" overrideParent="True" />
+					<float name="speed_level_4" value="5" overrideParent="True" />
+				</enum_table>
+				<enum_table name="speed_scaling_table">
+					<float name="default_speed" value="3" overrideParent="True" />
+					<float name="max_speed" value="5" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="798101727" List.ParentItemID="798101727">
+				<list name="unit_type_list">
+					<enum name="unit_type" value="infantry" List.ItemID="-1689738795" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="832610114" List.ParentItemID="832610114">
+				<enum name="flavour_key" value="british" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\interactive_object_ext" List.ItemID="-267104835" List.ListAction="Append">
+				<list name="type_list">
+					<group name="type" List.ItemID="-445894921">
+						<enum name="interaction_type" value="construct" />
+						<int name="prefer_number" value="-1" />
+						<int name="max_number" value="-1" />
+						<enum name="interaction_target_type" value="entity" />
+						<template_reference name="node_list_option" value="options\none">
+						</template_reference>
+						<bool name="block_pathing_when_interacted" value="False" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="2010698990">
+				<float name="personnel_pop" value="1" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2128101" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\vehicles\crew\vehicle_crew_parent" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions" removedIds="-427855829, -1994345878" comment="Crew should be invincible, non-targetable, non-selectable and NOT re-direct damage to their parents. Not sure if it makes sense for them to have a health_ext or if thats required for their eventual death functionality, so leaving it on.&#13;&#10;&#13;&#10;If you don't do this, crew will make AoE weapons deal extra instances of damage to their parent.">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\british_africa\infantry\tommy_africa_crew_uk" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" comment="Crew should be invincible, non-targetable, non-selectable and NOT re-direct damage to their parents. Not sure if it makes sense for them to have a health_ext or if thats required for their eventual death functionality, so leaving it on.&#13;&#10;&#13;&#10;If you don't do this, crew will make AoE weapons deal extra instances of damage to their parent." List.ItemID="1633401127" List.ParentItemID="1633401127">
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\moving_ext" List.ItemID="331328646" List.ParentItemID="331328646">
+				<float name="acceleration" value="5" overrideParent="True" />
+				<float name="deceleration" value="8" overrideParent="True" />
+				<float name="high_path_look_ahead_max_dist" value="10" overrideParent="True" />
+				<float name="rotation_rate" value="150" overrideParent="True" />
+				<enum_table name="speed_levels">
+					<float name="speed_level_0" value="1" overrideParent="True" />
+					<float name="speed_level_2" value="3" overrideParent="True" />
+					<float name="speed_level_3" value="4" overrideParent="True" />
+					<float name="speed_level_4" value="5" overrideParent="True" />
+				</enum_table>
+				<enum_table name="speed_scaling_table">
+					<float name="default_speed" value="3" overrideParent="True" />
+					<float name="max_speed" value="5" overrideParent="True" />
+				</enum_table>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="798101727" List.ParentItemID="798101727">
+				<list name="unit_type_list">
+					<enum name="unit_type" value="infantry" List.ItemID="-1186446143" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="832610114" List.ParentItemID="832610114">
+				<enum name="flavour_key" value="wehrmacht" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\interactive_object_ext" List.ItemID="-666144262" List.ListAction="Append">
+				<list name="type_list">
+					<group name="type" List.ItemID="1679909274">
+						<enum name="interaction_type" value="construct" />
+						<int name="prefer_number" value="-1" />
+						<int name="max_number" value="-1" />
+						<enum name="interaction_target_type" value="entity" />
+						<template_reference name="node_list_option" value="options\none">
+						</template_reference>
+						<bool name="block_pathing_when_interacted" value="False" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="14673016">
+				<float name="personnel_pop" value="1" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2128101" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\vehicles\crew\vehicle_crew_parent" />
+	</variant>
+</instance>

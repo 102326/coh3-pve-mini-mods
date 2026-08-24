@@ -1,0 +1,162 @@
+<instance version="5" description="M3 Halftrack a light vehicle with the following properties:- Can load / unload troops- Can be upgraded with a M45 Quadmount- Can reinforce nearby units (not currently working)The assault halftrack is a slightly different variant of the halftrack that comes with its gun in a ringmount and armed by default." template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="2016925706" List.ParentItemID="2016925706">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\american\vehicles\halftrack_assault" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="433366582" List.ParentItemID="433366582">
+				<template_reference name="wreck_entity_option" value="options\ebpextensions\healthext\wreck_table">
+					<enum_table name="wreck_entities">
+						<instance_reference name="default" value="ebps\races\american\wrecks\halftrack_assault_wreck_us" overrideParent="True" />
+					</enum_table>
+				</template_reference>
+				<float name="hitpoints" value="380" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1137803893" List.ParentItemID="-1137803893">
+				<list name="hardpoints">
+					<group name="hardpoint" comment="50Cal" List.ItemID="1571062424" List.ParentItemID="1571062424">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-884074355" List.ParentItemID="-884074355">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\american\weapons\small_arms\machine_guns\heavy_machine_gun\w_50cal_halftrack_us" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="receive_parent_animations" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+						<string name="base_marker" value="loc_cupola_assault" overrideParent="True" />
+					</group>
+					<group name="hardpoint" comment="smoke launcher" List.ItemID="-2109322152" List.ParentItemID="-2109322152">
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="2123400154" List.ParentItemID="2123400154">
+				<list name="race_list">
+					<group name="race_data" comment="american" List.ItemID="-251484924" List.ParentItemID="-251484924">
+						<group name="info">
+							<list name="role_list">
+								<group name="role" comment="driver" List.ItemID="-1458710450" List.ParentItemID="-1458710450">
+								</group>
+								<group name="role" comment="50cal_gunner" List.ItemID="1864780225" List.ParentItemID="1864780225">
+								</group>
+								<group name="role" comment="passenger" List.ItemID="1555074673" List.ParentItemID="1555074673">
+								</group>
+							</list>
+						</group>
+					</group>
+					<group name="race_data" comment="german" List.ItemID="601224427" List.ParentItemID="601224427">
+						<group name="info">
+							<list name="role_list">
+								<group name="role" comment="driver" List.ItemID="-1458710450" List.ParentItemID="-1458710450">
+								</group>
+								<group name="role" comment="50cal_gunner" List.ItemID="1864780225" List.ParentItemID="1864780225">
+								</group>
+								<group name="role" comment="passenger" List.ItemID="1555074673" List.ParentItemID="1555074673">
+								</group>
+							</list>
+						</group>
+					</group>
+					<group name="race_data" comment="afrika" List.ItemID="1398723011" List.ParentItemID="1398723011">
+						<group name="info">
+							<list name="role_list">
+								<group name="role" comment="driver" List.ItemID="-1458710450" List.ParentItemID="-1458710450">
+								</group>
+								<group name="role" comment="50cal_gunner" List.ItemID="1864780225" List.ParentItemID="1864780225">
+								</group>
+								<group name="role" comment="passenger" List.ItemID="1555074673" List.ParentItemID="1555074673">
+								</group>
+							</list>
+						</group>
+					</group>
+					<group name="race_data" comment="british" List.ItemID="808593868" List.ParentItemID="808593868">
+						<group name="info">
+							<list name="role_list">
+								<group name="role" comment="driver" List.ItemID="-1458710450" List.ParentItemID="-1458710450">
+								</group>
+								<group name="role" comment="50cal_gunner" List.ItemID="1864780225" List.ParentItemID="1864780225">
+								</group>
+								<group name="role" comment="passenger" List.ItemID="1555074673" List.ParentItemID="1555074673">
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-741368874" List.ParentItemID="-741368874">
+				<instance_reference name="default_role" value="animation_role\vehicle\us_halftrack\v_halftrack_chassis_assault" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hold_ext" List.ItemID="790816841" List.ParentItemID="790816841">
+				<bool name="use_crouching_posture" value="False" overrideParent="True" />
+				<bool name="ignore_stationable_combat_slot_markers" value="False" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\towing_tractor_ext" List.ItemID="-457028885" List.ParentItemID="-457028885">
+				<instance_reference name="committed_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
+				<instance_reference name="pre_commit_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-1421422468">
+				<float name="personnel_pop" value="3" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="178739" />
+		<instance_reference name="parent_pbg" value="ebps\races\american\vehicles\halftrack_us" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="2016925706" List.ParentItemID="2016925706">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\american\vehicles\halftrack_assault" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="433366582" List.ParentItemID="433366582">
+				<template_reference name="wreck_entity_option" value="options\ebpextensions\healthext\wreck_table">
+					<enum_table name="wreck_entities">
+						<instance_reference name="default" value="ebps\races\american\wrecks\halftrack_assault_wreck_us" overrideParent="True" />
+					</enum_table>
+				</template_reference>
+				<float name="hitpoints" value="400" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1137803893" List.ParentItemID="-1137803893">
+				<list name="hardpoints">
+					<group name="hardpoint" comment="50Cal" List.ItemID="1571062424" List.ParentItemID="1571062424">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-884074355" List.ParentItemID="-884074355">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\american\weapons\small_arms\machine_guns\heavy_machine_gun\w_50cal_halftrack_us" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="receive_parent_animations" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+						<string name="base_marker" value="loc_cupola_assault" overrideParent="True" />
+					</group>
+					<group name="hardpoint" comment="smoke launcher" List.ItemID="-2109322152" List.ParentItemID="-2109322152">
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-741368874" List.ParentItemID="-741368874">
+				<instance_reference name="default_role" value="animation_role\vehicle\us_halftrack\v_halftrack_chassis_assault" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hold_ext" List.ItemID="790816841" List.ParentItemID="790816841">
+				<bool name="use_crouching_posture" value="False" overrideParent="True" />
+				<bool name="ignore_stationable_combat_slot_markers" value="False" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\towing_tractor_ext" List.ItemID="-457028885" List.ParentItemID="-457028885">
+				<instance_reference name="committed_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
+				<instance_reference name="pre_commit_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-599662358">
+				<float name="personnel_pop" value="3" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="178739" />
+		<instance_reference name="parent_pbg" value="ebps\races\american\vehicles\halftrack_us" />
+	</variant>
+</instance>

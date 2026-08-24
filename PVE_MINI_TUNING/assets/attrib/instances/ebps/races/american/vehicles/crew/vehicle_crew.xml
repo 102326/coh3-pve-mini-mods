@@ -1,0 +1,24 @@
+<instance version="5" description="Bazooka Team entity" template="ebps">
+	<variant name="default">
+		<uniqueid name="pbgid" value="206190" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\vehicles\crew\vehicle_crew_parent" />
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="202195283">
+				<float name="personnel_pop" value="1" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+	</variant>
+	<variant name="sp">
+		<uniqueid name="pbgid" value="206190" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\vehicles\crew\vehicle_crew_parent" />
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="2064282053">
+				<float name="personnel_pop" value="1" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+	</variant>
+</instance>

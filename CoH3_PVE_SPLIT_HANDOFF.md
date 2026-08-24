@@ -48,17 +48,19 @@ automatically activate that pack in the lobby, select the Tuning Pack manually.
 
 ## Static validation already completed
 
-- 445 generated Attribute XML overrides all parse successfully.
+- 544 generated Attribute XML overrides all parse successfully.
 - 146 infantry entity-population files checked, preserving explicit stock-zero
   auxiliary entities while setting normal models to 1.
-- 89 infantry/team-weapon squad-extra files checked at 0.
-- 131 vehicle files checked against `floor(original * 0.5)`.
-- Mobile team-weapon entity population checked at 0.
+- 90 infantry/team-weapon squad-extra files checked at 0.
+- 223 vehicle files checked against `floor(original * 0.5)`. Validation resolves
+  the complete `parent_pbg` chain, so vehicles such as the US M3 half-track
+  whose stock population exists only in a parent template are also covered.
+- Mobile team-weapon entity population checked at an explicit 0 in every
+  variant, including variants that previously inherited stock population.
 - Defensive-structure population overrides checked against
   `floor(original * 0.5)`, minimum 1.
 - 39 building-salvage and 13 added vehicle-withdraw buildings found.
 - No HQ blueprint is overridden by the Tuning Pack.
-- All 451 XML/RDO/project files across the two projects parse successfully.
 - 43 known broken stock references are removed from 13 generated override
   files. This includes the two `Priest` `alternate_sua` fields plus the 41
   nonexistent instance references reported by Essence Editor for the 222,

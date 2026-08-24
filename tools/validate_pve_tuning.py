@@ -37,6 +37,79 @@ BROKEN_STOCK_INSTANCE_VALUES = {
     r"abilities\races\german\infantry\mountain_zeal_squad_ger",
     r"ebps\races\british\weapons\explosive_weapons\grenade\w_hand_mortar_flare_canadian_uk",
 }
+RACES = ("american", "british_africa", "german", "afrika_korps")
+POPULATION_FIELDS = ("personnel_pop", "vehicle_pop", "medic_pop")
+
+
+class PopulationResolver:
+    def __init__(self, reference_root: Path) -> None:
+        self.reference_root = reference_root
+        self.roots: dict[Path, ET.Element] = {}
+        self.values: dict[tuple[Path, str, str], float] = {}
+
+    def root(self, relative: Path) -> ET.Element | None:
+        if relative not in self.roots:
+            source = self.reference_root / relative
+            if not source.exists():
+                return None
+            self.roots[relative] = ET.parse(source).getroot()
+        return self.roots[relative]
+
+    @staticmethod
+    def variant(root: ET.Element, name: str) -> ET.Element | None:
+        variants = root.findall("variant")
+        return next(
+            (variant for variant in variants if variant.get("name") == name),
+            next(
+                (variant for variant in variants if variant.get("name") == "default"),
+                variants[0] if variants else None,
+            ),
+        )
+
+    def value(
+        self,
+        relative: Path,
+        variant_name: str,
+        field_name: str,
+        resolving: set[tuple[Path, str, str]] | None = None,
+    ) -> float:
+        key = (relative, variant_name, field_name)
+        if key in self.values:
+            return self.values[key]
+        resolving = set() if resolving is None else resolving
+        if key in resolving:
+            return 0
+        resolving.add(key)
+        root = self.root(relative)
+        variant = self.variant(root, variant_name) if root is not None else None
+        result = 0.0
+        if variant is not None:
+            extension = variant.find(
+                f"list[@name='extensions']/template_reference[@value='{POPULATION_EXT}']"
+            )
+            field = (
+                extension.find(f"float[@name='{field_name}']")
+                if extension is not None
+                else None
+            )
+            if field is not None:
+                result = float(field.get("value", "0"))
+            else:
+                parent = variant.find("instance_reference[@name='parent_pbg']")
+                parent_value = parent.get("value", "") if parent is not None else ""
+                if parent_value:
+                    result = self.value(
+                        Path(parent_value + ".xml"), variant_name, field_name, resolving
+                    )
+        resolving.remove(key)
+        self.values[key] = result
+        return result
+
+    def variant_values(self, relative: Path, variant_name: str) -> dict[str, float]:
+        return {
+            field_name: self.value(relative, variant_name, field_name)
+            for field_name in POPULATION_FIELDS
+        }
 
 
 def population_extensions(root: ET.Element, extension: str) -> list[ET.Element]:
@@ -145,8 +218,82 @@ def check_discounted_population(
     return had_positive_population
 
 
+def check_team_weapon_population_zero(
+    relative: Path,
+    output_root: ET.Element,
+    errors: list[str],
+) -> None:
+    source_root = ET.parse(REFERENCE / relative).getroot()
+    source_variants = source_root.findall("variant")
+    output_variants = output_root.findall("variant")
+    if len(source_variants) != len(output_variants):
+        errors.append(f"{relative}: team-weapon variant count mismatch")
+        return
+    for variant_index, variant in enumerate(output_variants):
+        extension = variant.find(
+            f"list[@name='extensions']/template_reference[@value='{POPULATION_EXT}']"
+        )
+        if extension is None:
+            errors.append(
+                f"{relative} variant {variant_index}: missing explicit population_ext"
+            )
+            continue
+        for field_name in ("personnel_pop", "vehicle_pop", "medic_pop"):
+            field = extension.find(f"float[@name='{field_name}']")
+            actual = (
+                float(field.get("value", "nan"))
+                if field is not None
+                else math.nan
+            )
+            if actual != 0:
+                errors.append(
+                    f"{relative} variant {variant_index}: "
+                    f"{field_name} is {actual:g}, expected 0"
+                )
+
+
+def check_effective_discounted_population(
+    relative: Path,
+    output_root: ET.Element,
+    resolver: PopulationResolver,
+    errors: list[str],
+    multiplier: float,
+    minimum: int = 1,
+) -> None:
+    output_variants = output_root.findall("variant")
+    for variant_index, variant in enumerate(output_variants):
+        variant_name = variant.get("name", "default")
+        source_values = resolver.variant_values(relative, variant_name)
+        extension = variant.find(
+            f"list[@name='extensions']/template_reference[@value='{POPULATION_EXT}']"
+        )
+        if extension is None:
+            errors.append(
+                f"{relative} variant {variant_index}: missing explicit population_ext"
+            )
+            continue
+        for field_name, old_value in source_values.items():
+            expected = (
+                max(minimum, math.floor(old_value * multiplier))
+                if old_value > 0
+                else 0
+            )
+            field = extension.find(f"float[@name='{field_name}']")
+            actual = (
+                float(field.get("value", "nan"))
+                if field is not None
+                else math.nan
+            )
+            if actual != expected:
+                errors.append(
+                    f"{relative} variant {variant_index}: effective "
+                    f"{field_name} {old_value:g} -> {actual:g}, expected {expected}"
+                )
+
+
 def main() -> None:
     errors: list[str] = []
+    resolver = PopulationResolver(REFERENCE)
     files = sorted(OUTPUT.rglob("*.xml"))
     salvage_files = 0
     vehicle_withdraw_files = 0
@@ -192,16 +339,12 @@ def main() -> None:
             check_value(relative, SQUAD_POPULATION_EXT, "personnel_pop", 0, errors)
         elif lowered.startswith("ebps\\races\\") and "\\vehicles\\" in lowered:
             categories["vehicle"] += 1
-            check_discounted_population(relative, output_root, errors, 0.5)
+            check_effective_discounted_population(
+                relative, output_root, resolver, errors, 0.5
+            )
         elif lowered.startswith("ebps\\races\\") and "\\team_weapons\\" in lowered:
             categories["team_weapon_entity"] += 1
-            check_discounted_population(
-                relative,
-                output_root,
-                errors,
-                0,
-                minimum=0,
-            )
+            check_team_weapon_population_zero(relative, output_root, errors)
         elif lowered.startswith("ebps\\races\\") and (
             "\\buildings\\defensive\\" in lowered
             or "\\emplacements\\" in lowered
@@ -229,8 +372,36 @@ def main() -> None:
         if relative.name.lower().startswith("hq_"):
             errors.append(f"{relative}: headquarters must not be tuning-overridden")
 
-    if len(files) != 445:
-        errors.append(f"override file count is {len(files)}, expected 445")
+    expected_vehicle_files: set[Path] = set()
+    for race in RACES:
+        vehicle_root = REFERENCE / "ebps" / "races" / race / "vehicles"
+        if not vehicle_root.exists():
+            continue
+        for source in vehicle_root.rglob("*.xml"):
+            relative = source.relative_to(REFERENCE)
+            if "campaign" in {part.lower() for part in relative.parts}:
+                continue
+            root = resolver.root(relative)
+            if root is not None and any(
+                value > 0
+                for variant in root.findall("variant")
+                for value in resolver.variant_values(
+                    relative, variant.get("name", "default")
+                ).values()
+            ):
+                expected_vehicle_files.add(relative)
+    actual_vehicle_files = {
+        file.relative_to(OUTPUT)
+        for file in files
+        if str(file.relative_to(OUTPUT)).lower().startswith("ebps\\races\\")
+        and "\\vehicles\\" in str(file.relative_to(OUTPUT)).lower()
+    }
+    missing_vehicle_files = sorted(expected_vehicle_files - actual_vehicle_files)
+    if missing_vehicle_files:
+        errors.append(
+            "positive-population vehicle overrides missing: "
+            + "; ".join(str(path) for path in missing_vehicle_files)
+        )
     if salvage_files != 39:
         errors.append(f"salvage building count is {salvage_files}, expected 39")
     if vehicle_withdraw_files != 13:

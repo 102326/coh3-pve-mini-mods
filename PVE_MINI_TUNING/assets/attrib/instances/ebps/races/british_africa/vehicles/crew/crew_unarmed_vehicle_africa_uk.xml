@@ -1,0 +1,58 @@
+<instance version="5" description="Crew that mans an HMG" template="ebps">
+	<variant name="default">
+		<list name="extensions" removedIds="-1857756808">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\british_africa\infantry\crew_vehicle_africa_uk" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="1633401127" List.ParentItemID="1633401127">
+				<float name="hitpoints" comment="Crew have lower health values" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="832610114" List.ParentItemID="832610114">
+				<enum name="flavour_key" value="british" overrideParent="True" />
+				<instance_reference name="default_role" value="animation_role\soldier\s_unarmed" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="-427855829" List.ParentItemID="-427855829">
+				<group name="speech_parameters">
+					<string name="name_code" value="" overrideParent="True" />
+					<string name="unit_code" value="" overrideParent="True" />
+					<string name="class_code" value="infantry" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="356191234">
+				<float name="personnel_pop" value="1" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2033142" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\vehicles\crew\vehicle_crew_parent" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions" removedIds="-1857756808">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\british_africa\infantry\crew_vehicle_africa_uk" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="1633401127" List.ParentItemID="1633401127">
+				<float name="hitpoints" comment="Crew have lower health values" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="832610114" List.ParentItemID="832610114">
+				<enum name="flavour_key" value="british" overrideParent="True" />
+				<instance_reference name="default_role" value="animation_role\soldier\s_unarmed" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="-427855829" List.ParentItemID="-427855829">
+				<group name="speech_parameters">
+					<string name="name_code" value="" overrideParent="True" />
+					<string name="unit_code" value="" overrideParent="True" />
+					<string name="class_code" value="infantry" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1648114836">
+				<float name="personnel_pop" value="1" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2033142" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\vehicles\crew\vehicle_crew_parent" />
+	</variant>
+</instance>

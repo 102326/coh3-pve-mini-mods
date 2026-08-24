@@ -1,0 +1,78 @@
+<instance version="5" description="Truck spawned by the Australian Battlegroup Ability &quot;CWT Supply Truck Route&quot;" template="ebps">
+	<variant name="default">
+		<list name="extensions" removedIds="-1005856060, 1777877623, -1921508889, -1580239753">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="2016925706" List.ParentItemID="2016925706">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\british_africa\vehicles\australian_supply_truck_africa" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="433366582" List.ParentItemID="433366582">
+				<template_reference name="wreck_entity_option" value="options\ebpextensions\healthext\wreck_table">
+					<enum_table name="wreck_entities">
+						<instance_reference name="default" value="ebps\races\british_africa\wrecks\australian_supplytruck_wreck" overrideParent="True" />
+					</enum_table>
+				</template_reference>
+				<bool name="can_repair" value="False" overrideParent="True" />
+				<float name="target_size" value="20" overrideParent="True" />
+				<float name="hitpoints" value="240" overrideParent="True" />
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_front_rear_side">
+					<float name="front_armor" value="4.5" overrideParent="True" />
+					<float name="rear_armor" value="2.75" overrideParent="True" />
+					<float name="side_armor" value="3" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="-1776010655" List.ParentItemID="-1776010655">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="fuel" value="0" overrideParent="True" />
+						<float name="manpower" value="0" overrideParent="True" />
+					</enum_table>
+					<float name="time_seconds" value="0" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="-1350927259" List.ParentItemID="-1350927259">
+				<file name="portrait_name" value="races\british\vehicles\cwt_15_supply_truck_aus_portrait" overrideParent="True" />
+				<float name="decorator_height" value="-1" overrideParent="True" />
+				<enum name="selection_type" value="targettable" overrideParent="True" />
+				<enum name="bandbox_selection_priority_override" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\moving_ext" List.ItemID="-1164819730" List.ParentItemID="-1164819730">
+				<instance_reference name="turn_plan" value="turn_plan\light_tank_i" overrideParent="True" />
+				<template_reference name="pathfinding_option" value="options\ebpextensions\movingext\pathfinding_option">
+					<int name="path_blocking_priority" value="0" overrideParent="True" />
+				</template_reference>
+				<template_reference name="skimmer_option" value="options\none" overrideParent="True">
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_tree_ext" List.ItemID="-1191304168" List.ParentItemID="-1191304168">
+				<state_tree_node name="ActionTree_OpeningBranch" value="australian_supplytruck_automation\init\set_hq" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_react_tree_ext" List.ItemID="282973333" List.ParentItemID="282973333">
+				<state_tree_node name="ActionTree_OpeningBranch" value="australian_supplytruck_automation\supply_truck_hit_react\hit_supply_truck" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\statemodel_ext" List.ItemID="-1046500866" List.ParentItemID="-1046500866">
+				<instance_reference name="schema" value="statemodel_schema\races\british_africa\australian_supplytruck" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="2123400154" List.ParentItemID="2123400154">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="1677804823" List.ParentItemID="1677804823">
+						<group name="info">
+							<list name="role_list" removedIds="-89600166">
+								<group name="role" List.ItemID="-395288260" List.ParentItemID="-395288260">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\british_africa\vehicles\crew\australian_supplytruck_driver" overrideParent="True" />
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="413789634">
+				<float name="personnel_pop" value="2" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2151114" />
+		<instance_reference name="parent_pbg" value="ebps\races\british_africa\vehicles\cwt_15_flatbed_africa_uk" />
+	</variant>
+</instance>

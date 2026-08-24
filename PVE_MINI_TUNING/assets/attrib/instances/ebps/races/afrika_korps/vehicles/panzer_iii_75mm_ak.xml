@@ -1,0 +1,92 @@
+<instance version="5" description="Panzer IV sdkfz 161 1 tank entity" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="-1350927259" List.ParentItemID="-1350927259">
+				<float name="decorator_height" value="5" overrideParent="True" />
+				<enum name="kill_type" value="medium_armour" overrideParent="True" />
+				<float name="minimap_icon_scale" value="0.5" overrideParent="True" />
+				<enum name="map_rotation_type_override" value="no_override" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1137803893" List.ParentItemID="-1137803893">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="630597297" List.ParentItemID="630597297">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="638023724" List.ParentItemID="638023724">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\afrika_korps\weapons\ballistic_weapon\tank_gun\w_75mm_panzer_iii_ak" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+					<group name="hardpoint" List.ItemID="-670378461" List.ParentItemID="-670378461">
+						<float name="parent_hardpoint" value="1" overrideParent="True" />
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-1544295529" List.ParentItemID="-1544295529">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\afrika_korps\weapons\explosive_weapons\mortar\w_25mm_tank_mortar_smoke_ak" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+						<string name="base_marker" value="loc_smoke_r_launcher" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="18137145">
+				<float name="personnel_pop" value="6" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2063096" />
+		<instance_reference name="parent_pbg" value="ebps\races\afrika_korps\vehicles\panzer_iii_50mm_long_ak" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="-1350927259" List.ParentItemID="-1350927259">
+				<float name="decorator_height" value="5" overrideParent="True" />
+				<enum name="kill_type" value="medium_armour" overrideParent="True" />
+				<float name="minimap_icon_scale" value="0.5" overrideParent="True" />
+				<enum name="map_rotation_type_override" value="no_override" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1137803893" List.ParentItemID="-1137803893">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="630597297" List.ParentItemID="630597297">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="638023724" List.ParentItemID="638023724">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\afrika_korps\weapons\ballistic_weapon\tank_gun\w_75mm_panzer_iii_ak" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+					<group name="hardpoint" List.ItemID="-670378461" List.ParentItemID="-670378461">
+						<float name="parent_hardpoint" value="1" overrideParent="True" />
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-1544295529" List.ParentItemID="-1544295529">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\afrika_korps\weapons\explosive_weapons\mortar\w_25mm_tank_mortar_smoke_ak" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+						<string name="base_marker" value="loc_smoke_r_launcher" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1981018287">
+				<float name="personnel_pop" value="5" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2063096" />
+		<instance_reference name="parent_pbg" value="ebps\races\afrika_korps\vehicles\panzer_iii_50mm_long_ak" />
+	</variant>
+</instance>
