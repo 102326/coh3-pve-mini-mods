@@ -12,8 +12,6 @@ SCAR = GAME_MODE / "assets/scar/winconditions/PVE_MINI_GAME_MODE.scar"
 CSV = GAME_MODE / "assets/locdb/PVE_MINI_GAME_MODE_zh-hans.csv"
 LOCDB = GAME_MODE / "assets/locdb/PVE_MINI_GAME_MODE.locdb"
 
-SECTION_KEY = "pve_economy"
-SECTION_LABEL = "PvE 经济设置"
 TUNING_GUID = "6d2c757d-3a31-4c30-8483-17fc666b40d9"
 
 EXPECTED_OPTIONS = {
@@ -157,39 +155,64 @@ def validate_rdo(errors: list[str], translations: dict[int, str]) -> None:
     if TUNING_GUID not in RDO.read_text(encoding="utf-8"):
         errors.append("Tuning Pack GUID changed or is missing")
 
-    sections = [
-        node
-        for node in root.findall(
-            ".//DataObject[@Type='WinCondition::OptionSectionUIDescriptor']"
-        )
-        if property_value(node, "m_key") == SECTION_KEY
-    ]
-    if len(sections) != 1:
-        errors.append(f"expected one {SECTION_KEY!r} option section, found {len(sections)}")
-        return
-
-    section = sections[0]
-    section_loc_id = localized_id(section)
-    if section_loc_id is None or translations.get(section_loc_id) != SECTION_LABEL:
-        errors.append(f"option section is not localized as {SECTION_LABEL!r}")
-
-    option_nodes = section.findall(
-        ".//DataObject[@Type='WinCondition::EnumerationOptionUIDescriptor']"
+    options_descriptor = root.find(
+        ".//DataObject[@Type='WinCondition::OptionsUIDescriptor']"
     )
-    actual_options = {
-        property_value(node, "m_key"): node
-        for node in option_nodes
-        if property_value(node, "m_key")
-    }
-    if set(actual_options) != set(EXPECTED_OPTIONS):
+    if options_descriptor is None:
+        errors.append("options UI descriptor is missing")
+        return
+
+    sections_property = options_descriptor.find(
+        "DataProperty[@Name='m_optionSections']"
+    )
+    if sections_property is None:
+        errors.append("options UI descriptor has no option sections")
+        return
+
+    sections = sections_property.findall(
+        "DataObject[@Type='WinCondition::OptionSectionUIDescriptor']"
+    )
+    expected_section_keys = [f"pve_{key}" for key in EXPECTED_OPTIONS]
+    actual_section_keys = [property_value(section, "m_key") for section in sections]
+    if actual_section_keys != expected_section_keys:
         errors.append(
-            "enumeration options mismatch: "
-            f"expected {list(EXPECTED_OPTIONS)}, found {list(actual_options)}"
+            "option sections mismatch: "
+            f"expected {expected_section_keys}, found {actual_section_keys}"
         )
         return
 
-    for option_key, expected in EXPECTED_OPTIONS.items():
-        option = actual_options[option_key]
+    for section, (option_key, expected) in zip(sections, EXPECTED_OPTIONS.items()):
+        section_loc_id = localized_id(section)
+        if (
+            section_loc_id is None
+            or translations.get(section_loc_id) != expected["label"]
+        ):
+            errors.append(
+                f"pve_{option_key} section is missing its Simplified Chinese label"
+            )
+
+        options_property = section.find("DataProperty[@Name='m_options']")
+        option_nodes = (
+            options_property.findall(
+                "DataObject[@Type='WinCondition::EnumerationOptionUIDescriptor']"
+            )
+            if options_property is not None
+            else []
+        )
+        if len(option_nodes) != 1:
+            errors.append(
+                f"pve_{option_key} must directly contain exactly one enumeration option; "
+                f"found {len(option_nodes)}"
+            )
+            continue
+
+        option = option_nodes[0]
+        if property_value(option, "m_key") != option_key:
+            errors.append(
+                f"pve_{option_key} contains {property_value(option, 'm_key')!r}"
+            )
+            continue
+
         loc_id = localized_id(option)
         if loc_id is None or translations.get(loc_id) != expected["label"]:
             errors.append(f"{option_key} is missing its Simplified Chinese label")
