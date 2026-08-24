@@ -206,7 +206,13 @@ def validate_rdo(errors: list[str], translations: dict[int, str]) -> None:
 
 def validate_scar(errors: list[str]) -> None:
     text = SCAR.read_text(encoding="utf-8")
-    required = {"Setup_GetWinConditionOptions", SECTION_KEY, "PVE_POPCAP = 200"}
+    required = {
+        "Setup_GetWinConditionOptions",
+        "Options_GetOption",
+        "enum_value",
+        "enum_items",
+        "PVE_POPCAP = 200",
+    }
     for option_key, expected in EXPECTED_OPTIONS.items():
         required.add(option_key)
         required.update(expected["values"])

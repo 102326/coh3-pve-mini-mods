@@ -108,7 +108,10 @@ The validator must parse the RDO with `xml.etree.ElementTree`, find exactly one 
 
 Parse the CSV with `csv.DictReader(encoding="utf-8-sig")`. Require all five labels, section label `PvE 经济设置`, every numeric choice, `倍` for multiplier choices, and `点` for Battlegroup choices. Parse the LocDB and require locale name `zh-Hans`.
 
-Read the SCAR as UTF-8 and require `Setup_GetWinConditionOptions`, `pve_economy`, all five option keys, and every enumeration key. Require that the RDO still contains the Tuning Pack GUID and that the SCAR still contains `PVE_POPCAP = 200`.
+Read the SCAR as UTF-8 and require `Setup_GetWinConditionOptions`,
+`Options_GetOption`, `enum_value`, `enum_items`, all five option keys, and every
+enumeration key. Require that the RDO still contains the Tuning Pack GUID and
+that the SCAR still contains `PVE_POPCAP = 200`.
 
 - [ ] **Step 2: Run the validator and confirm it fails against the empty option section**
 
@@ -221,7 +224,7 @@ git commit -m "feat: add localized economy lobby dropdowns"
 - Modify: `PVE_MINI_GAME_MODE/assets/scar/winconditions/PVE_MINI_GAME_MODE.scar`
 
 **Interfaces:**
-- Consumes: `options.pve_economy.starting_manpower`, `starting_munitions`, `starting_fuel`, `income_multiplier`, and `starting_command_points` returned by `Setup_GetWinConditionOptions`.
+- Consumes: the five enumeration tables found by `Options_GetOption` after `Setup_GetWinConditionOptions` populates the Win Condition options table.
 - Produces: numeric `g_PvEManpower`, `g_PvEMunitions`, `g_PvEFuel`, `g_PvEIncomeMultiplier`, and `g_PvECommanderPoints` values used by existing setup functions.
 
 - [ ] **Step 1: Replace fixed economy constants with defaults, maps, and mutable selected values**
@@ -229,8 +232,6 @@ git commit -m "feat: add localized economy lobby dropdowns"
 Keep `PVE_POPCAP = 200`, withdrawal constants, and ability constants unchanged. Add these exact maps:
 
 ```lua
-local PVE_OPTION_SECTION = "pve_economy"
-
 local PVE_OPTION_VALUES = {
     starting_manpower = {
         manpower_1500 = 1500,
@@ -283,29 +284,30 @@ local g_PvECommanderPoints = 24
 Add these functions before the income and starting-value functions:
 
 ```lua
-local function PvEEconomy_GetOptionValue(section, option_key, fallback)
-    if not section then
+local function PvEEconomy_GetOptionValue(options, option_key, fallback)
+    local option = Options_GetOption(options, option_key)
+    if scartype(option) ~= ST_TABLE or option.enum_items == nil then
         return fallback
     end
 
-    local selected_key = section[option_key]
-    if selected_key == nil then
-        return fallback
+    for enum_key, value in pairs(PVE_OPTION_VALUES[option_key]) do
+        if option.enum_value == option.enum_items[enum_key] then
+            return value
+        end
     end
 
-    return PVE_OPTION_VALUES[option_key][tostring(selected_key)] or fallback
+    return fallback
 end
 
 local function PvEEconomy_LoadLobbyOptions()
     local options = {}
     Setup_GetWinConditionOptions(options)
-    local section = options[PVE_OPTION_SECTION]
 
-    g_PvEManpower = PvEEconomy_GetOptionValue(section, "starting_manpower", 3500)
-    g_PvEMunitions = PvEEconomy_GetOptionValue(section, "starting_munitions", 1600)
-    g_PvEFuel = PvEEconomy_GetOptionValue(section, "starting_fuel", 1600)
-    g_PvEIncomeMultiplier = PvEEconomy_GetOptionValue(section, "income_multiplier", 2.0)
-    g_PvECommanderPoints = PvEEconomy_GetOptionValue(section, "starting_command_points", 24)
+    g_PvEManpower = PvEEconomy_GetOptionValue(options, "starting_manpower", 3500)
+    g_PvEMunitions = PvEEconomy_GetOptionValue(options, "starting_munitions", 1600)
+    g_PvEFuel = PvEEconomy_GetOptionValue(options, "starting_fuel", 1600)
+    g_PvEIncomeMultiplier = PvEEconomy_GetOptionValue(options, "income_multiplier", 2.0)
+    g_PvECommanderPoints = PvEEconomy_GetOptionValue(options, "starting_command_points", 24)
 end
 ```
 

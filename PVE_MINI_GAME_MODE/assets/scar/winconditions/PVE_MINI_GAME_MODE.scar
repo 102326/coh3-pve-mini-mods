@@ -17,7 +17,6 @@ import("winconditions/mode_annihilation.scar")
 local PVE_POPCAP = 200
 local PVE_INFANTRY_WITHDRAW_REFUND = 0.5
 local PVE_INFANTRY_WITHDRAW_ABILITY = "withdraw_infantry_partisan"
-local PVE_OPTION_SECTION = "pve_economy"
 
 local PVE_OPTION_VALUES = {
     starting_manpower = {
@@ -105,29 +104,30 @@ local function PvEEconomy_AddInfantryWithdrawToStartingHeadquarters()
     end
 end
 
-local function PvEEconomy_GetOptionValue(section, option_key, fallback)
-    if not section then
+local function PvEEconomy_GetOptionValue(options, option_key, fallback)
+    local option = Options_GetOption(options, option_key)
+    if scartype(option) ~= ST_TABLE or option.enum_items == nil then
         return fallback
     end
 
-    local selected_key = section[option_key]
-    if selected_key == nil then
-        return fallback
+    for enum_key, value in pairs(PVE_OPTION_VALUES[option_key]) do
+        if option.enum_value == option.enum_items[enum_key] then
+            return value
+        end
     end
 
-    return PVE_OPTION_VALUES[option_key][tostring(selected_key)] or fallback
+    return fallback
 end
 
 local function PvEEconomy_LoadLobbyOptions()
     local options = {}
     Setup_GetWinConditionOptions(options)
-    local section = options[PVE_OPTION_SECTION]
 
-    g_PvEManpower = PvEEconomy_GetOptionValue(section, "starting_manpower", 3500)
-    g_PvEMunitions = PvEEconomy_GetOptionValue(section, "starting_munitions", 1600)
-    g_PvEFuel = PvEEconomy_GetOptionValue(section, "starting_fuel", 1600)
-    g_PvEIncomeMultiplier = PvEEconomy_GetOptionValue(section, "income_multiplier", 2.0)
-    g_PvECommanderPoints = PvEEconomy_GetOptionValue(section, "starting_command_points", 24)
+    g_PvEManpower = PvEEconomy_GetOptionValue(options, "starting_manpower", 3500)
+    g_PvEMunitions = PvEEconomy_GetOptionValue(options, "starting_munitions", 1600)
+    g_PvEFuel = PvEEconomy_GetOptionValue(options, "starting_fuel", 1600)
+    g_PvEIncomeMultiplier = PvEEconomy_GetOptionValue(options, "income_multiplier", 2.0)
+    g_PvECommanderPoints = PvEEconomy_GetOptionValue(options, "starting_command_points", 24)
 end
 
 local function PvEEconomy_ApplyIncomeModifiers()
