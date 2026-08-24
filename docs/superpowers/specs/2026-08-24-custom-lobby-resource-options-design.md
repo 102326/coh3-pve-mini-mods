@@ -2,10 +2,11 @@
 
 ## Goal
 
-Replace the Game Mode's fixed starting economy values with five independent
-lobby dropdowns. The defaults retain the current manpower, income multiplier,
-and Battlegroup points while changing munitions and fuel to the user-approved
-1600 values. The settings apply equally to human players and AI players.
+Replace the Game Mode's fixed starting economy and population values with six
+independent lobby dropdowns. The defaults retain the current manpower, income
+multiplier, Battlegroup points, and population cap while changing munitions and
+fuel to the user-approved 1600 values. The settings apply equally to human
+players and AI players.
 
 ## Scope
 
@@ -21,6 +22,7 @@ The Game Mode will expose these dropdowns:
 | Starting fuel | 800, 1200, 1600, 2500, 4000, 9999 | 1600 |
 | Resource income multiplier | 1x, 1.5x, 2x, 3x, 5x | 2x |
 | Starting Battlegroup points | 0, 12, 24, 32 | 24 |
+| Population cap | 100, 150, 200, 250, 300, 500 | 200 |
 
 The income multiplier applies uniformly to manpower, munitions, and fuel.
 
@@ -28,7 +30,7 @@ The income multiplier applies uniformly to manpower, munitions, and fuel.
 
 The existing Win Condition RDO contains an empty
 `WinCondition::OptionsUIDescriptor`. It will be populated with one option
-section containing the five dropdowns. Each dropdown will use stable internal
+section containing the six dropdowns. Each dropdown will use stable internal
 option identifiers and localized user-facing labels.
 
 The SCAR module will read the selected values through the standard CoH3 Game
@@ -38,9 +40,9 @@ the accepted values auditable and prevents arbitrary or malformed lobby values
 from being applied directly.
 
 The selected income multiplier will be read before the one-shot income
-modifiers are installed. Starting resources and Battlegroup points will be read
-before `PvEEconomy_SetStartingValues` applies them during the module's `Start`
-callback.
+modifiers are installed. Starting resources, Battlegroup points, and population
+cap will be read before `PvEEconomy_SetStartingValues` applies them during the
+module's `Start` callback.
 
 ## Defaults and Failure Handling
 
@@ -55,15 +57,16 @@ The resulting default behavior is:
 - 1600 starting fuel
 - 2x income for manpower, munitions, and fuel
 - 24 starting Battlegroup points
-- 200 population cap, unchanged and not exposed as a dropdown
+- 200 population cap
 
 Infantry withdrawal refunds, building salvage, vehicle withdrawal, and all
-Tuning Pack population rules are outside this change.
+Tuning Pack population-cost rules are outside this change. The Game Mode's
+selected cap continues to be applied through `Player_SetPopCapOverride`.
 
 ## Localization
 
 The Game Mode localization database and Simplified Chinese CSV will receive
-labels for the option section, five dropdown names, and every choice. Existing
+labels for the option section, six dropdown names, and every choice. Existing
 Game Mode names remain unchanged.
 
 ## Verification
@@ -73,18 +76,19 @@ Static verification must confirm:
 1. All modified RDO, LocDB, project, and XML-formatted files parse successfully.
 2. The SCAR file contains no remaining use of fixed economy constants where a
    lobby-selected value is required.
-3. All five dropdowns contain exactly the approved choices and defaults.
+3. All six dropdowns contain exactly the approved choices and defaults.
 4. The Tuning Pack tree is unchanged.
 5. The Game Mode RDO still references Tuning Pack GUID
    `6d2c757d-3a31-4c30-8483-17fc666b40d9`.
 
 Essence Editor and in-game verification must confirm:
 
-1. All five dropdowns appear in a custom PvE/Skirmish lobby.
+1. All six dropdowns appear in a custom PvE/Skirmish lobby.
 2. A match started without changing options uses the documented defaults.
 3. Minimum, default, and maximum values initialize correctly.
 4. The selected income multiplier affects all three resource incomes.
-5. The chosen settings affect both human and AI players.
+5. The chosen settings, including population cap, affect both human and AI
+   players.
 6. Existing withdrawal, refund, salvage, and population behavior still works.
 
 ## Delivery
