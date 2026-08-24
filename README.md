@@ -6,14 +6,14 @@ Game Mode 和一个 Tuning Pack，使用 Essence Editor 分别构建。
 
 ## Projects
 
-- `PVE_MINI_GAME_MODE`：200 人口上限、初始资源、资源收入、指挥官点数和步兵撤离退款。
+- `PVE_MINI_GAME_MODE`：可选人口上限、初始资源、资源收入、指挥官点数和步兵撤离退款。
 - `PVE_MINI_TUNING`：步兵/载具/重武器/防御设施人口调整，以及建筑回收和载具撤离。
 - `tools`：从本机 Reference Attributes 生成和校验 Tuning Pack 覆盖文件的脚本。
 - `CoH3_PVE_SPLIT_HANDOFF.md`：当前规则、验证状态与游戏内测试清单。
 
 ## Lobby Options
 
-`PVE_MINI_GAME_MODE` 在自定义 PvE/Skirmish 大厅提供五个简体中文下拉选项，
+`PVE_MINI_GAME_MODE` 在自定义 PvE/Skirmish 大厅提供六个简体中文下拉选项，
 所有选择对人类玩家和 AI 玩家同时生效：
 
 - 初始人力：1500 / 2500 / 3500（默认）/ 5000 / 7500 / 9999
@@ -21,8 +21,7 @@ Game Mode 和一个 Tuning Pack，使用 Essence Editor 分别构建。
 - 初始油料：800 / 1200 / 1600（默认）/ 2500 / 4000 / 9999
 - 资源收入倍率：1 倍 / 1.5 倍 / 2 倍（默认）/ 3 倍 / 5 倍
 - 初始战斗群技能点：0 / 12 / 24（默认）/ 32
-
-人口上限仍固定为 200，不在大厅中提供下拉选项。
+- 人口上限：100 / 150 / 200（默认）/ 250 / 300 / 500
 
 ## Build
 

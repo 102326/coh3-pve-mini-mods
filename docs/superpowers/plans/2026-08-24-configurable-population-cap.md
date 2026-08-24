@@ -92,7 +92,7 @@ option label localization ID: 36
 choice localization IDs, in order: 37, 38, 39, 40, 41, 42
 ```
 
-Use unique DataObject IDs `10000000000000000103` through `10000000000000000123`, preserve the descriptor shape of `starting_manpower`, set every summary/tooltip localization key to 0, and retain the existing localization GUID parts for each visible `m_feName`.
+Use unique DataObject IDs `10000000000000000103` through `10000000000000000124`, preserve the descriptor shape of `starting_manpower`, set every summary/tooltip localization key to 0, and retain the existing localization GUID parts for each visible `m_feName`.
 
 - [ ] **Step 2: Add Simplified Chinese rows**
 
@@ -182,4 +182,3 @@ git commit -m "docs: describe configurable population cap"
 Run: `git push origin 0824-test-custom-resource-options`
 
 Expected: the remote branch advances while `origin/main` remains unchanged.
-
