@@ -15,13 +15,55 @@ import("winconditions/mode_annihilation.scar")
 -----------------------------------------------------------------------
 
 local PVE_POPCAP = 200
-local PVE_MANPOWER = 3500
-local PVE_MUNITIONS = 1200
-local PVE_FUEL = 800
-local PVE_COMMANDER_POINTS = 24
-local PVE_INCOME_MULTIPLIER = 2.0
 local PVE_INFANTRY_WITHDRAW_REFUND = 0.5
 local PVE_INFANTRY_WITHDRAW_ABILITY = "withdraw_infantry_partisan"
+local PVE_OPTION_SECTION = "pve_economy"
+
+local PVE_OPTION_VALUES = {
+    starting_manpower = {
+        manpower_1500 = 1500,
+        manpower_2500 = 2500,
+        manpower_3500 = 3500,
+        manpower_5000 = 5000,
+        manpower_7500 = 7500,
+        manpower_9999 = 9999,
+    },
+    starting_munitions = {
+        munitions_1200 = 1200,
+        munitions_1600 = 1600,
+        munitions_2500 = 2500,
+        munitions_4000 = 4000,
+        munitions_6000 = 6000,
+        munitions_9999 = 9999,
+    },
+    starting_fuel = {
+        fuel_800 = 800,
+        fuel_1200 = 1200,
+        fuel_1600 = 1600,
+        fuel_2500 = 2500,
+        fuel_4000 = 4000,
+        fuel_9999 = 9999,
+    },
+    income_multiplier = {
+        income_1 = 1.0,
+        income_1_5 = 1.5,
+        income_2 = 2.0,
+        income_3 = 3.0,
+        income_5 = 5.0,
+    },
+    starting_command_points = {
+        command_0 = 0,
+        command_12 = 12,
+        command_24 = 24,
+        command_32 = 32,
+    },
+}
+
+local g_PvEManpower = 3500
+local g_PvEMunitions = 1600
+local g_PvEFuel = 1600
+local g_PvEIncomeMultiplier = 2.0
+local g_PvECommanderPoints = 24
 
 _mod_pve_economy = {
     modulename = "PvEEconomy",
@@ -63,6 +105,31 @@ local function PvEEconomy_AddInfantryWithdrawToStartingHeadquarters()
     end
 end
 
+local function PvEEconomy_GetOptionValue(section, option_key, fallback)
+    if not section then
+        return fallback
+    end
+
+    local selected_key = section[option_key]
+    if selected_key == nil then
+        return fallback
+    end
+
+    return PVE_OPTION_VALUES[option_key][tostring(selected_key)] or fallback
+end
+
+local function PvEEconomy_LoadLobbyOptions()
+    local options = {}
+    Setup_GetWinConditionOptions(options)
+    local section = options[PVE_OPTION_SECTION]
+
+    g_PvEManpower = PvEEconomy_GetOptionValue(section, "starting_manpower", 3500)
+    g_PvEMunitions = PvEEconomy_GetOptionValue(section, "starting_munitions", 1600)
+    g_PvEFuel = PvEEconomy_GetOptionValue(section, "starting_fuel", 1600)
+    g_PvEIncomeMultiplier = PvEEconomy_GetOptionValue(section, "income_multiplier", 2.0)
+    g_PvECommanderPoints = PvEEconomy_GetOptionValue(section, "starting_command_points", 24)
+end
+
 local function PvEEconomy_ApplyIncomeModifiers()
     if g_PvEIncomeModifiersApplied then
         return
@@ -76,21 +143,21 @@ local function PvEEconomy_ApplyIncomeModifiers()
         Modify_PlayerResourceRate(
             player,
             RT_Manpower,
-            PVE_INCOME_MULTIPLIER,
+            g_PvEIncomeMultiplier,
             MUT_Multiplication
         )
 
         Modify_PlayerResourceRate(
             player,
             RT_Munition,
-            PVE_INCOME_MULTIPLIER,
+            g_PvEIncomeMultiplier,
             MUT_Multiplication
         )
 
         Modify_PlayerResourceRate(
             player,
             RT_Fuel,
-            PVE_INCOME_MULTIPLIER,
+            g_PvEIncomeMultiplier,
             MUT_Multiplication
         )
     end
@@ -101,12 +168,12 @@ local function PvEEconomy_SetStartingValues()
         local player = World_GetPlayerAt(i)
 
         Player_SetPopCapOverride(player, PVE_POPCAP)
-        Player_SetResource(player, RT_Manpower, PVE_MANPOWER)
-        Player_SetResource(player, RT_Munition, PVE_MUNITIONS)
-        Player_SetResource(player, RT_Fuel, PVE_FUEL)
+        Player_SetResource(player, RT_Manpower, g_PvEManpower)
+        Player_SetResource(player, RT_Munition, g_PvEMunitions)
+        Player_SetResource(player, RT_Fuel, g_PvEFuel)
 
         -- CoH3's stock options.scar uses RT_Command for Battlegroup points.
-        Player_SetResource(player, RT_Command, PVE_COMMANDER_POINTS)
+        Player_SetResource(player, RT_Command, g_PvECommanderPoints)
     end
 end
 
@@ -125,6 +192,7 @@ end
 -----------------------------------------------------------------------
 
 function PvEEconomy_OnInit()
+    PvEEconomy_LoadLobbyOptions()
     PvEEconomy_ApplyIncomeModifiers()
 end
 
