@@ -100,6 +100,26 @@ EXPECTED_OPTIONS = {
         "label": "初始战斗群技能点",
         "choice_labels": ("0 点", "12 点", "24 点", "32 点"),
     },
+    "population_cap": {
+        "default": "population_200",
+        "values": {
+            "population_100": 100,
+            "population_150": 150,
+            "population_200": 200,
+            "population_250": 250,
+            "population_300": 300,
+            "population_500": 500,
+        },
+        "label": "人口上限",
+        "choice_labels": (
+            "100 人口",
+            "150 人口",
+            "200 人口",
+            "250 人口",
+            "300 人口",
+            "500 人口",
+        ),
+    },
 }
 
 
@@ -211,7 +231,8 @@ def validate_scar(errors: list[str]) -> None:
         "Options_GetOption",
         "enum_value",
         "enum_items",
-        "PVE_POPCAP = 200",
+        "g_PvEPopulationCap",
+        "Player_SetPopCapOverride(player, g_PvEPopulationCap)",
     }
     for option_key, expected in EXPECTED_OPTIONS.items():
         required.add(option_key)
