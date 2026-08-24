@@ -38,6 +38,12 @@ BROKEN_STOCK_INSTANCE_VALUES = {
     r"ebps\races\british\weapons\explosive_weapons\grenade\w_hand_mortar_flare_canadian_uk",
 }
 RACES = ("american", "british_africa", "german", "afrika_korps")
+UNUSED_BROKEN_VEHICLES = frozenset(
+    {
+        Path(r"ebps\races\british_africa\vehicles\marmon_herrington_africa_uk.xml"),
+        Path(r"ebps\races\afrika_korps\vehicles\panzer_i_command_ak.xml"),
+    }
+)
 POPULATION_FIELDS = ("personnel_pop", "vehicle_pop", "medic_pop")
 
 
@@ -379,7 +385,10 @@ def main() -> None:
             continue
         for source in vehicle_root.rglob("*.xml"):
             relative = source.relative_to(REFERENCE)
-            if "campaign" in {part.lower() for part in relative.parts}:
+            if (
+                "campaign" in {part.lower() for part in relative.parts}
+                or relative in UNUSED_BROKEN_VEHICLES
+            ):
                 continue
             root = resolver.root(relative)
             if root is not None and any(
@@ -401,6 +410,14 @@ def main() -> None:
         errors.append(
             "positive-population vehicle overrides missing: "
             + "; ".join(str(path) for path in missing_vehicle_files)
+        )
+    unexpected_unused_files = sorted(
+        path for path in UNUSED_BROKEN_VEHICLES if (OUTPUT / path).exists()
+    )
+    if unexpected_unused_files:
+        errors.append(
+            "unused broken vehicle overrides remain: "
+            + "; ".join(str(path) for path in unexpected_unused_files)
         )
     if salvage_files != 39:
         errors.append(f"salvage building count is {salvage_files}, expected 39")

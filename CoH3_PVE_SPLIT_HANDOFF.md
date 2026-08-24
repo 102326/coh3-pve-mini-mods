@@ -48,13 +48,16 @@ automatically activate that pack in the lobby, select the Tuning Pack manually.
 
 ## Static validation already completed
 
-- 544 generated Attribute XML overrides all parse successfully.
+- 542 generated Attribute XML overrides all parse successfully.
 - 146 infantry entity-population files checked, preserving explicit stock-zero
   auxiliary entities while setting normal models to 1.
 - 90 infantry/team-weapon squad-extra files checked at 0.
-- 223 vehicle files checked against `floor(original * 0.5)`. Validation resolves
+- 221 vehicle files checked against `floor(original * 0.5)`. Validation resolves
   the complete `parent_pbg` chain, so vehicles such as the US M3 half-track
   whose stock population exists only in a parent template are also covered.
+- The unused Marmon-Herrington and Panzer I command-vehicle blueprints are
+  excluded because their stock weapon references do not exist and neither has
+  a normal multiplayer production entry.
 - Mobile team-weapon entity population checked at an explicit 0 in every
   variant, including variants that previously inherited stock population.
 - Defensive-structure population overrides checked against

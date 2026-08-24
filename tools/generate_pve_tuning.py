@@ -9,6 +9,12 @@ import xml.etree.ElementTree as ET
 
 
 RACES = ("american", "british_africa", "german", "afrika_korps")
+UNUSED_BROKEN_VEHICLES = frozenset(
+    {
+        Path(r"ebps\races\british_africa\vehicles\marmon_herrington_africa_uk.xml"),
+        Path(r"ebps\races\afrika_korps\vehicles\panzer_i_command_ak.xml"),
+    }
+)
 POPULATION_EXT = r"ebpextensions\population_ext"
 SQUAD_POPULATION_EXT = r"sbpextensions\squad_population_ext"
 SALVAGE_ABILITY = r"abilities\races\common\buildings\salvage_emplacement_common"
@@ -582,7 +588,7 @@ def main() -> None:
         if vehicle_root.exists():
             for source in vehicle_root.rglob("*.xml"):
                 relative = source.relative_to(args.reference_root)
-                if is_campaign(relative):
+                if is_campaign(relative) or relative in UNUSED_BROKEN_VEHICLES:
                     continue
                 tree = edit(relative)
                 changed, count = discount_effective_population(
