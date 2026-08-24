@@ -14,7 +14,6 @@ import("winconditions/mode_annihilation.scar")
 -- PvE economy settings
 -----------------------------------------------------------------------
 
-local PVE_POPCAP = 200
 local PVE_INFANTRY_WITHDRAW_REFUND = 0.5
 local PVE_INFANTRY_WITHDRAW_ABILITY = "withdraw_infantry_partisan"
 
@@ -56,6 +55,14 @@ local PVE_OPTION_VALUES = {
         command_24 = 24,
         command_32 = 32,
     },
+    population_cap = {
+        population_100 = 100,
+        population_150 = 150,
+        population_200 = 200,
+        population_250 = 250,
+        population_300 = 300,
+        population_500 = 500,
+    },
 }
 
 local g_PvEManpower = 3500
@@ -63,6 +70,7 @@ local g_PvEMunitions = 1600
 local g_PvEFuel = 1600
 local g_PvEIncomeMultiplier = 2.0
 local g_PvECommanderPoints = 24
+local g_PvEPopulationCap = 200
 
 _mod_pve_economy = {
     modulename = "PvEEconomy",
@@ -128,6 +136,7 @@ local function PvEEconomy_LoadLobbyOptions()
     g_PvEFuel = PvEEconomy_GetOptionValue(options, "starting_fuel", 1600)
     g_PvEIncomeMultiplier = PvEEconomy_GetOptionValue(options, "income_multiplier", 2.0)
     g_PvECommanderPoints = PvEEconomy_GetOptionValue(options, "starting_command_points", 24)
+    g_PvEPopulationCap = PvEEconomy_GetOptionValue(options, "population_cap", 200)
 end
 
 local function PvEEconomy_ApplyIncomeModifiers()
@@ -167,7 +176,7 @@ local function PvEEconomy_SetStartingValues()
     for i = 1, World_GetPlayerCount() do
         local player = World_GetPlayerAt(i)
 
-        Player_SetPopCapOverride(player, PVE_POPCAP)
+        Player_SetPopCapOverride(player, g_PvEPopulationCap)
         Player_SetResource(player, RT_Manpower, g_PvEManpower)
         Player_SetResource(player, RT_Munition, g_PvEMunitions)
         Player_SetResource(player, RT_Fuel, g_PvEFuel)
