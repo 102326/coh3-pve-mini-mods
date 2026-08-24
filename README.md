@@ -2,6 +2,7 @@
 
 《Company of Heroes 3》PvE 经济、人口与回收机制 Mod 源码。项目拆分为一个
 Game Mode 和一个 Tuning Pack，使用 Essence Editor 分别构建。
+该模组使用Codex和对应的gpt5.6 sol制作,完全公开,大家可随意搬运和自制
 
 ## Projects
 
