@@ -1,0 +1,152 @@
+<instance version="5" description="Buildable emplacement that can be upgraded with a Machine gun" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\requirement_ext" List.ItemID="-611424605" List.ParentItemID="-611424605">
+				<list name="requirement_table">
+					<template_reference name="required" value="requirements\required_any_in_list" overrideParent="True" List.ItemID="21396109" List.ListAction="Append">
+						<enum name="reason" value="usage_and_display" />
+						<list name="requirements">
+							<template_reference name="requirement" value="requirements\required_all_in_list" List.ItemID="-674799201">
+								<enum name="reason" value="usage" />
+								<list name="requirements" overrideParent="True">
+									<template_reference name="requirement" value="requirements\required_player_upgrade" overrideParent="True" List.ItemID="1907953976">
+										<bool name="include_completed" value="True" />
+										<group name="include_pbg_parenting">
+											<bool name="include_child_pbgs" value="False" />
+											<bool name="include_parent_pbgs" value="False" />
+										</group>
+										<bool name="include_queued" value="False" />
+										<bool name="is_present" value="True" />
+										<int name="max_completed" value="100" />
+										<int name="min_completed" value="1" />
+										<enum name="reason" value="usage" />
+										<locstring name="ui_name" value="0" />
+										<instance_reference name="upgrade_name" value="upgrade\american\battlegroups\french\french_old_guard_us" />
+									</template_reference>
+								</list>
+								<locstring name="ui_name" value="0" />
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_all_in_list" List.ItemID="-227054032">
+								<enum name="reason" value="usage" />
+								<list name="requirements" overrideParent="True">
+									<template_reference name="requirement" value="requirements\required_squad_upgrade" List.ItemID="1866931575">
+										<bool name="include_completed" value="True" />
+										<group name="include_pbg_parenting">
+											<bool name="include_child_pbgs" value="False" />
+											<bool name="include_parent_pbgs" value="False" />
+										</group>
+										<bool name="include_queued" value="False" />
+										<bool name="is_present" value="True" />
+										<int name="max_completed" value="100" />
+										<int name="min_completed" value="1" />
+										<enum name="reason" value="usage" />
+										<locstring name="ui_name" value="0" />
+										<instance_reference name="upgrade_name" value="upgrade\american\infantry\french_engineering_upgrade_us" />
+									</template_reference>
+								</list>
+								<locstring name="ui_name" value="0" />
+							</template_reference>
+						</list>
+						<locstring name="ui_name" value="0" />
+					</template_reference>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-519172679" List.ParentItemID="-519172679">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-1262817970" List.ListAction="Append" />
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2169932" />
+		<instance_reference name="parent_pbg" value="ebps\races\american\buildings\defensive\fighting_position_us" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\requirement_ext" List.ItemID="-611424605" List.ParentItemID="-611424605">
+				<list name="requirement_table">
+					<template_reference name="required" value="requirements\required_player_upgrade" List.ItemID="3183339" List.ListAction="Append">
+						<bool name="include_completed" value="True" />
+						<group name="include_pbg_parenting">
+							<bool name="include_child_pbgs" value="False" />
+							<bool name="include_parent_pbgs" value="False" />
+						</group>
+						<bool name="include_queued" value="False" />
+						<bool name="is_present" value="True" />
+						<int name="max_completed" value="100" />
+						<int name="min_completed" value="1" />
+						<enum name="reason" value="display" overrideParent="True" />
+						<locstring name="ui_name" value="0" />
+						<instance_reference name="upgrade_name" value="upgrade\american\battlegroups\french\french_us" overrideParent="True" />
+					</template_reference>
+					<template_reference name="required" value="requirements\required_any_in_list" overrideParent="True" List.ItemID="-2033676146" List.ListAction="Append">
+						<enum name="reason" value="usage" overrideParent="True" />
+						<list name="requirements">
+							<template_reference name="requirement" value="requirements\required_all_in_list" List.ItemID="-1497826141">
+								<enum name="reason" value="usage" />
+								<list name="requirements" overrideParent="True">
+									<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="-1458510755">
+										<bool name="include_completed" value="True" />
+										<group name="include_pbg_parenting">
+											<bool name="include_child_pbgs" value="False" />
+											<bool name="include_parent_pbgs" value="False" />
+										</group>
+										<bool name="include_queued" value="False" />
+										<bool name="is_present" value="True" />
+										<int name="max_completed" value="100" />
+										<int name="min_completed" value="1" />
+										<enum name="reason" value="usage" overrideParent="True" />
+										<locstring name="ui_name" value="0" />
+										<instance_reference name="upgrade_name" value="upgrade\american\battlegroups\french\french_maginot_line_us" overrideParent="True" />
+									</template_reference>
+									<template_reference name="requirement" value="requirements\required_squad_upgrade" List.ItemID="1907953976">
+										<bool name="include_completed" value="True" />
+										<group name="include_pbg_parenting">
+											<bool name="include_child_pbgs" value="False" />
+											<bool name="include_parent_pbgs" value="False" />
+										</group>
+										<bool name="include_queued" value="False" />
+										<bool name="is_present" value="True" />
+										<int name="max_completed" value="100" />
+										<int name="min_completed" value="1" />
+										<enum name="reason" value="usage" />
+										<locstring name="ui_name" value="0" />
+										<instance_reference name="upgrade_name" value="upgrade\american\battlegroups\french\french_old_guard_us" />
+									</template_reference>
+								</list>
+								<locstring name="ui_name" value="0" />
+							</template_reference>
+							<template_reference name="requirement" value="requirements\required_all_in_list" List.ItemID="159020892">
+								<enum name="reason" value="usage" />
+								<list name="requirements" overrideParent="True">
+									<template_reference name="requirement" value="requirements\required_player_upgrade" List.ItemID="-1682208387">
+										<bool name="include_completed" value="True" />
+										<group name="include_pbg_parenting">
+											<bool name="include_child_pbgs" value="False" />
+											<bool name="include_parent_pbgs" value="False" />
+										</group>
+										<bool name="include_queued" value="False" />
+										<bool name="is_present" value="True" />
+										<int name="max_completed" value="100" />
+										<int name="min_completed" value="1" />
+										<enum name="reason" value="usage" overrideParent="True" />
+										<locstring name="ui_name" value="0" />
+										<instance_reference name="upgrade_name" value="upgrade\american\battlegroups\french\french_old_guard_us" overrideParent="True" />
+									</template_reference>
+								</list>
+								<locstring name="ui_name" value="0" />
+							</template_reference>
+						</list>
+						<locstring name="ui_name" value="0" />
+					</template_reference>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-519172679" List.ParentItemID="-519172679">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-1010967080" List.ListAction="Append" />
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2169932" />
+		<instance_reference name="parent_pbg" value="ebps\races\american\buildings\defensive\fighting_position_us" />
+	</variant>
+</instance>

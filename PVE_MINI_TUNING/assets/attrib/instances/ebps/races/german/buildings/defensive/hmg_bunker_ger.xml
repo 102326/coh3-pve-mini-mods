@@ -1,0 +1,1948 @@
+<instance version="5" description="Buildable emplacement a Machine gun" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="1988895230" List.ParentItemID="1988895230">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="manpower" value="250" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="451975033" List.ParentItemID="451975033">
+				<locstring name="help_text" value="11235473" overrideParent="True" />
+				<locstring name="screen_name" value="11153494" overrideParent="True" />
+				<locstring name="brief_text" value="11235515" overrideParent="True" />
+				<enum name="decorator_visibility" value="default" overrideParent="True" />
+				<file name="icon_name" value="races\german\buildings\hmg_mg42_bunker_ger" overrideParent="True" />
+				<file name="minimap_icon" value="" overrideParent="True" />
+				<file name="portrait_name" value="" overrideParent="True" />
+				<file name="symbol_icon_name" value="races\common\symbols\hmg_emplacement" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\upgrade_ext" List.ItemID="1664341800" List.ParentItemID="1664341800">
+				<list name="standard_upgrades" removedIds="494957664, 238460974, 1303743527, -176513464, 1974011500, 130511286, -706997805">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1904639171" List.ParentItemID="-1904639171">
+				<instance_reference name="on_construction_squad" value="sbps\races\german\emplacements\hmg_mg42_bunker_ger" overrideParent="True" />
+				<bool name="squad_ignore_pathfinding" value="True" overrideParent="True" />
+				<instance_reference name="placement_weapon" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-264755537" List.ParentItemID="-264755537">
+				<list name="hardpoints" overrideParent="True">
+					<group name="hardpoint" List.ItemID="-1166814624">
+						<float name="parent_hardpoint" value="-1" />
+						<list name="weapon_table" overrideParent="True">
+							<group name="weapon" List.ItemID="1176023780">
+								<group name="heading">
+									<float name="x" value="0" />
+									<float name="y" value="0" />
+									<float name="z" value="1" />
+								</group>
+								<float name="length" value="0" />
+								<group name="origin">
+									<float name="x" value="0" overrideParent="True" />
+									<float name="y" value="0" overrideParent="True" />
+									<float name="z" value="0" overrideParent="True" />
+								</group>
+								<enum name="type" value="default" />
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="" overrideParent="True" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\weapons\small_arms\machine_gun\heavy_machine_gun\w_mg42_bunker_ger" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="False" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+						<bool name="receives_attack_commands" value="False" />
+						<string name="base_marker" value="mkr_combat_slot_01" overrideParent="True" />
+						<list name="preferred_inventory_item_categories">
+						</list>
+						<list name="firing_offset_markers">
+						</list>
+						<string name="offhand_marker" value="" />
+						<bool name="initialize_weapons_on_creation" value="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="441589291" List.ListAction="Append">
+				<list name="race_list" overrideParent="True">
+					<group name="race_data" List.ItemID="-1804927269">
+						<instance_reference name="ext_key" value="" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-1827883248">
+									<string name="name" value="gunner" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\ger_mg42_gunner" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="-563059527">
+									<string name="name" value="loader" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_takeover" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\us_hmg_loader" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="loc_loader_takeover" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="1082677707">
+						<instance_reference name="ext_key" value="racebps\germans" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="1540576798">
+									<string name="name" value="gunner" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\ger_mg42_gunner" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="2113804621">
+									<string name="name" value="loader" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_takeover" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\us_hmg_loader" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="loc_loader_takeover" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="7187621">
+						<instance_reference name="ext_key" value="racebps\americans" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="766791413">
+									<string name="name" value="gunner" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\ger_mg42_gunner" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="691839846">
+									<string name="name" value="loader" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_takeover" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\us_hmg_loader" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="loc_loader_takeover" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1235353232">
+						<instance_reference name="ext_key" value="racebps\british" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-691209297">
+									<string name="name" value="gunner" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\ger_mg42_gunner" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="1271646024">
+									<string name="name" value="loader" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_takeover" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\us_hmg_loader" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="loc_loader_takeover" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-270829276">
+						<instance_reference name="ext_key" value="racebps\british_africa" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-1922390184">
+									<string name="name" value="gunner" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\ger_mg42_gunner" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="119769994">
+									<string name="name" value="loader" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_takeover" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\us_hmg_loader" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="loc_loader_takeover" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="1303630644">
+						<instance_reference name="ext_key" value="racebps\afrika_korps" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="1926973682">
+									<string name="name" value="gunner" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\ger_mg42_gunner" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="-1435465316">
+									<string name="name" value="loader" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_takeover" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\us_hmg_loader" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="loc_loader_takeover" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-478494298" List.ParentItemID="-478494298">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-393383516" List.ListAction="Append" />
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2033695" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\buildings\defensive\bunker_ger" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions" removedIds="-156423515">
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="1988895230" List.ParentItemID="1988895230">
+				<group name="time_cost">
+					<float name="time_seconds" value="30" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\impass_ext" List.ItemID="-1946178376" List.ParentItemID="-1946178376">
+				<group name="impass_simboxes">
+					<list name="named_simboxes" removedIds="-378782991, 1618220985, 1521642483">
+					</list>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="451975033" List.ParentItemID="451975033">
+				<locstring name="help_text" value="11235473" overrideParent="True" />
+				<locstring name="screen_name" value="11153494" overrideParent="True" />
+				<locstring name="brief_text" value="11235515" overrideParent="True" />
+				<file name="icon_name" value="races\german\buildings\hmg_mg42_bunker_ger" overrideParent="True" />
+				<file name="minimap_icon" value="" overrideParent="True" />
+				<file name="symbol_icon_name" value="races\common\symbols\hmg_emplacement" overrideParent="True" />
+				<file name="portrait_name" value="races\german\buildings\hmg_mg42_bunker_ger_portrait" overrideParent="True" />
+				<template_reference name="extra_text_formatter" value="" overrideParent="True">
+				</template_reference>
+				<int name="global_unit_control_row" value="-1" comment="Buildings with holds should be in Row 3. Buildings without holds should be -1." overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\upgrade_ext" List.ItemID="1664341800" List.ParentItemID="1664341800">
+				<list name="standard_upgrades" removedIds="494957664, 238460974, -1407563473, 130511286, -176513464, 1303743527">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1904639171" List.ParentItemID="-1904639171">
+				<instance_reference name="on_construction_squad" value="sbps\races\german\emplacements\hmg_mg42_bunker_ger" overrideParent="True" />
+				<bool name="squad_ignore_pathfinding" value="True" overrideParent="True" />
+				<instance_reference name="placement_weapon" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-352703929" List.ParentItemID="-352703929">
+				<list name="hardpoints" overrideParent="True">
+					<group name="hardpoint" List.ItemID="-1122317864">
+						<float name="parent_hardpoint" value="-1" />
+						<list name="weapon_table" overrideParent="True">
+							<group name="weapon" List.ItemID="1176023780">
+								<group name="heading">
+									<float name="x" value="0" />
+									<float name="y" value="0" />
+									<float name="z" value="1" />
+								</group>
+								<float name="length" value="0" />
+								<group name="origin">
+									<float name="x" value="0" overrideParent="True" />
+									<float name="y" value="0" overrideParent="True" />
+									<float name="z" value="0" overrideParent="True" />
+								</group>
+								<enum name="type" value="default" />
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="" overrideParent="True" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\weapons\small_arms\machine_gun\heavy_machine_gun\w_mg42_bunker_ger" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="False" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+						<bool name="receives_attack_commands" value="False" />
+						<string name="base_marker" value="mkr_combat_slot_01" overrideParent="True" />
+						<list name="preferred_inventory_item_categories">
+						</list>
+						<list name="firing_offset_markers">
+						</list>
+						<string name="offhand_marker" value="" />
+						<bool name="initialize_weapons_on_creation" value="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="-552785871" List.ListAction="Append">
+				<list name="race_list" overrideParent="True">
+					<group name="race_data" List.ItemID="-1475580824">
+						<instance_reference name="ext_key" value="" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-1827883248">
+									<string name="name" value="gunner" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\ger_mg42_gunner" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="-563059527">
+									<string name="name" value="loader" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_takeover" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\us_hmg_loader" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="loc_loader_takeover" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1988425353">
+						<instance_reference name="ext_key" value="racebps\germans" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="1540576798">
+									<string name="name" value="gunner" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\ger_mg42_gunner" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="2113804621">
+									<string name="name" value="loader" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_takeover" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\us_hmg_loader" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="loc_loader_takeover" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-695210010">
+						<instance_reference name="ext_key" value="racebps\americans" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="766791413">
+									<string name="name" value="gunner" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\ger_mg42_gunner" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="691839846">
+									<string name="name" value="loader" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_takeover" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\us_hmg_loader" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="loc_loader_takeover" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="1243431473">
+						<instance_reference name="ext_key" value="racebps\british" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-691209297">
+									<string name="name" value="gunner" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\ger_mg42_gunner" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="1271646024">
+									<string name="name" value="loader" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_takeover" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\us_hmg_loader" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="loc_loader_takeover" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1536946319">
+						<instance_reference name="ext_key" value="racebps\british_africa" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-1922390184">
+									<string name="name" value="gunner" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\ger_mg42_gunner" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="119769994">
+									<string name="name" value="loader" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_takeover" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\us_hmg_loader" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="loc_loader_takeover" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="1387840424">
+						<instance_reference name="ext_key" value="racebps\afrika_korps" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="1926973682">
+									<string name="name" value="gunner" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\ger_mg42_gunner" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="-1435465316">
+									<string name="name" value="loader" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_takeover" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_hmg_dummy_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\soldier\hmg_variants\us_hmg_loader" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="loc_loader_takeover" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\destructible_cell_ext" List.ItemID="-2126324563" List.ListAction="Append">
+				<list name="cells" overrideParent="True">
+				</list>
+				<list name="dca_initialization">
+				</list>
+				<list name="cell_presets" overrideParent="True">
+					<template_reference name="cell_preset" value="options\ebpextensions\destructible_cell_ext\cell_preset" List.ItemID="1597152497">
+						<instance_reference name="hit_material" value="" />
+						<float name="max_health" value="5" overrideParent="True" />
+						<string name="name" value="acc_default" overrideParent="True" />
+						<bool name="use_as_impass_blocker" value="False" />
+						<state_tree_node name="on_cell_broken_tree" value="" />
+						<state_tree_node name="on_cell_destroyed_tree" value="" />
+						<file name="material_override" value="" />
+						<bool name="keep_combat_slots_when_broken" value="True" />
+					</template_reference>
+				</list>
+				<group name="core_cells">
+					<int name="num_core_cells" value="0" />
+				</group>
+				<group name="combat_slot_behaviour_info">
+					<float name="indestructible_combatslot_layer_vertical_offset_begin" value="-0.5" />
+					<float name="indestructible_combatslot_layer_vertical_width" value="2" />
+					<bool name="occupants_killed_on_cell_destruction" value="False" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-478494298" List.ParentItemID="-478494298">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-1618329294" List.ListAction="Append" />
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2033695" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\buildings\defensive\bunker_ger" />
+	</variant>
+</instance>

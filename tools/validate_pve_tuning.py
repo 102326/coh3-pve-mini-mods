@@ -17,6 +17,9 @@ VEHICLE_WITHDRAW = (
 PRIEST_RELATIVE = Path(
     r"ebps\races\british_africa\vehicles\priest_africa_uk.xml"
 )
+OBICE_210_RELATIVE = Path(
+    r"ebps\races\german\emplacements\tw_howitzer_obice_210_ger.xml"
+)
 TANKHUNTER_SPECIALIST_RELATIVE = Path(
     r"sbps\races\german\infantry\specialist\panzergrenadier_tankhunter_specialist_ger.xml"
 )
@@ -36,6 +39,7 @@ BROKEN_STOCK_INSTANCE_VALUES = {
     r"abilities\races\german\veterancy\mountain\flare_gebirgsjagers_vet_ger",
     r"abilities\races\german\infantry\mountain_zeal_squad_ger",
     r"ebps\races\british\weapons\explosive_weapons\grenade\w_hand_mortar_flare_canadian_uk",
+    r"upgrade\german\battlegroups\italian_artillery\cut\italian_artillery_obice_210_emplacement_ger",
 }
 RACES = ("american", "british_africa", "german", "afrika_korps")
 UNUSED_BROKEN_VEHICLES = frozenset(
@@ -49,7 +53,6 @@ UNUSED_BROKEN_DEFENSIVE = frozenset(
         Path(
             r"ebps\races\german\buildings\defensive\sp\anti_tank_88mm_gun_no_sandbags_ger.xml"
         ),
-        Path(r"ebps\races\german\emplacements\tw_howitzer_obice_210_ger.xml"),
     }
 )
 POPULATION_FIELDS = ("personnel_pop", "vehicle_pop", "medic_pop")
@@ -532,21 +535,59 @@ def main() -> None:
             "unused broken defensive overrides remain: "
             + "; ".join(str(path) for path in unexpected_unused_defensive)
         )
-    if salvage_files != 39:
-        errors.append(f"salvage building count is {salvage_files}, expected 39")
+    if salvage_files != 57:
+        errors.append(f"salvage building count is {salvage_files}, expected 57")
     if vehicle_withdraw_files != 13:
         errors.append(
             f"vehicle withdraw building count is {vehicle_withdraw_files}, expected 13"
         )
-    if categories["defense_discounted"] != 12:
+    if categories["defense_discounted"] != 13:
         errors.append(
             "defensive-structure population discount count is "
-            f"{categories['defense_discounted']}, expected 12"
+            f"{categories['defense_discounted']}, expected 13"
         )
     if categories["special_squad_extra"] != 6:
         errors.append(
             f"special squad-extra cleanup count is {categories['special_squad_extra']}, expected 6"
         )
+
+    upgraded_bunker_files: list[Path] = []
+    for race in RACES:
+        defensive_root = REFERENCE / "ebps" / "races" / race / "buildings" / "defensive"
+        if not defensive_root.exists():
+            continue
+        for source in defensive_root.rglob("*.xml"):
+            source_root = ET.parse(source).getroot()
+            parent_values = [
+                parent.get("value", "").lower()
+                for parent in source_root.findall(
+                    "variant/instance_reference[@name='parent_pbg']"
+                )
+            ]
+            if not any(
+                "bunker" in Path(parent).name or "strong_point" in Path(parent).name
+                for parent in parent_values
+            ):
+                continue
+            relative = source.relative_to(REFERENCE)
+            output_file = OUTPUT / relative
+            if not output_file.exists() or SALVAGE not in [
+                node.get("value", "")
+                for node in ET.parse(output_file).getroot().iter()
+            ]:
+                upgraded_bunker_files.append(relative)
+    if upgraded_bunker_files:
+        errors.append(
+            "upgraded bunkers missing salvage: "
+            + "; ".join(str(path) for path in upgraded_bunker_files)
+        )
+
+    obice_values = [
+        node.get("value", "")
+        for node in ET.parse(OUTPUT / OBICE_210_RELATIVE).getroot().iter()
+    ]
+    if SALVAGE not in obice_values:
+        errors.append("Italian 210 mm Obice is missing salvage")
 
     priest_root = ET.parse(OUTPUT / PRIEST_RELATIVE).getroot()
     bad_priest_fields = [

@@ -1,0 +1,63 @@
+<instance version="5" description="Buildable emplacement that can be upgraded with a Machine gun" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="1988895230" List.ParentItemID="1988895230">
+				<group name="time_cost">
+					<float name="time_seconds" value="15" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_apply_ext" List.ItemID="1452903641" List.ParentItemID="1452903641">
+				<list name="action_state_trees">
+					<group name="container" List.ItemID="1739342480" List.ListAction="Append">
+						<state_tree_node name="state_tree" value="rapid_fortifications_discount_ger\root" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1904639171" List.ParentItemID="-1904639171">
+				<bool name="self_construct" value="True" overrideParent="True" />
+				<group name="placement_requirements">
+					<list name="requirements">
+						<template_reference name="requirement" value="requirements\required_in_territory" List.ItemID="-530068713" List.ParentItemID="-530068713">
+							<locstring name="ui_name" value="0" overrideParent="True" />
+						</template_reference>
+					</list>
+				</group>
+				<bool name="can_be_cancelled" value="False" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-478494298" List.ParentItemID="-478494298">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="1315770798" List.ListAction="Append" />
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2140755" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\buildings\defensive\bunker_ger" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="1988895230" List.ParentItemID="1988895230">
+				<group name="time_cost">
+					<float name="time_seconds" value="15" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1904639171" List.ParentItemID="-1904639171">
+				<bool name="self_construct" value="True" overrideParent="True" />
+				<group name="placement_requirements">
+					<list name="requirements">
+						<template_reference name="requirement" value="requirements\required_in_territory" List.ItemID="-530068713" List.ParentItemID="-530068713">
+							<locstring name="ui_name" value="0" overrideParent="True" />
+						</template_reference>
+					</list>
+				</group>
+				<bool name="can_be_cancelled" value="False" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-478494298" List.ParentItemID="-478494298">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="963256632" List.ListAction="Append" />
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2140755" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\buildings\defensive\bunker_ger" />
+	</variant>
+</instance>

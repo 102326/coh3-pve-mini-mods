@@ -83,6 +83,7 @@
 					<instance_reference name="ability" value="abilities\races\common\buildings\retreat_point_mobile_toggle_ui_31" List.ItemID="1057212230" List.ListAction="Append" />
 					<instance_reference name="ability" value="abilities\races\german\buildings\command_bunker_defensive_aura_ger" List.ItemID="-709303143" List.ListAction="Append" />
 					<instance_reference name="ability" value="abilities\races\common\buildings\garrison_combat_bonus" List.ItemID="-1287203738" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="201591875" List.ListAction="Append" />
 				</list>
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\interactive_object_ext" List.ItemID="-1242494263" List.ParentItemID="-1242494263">
@@ -253,6 +254,7 @@
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-478494298" List.ParentItemID="-478494298">
 				<list name="abilities" removedIds="-410797189">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="2063809749" List.ListAction="Append" />
 				</list>
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\interactive_object_ext" List.ItemID="-1242494263" List.ParentItemID="-1242494263">

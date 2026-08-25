@@ -1,0 +1,1635 @@
+<instance version="5" description="Team Weapon entity for M2A1 105mm Howitzer" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="570849366" List.ParentItemID="570849366">
+				<locstring name="help_text" value="11241853" overrideParent="True" />
+				<string name="hotkey_name" value="Z" overrideParent="True" />
+				<file name="icon_name" value="races\german\team_weapons\obice_da_210_22_wicd" overrideParent="True" />
+				<locstring name="screen_name" value="11200547" overrideParent="True" />
+				<float name="minimap_icon_scale" value="1" overrideParent="True" />
+				<locstring name="brief_text" value="11248677" overrideParent="True" />
+				<locstring name="help_text_world" value="11235718" overrideParent="True" />
+				<locstring name="extra_text_world" value="11235664" overrideParent="True" />
+				<file name="portrait_name" value="races\german\team_weapons\obice_da_210_22_wicd_portrait" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="714176159" List.ParentItemID="714176159">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="-667123042" List.ParentItemID="-667123042">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-195106745" List.ParentItemID="-195106745">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\explosive_weapons\heavy_artillery\w_210mm_howitzer_obice_dummy_ger" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-1110680079" List.ParentItemID="-1110680079">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\environment\objects\defenses\sandbags\sandbag_emplacement_obice_210_ger" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="402974958" List.ParentItemID="402974958">
+				<float name="death_seconds" value="30" overrideParent="True" />
+				<float name="weapon_priority" value="-100" overrideParent="True" />
+				<bool name="can_be_damaged_by_ally" value="False" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="1382013102" List.ParentItemID="1382013102">
+				<list name="race_type_list" removedIds="1422104869">
+					<instance_reference name="race_type" value="racebps\germans" List.ItemID="2078607773" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="82250889" List.ParentItemID="82250889">
+				<group name="time_cost">
+					<float name="time_seconds" value="45" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_apply_ext" List.ItemID="-462519664" List.ParentItemID="-462519664">
+				<list name="action_state_trees">
+					<group name="container" List.ItemID="-618378338" List.ListAction="Append">
+						<state_tree_node name="state_tree" value="entity_generic_deformation" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\presentation_override_ext" List.ItemID="-360611733" List.ParentItemID="-360611733">
+				<list name="race_mapping_list">
+					<group name="race_mapping" List.ItemID="-1079681650" List.ParentItemID="-1079681650">
+						<instance_reference name="presentation_entity_override" value="ebps\races\british\team_weapons\tw_pack_howitzer_75mm_uk" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\british\team_weapons\pack_howitzer_75mm_uk" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="864938252" List.ParentItemID="864938252">
+						<instance_reference name="race_key" value="racebps\british_africa" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\british_africa\team_weapons\tw_pack_howitzer_75mm_africa_uk" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\british_africa\team_weapons\pack_howitzer_75mm_africa_uk" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="1251466730" List.ParentItemID="1251466730">
+						<instance_reference name="presentation_entity_override" value="ebps\races\afrika_korps\team_weapons\tw_howitzer_cannone_da_105_ak" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\afrika_korps\team_weapons\howitzer_cannone_da_105_ak" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-1728765026" List.ParentItemID="-1728765026">
+				<instance_reference name="default_role" value="animation_role\buildings\defenses\sandbag_emplacement_obice_210_ger" overrideParent="True" />
+				<enum name="flavour_key" value="wehrmacht" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\requirement_ext" List.ItemID="-718661759" List.ParentItemID="-718661759">
+				<list name="requirement_table" removedIds="-1711430786">
+					<template_reference name="required" value="requirements\required_player_upgrade" List.ItemID="830483753" List.ListAction="Append">
+						<enum name="reason" value="usage_and_display" />
+						<locstring name="ui_name" value="0" />
+						<bool name="is_present" value="True" />
+						<int name="max_completed" value="100" />
+						<int name="min_completed" value="1" />
+						<instance_reference name="upgrade_name" value="upgrade\german\battlegroups\coastal\coastal_obice_ger" />
+						<bool name="include_completed" value="True" />
+						<bool name="include_queued" value="False" />
+						<group name="include_pbg_parenting">
+							<bool name="include_child_pbgs" value="False" />
+							<bool name="include_parent_pbgs" value="False" />
+						</group>
+					</template_reference>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="1307949422" List.ParentItemID="1307949422">
+				<group name="speech_parameters">
+					<string name="name_code" value="howitzer" overrideParent="True" />
+					<string name="unit_code" value="howitzer" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\recrewable_ext" List.ItemID="300601202" List.ParentItemID="300601202">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-698597771" List.ParentItemID="-698597771">
+						<instance_reference name="ext_key" comment="default and germans" />
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\emplacements\howitzer_obice_210_ger" overrideParent="True" />
+							<int name="recrew_max_squad_size" value="2" overrideParent="True" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\german\infantry\crew_howitzer_ger" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1672447276" List.ParentItemID="-1672447276">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\emplacements\howitzer_obice_210_ger" overrideParent="True" />
+							<int name="recrew_max_squad_size" value="2" overrideParent="True" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\american\infantry\crew_howitzer_us" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1292801918" List.ParentItemID="-1292801918">
+						<instance_reference name="ext_key" value="racebps\british" overrideParent="True" />
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\emplacements\howitzer_obice_210_ger" overrideParent="True" />
+							<int name="recrew_max_squad_size" value="2" overrideParent="True" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\british\infantry\crew_howitzer_base_uk" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="1607135141" List.ParentItemID="1607135141">
+						<instance_reference name="ext_key" value="racebps\british_africa" overrideParent="True" />
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\emplacements\howitzer_obice_210_ger" overrideParent="True" />
+							<int name="recrew_max_squad_size" value="2" overrideParent="True" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\british_africa\infantry\crew_howitzer_base_africa_uk" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1709945394" List.ParentItemID="-1709945394">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\emplacements\howitzer_obice_210_ger" overrideParent="True" />
+							<int name="recrew_max_squad_size" value="2" overrideParent="True" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\afrika_korps\infantry\crew_howitzer_ak" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-240918160" List.ParentItemID="-240918160">
+				<instance_reference name="on_construction_squad" value="sbps\races\german\emplacements\howitzer_obice_210_ger" overrideParent="True" />
+				<group name="placement_requirements">
+					<list name="requirements">
+						<template_reference name="requirement" value="requirements\required_in_territory" List.ItemID="937315025" List.ParentItemID="937315025">
+							<locstring name="ui_name" value="11219005" overrideParent="True" />
+						</template_reference>
+					</list>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\impass_ext" List.ItemID="282743329" List.ParentItemID="282743329">
+				<list name="block_path">
+					<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="1844210665" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="1456129802" List.ParentItemID="1456129802">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-1841402582" List.ParentItemID="-1841402582">
+						<instance_reference name="ext_key" value="racebps\germans" overrideParent="True" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-1283165264" List.ParentItemID="-1283165264">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_howitzer_italian_ger" overrideParent="True" />
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_gunner" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+												</template_reference>
+											</template_reference>
+										</group>
+									</template_reference>
+								</group>
+								<group name="role" List.ItemID="-43519169" List.ParentItemID="-43519169">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_howitzer_italian_ger" overrideParent="True" />
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_loader" overrideParent="True" />
+								</group>
+								<group name="role" List.ItemID="36626283" List.ListAction="Append">
+									<string name="name" value="support_left" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="support_left" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_howitzer_italian_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_support_left" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="support_left_setup" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="681924619" List.ListAction="Append">
+									<string name="name" value="support_right" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="support_right" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_howitzer_italian_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_support_right" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="support_right_setup" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="1226933143" List.ParentItemID="1226933143">
+						<instance_reference name="ext_key" value="racebps\americans" overrideParent="True" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="973753582" List.ParentItemID="973753582">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\american\infantry\crew_howitzer_emplacement_us" overrideParent="True" />
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_gunner" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+												</template_reference>
+											</template_reference>
+										</group>
+									</template_reference>
+								</group>
+								<group name="role" List.ItemID="-1543465535" List.ParentItemID="-1543465535">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\american\infantry\crew_howitzer_emplacement_us" overrideParent="True" />
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_loader" overrideParent="True" />
+								</group>
+								<group name="role" List.ItemID="-658613529" List.ListAction="Append">
+									<string name="name" value="support_left" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="support_left" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\american\infantry\crew_howitzer_emplacement_us" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_support_left" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="support_left_setup" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="-1629211727" List.ListAction="Append">
+									<string name="name" value="support_right" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="support_right" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\american\infantry\crew_howitzer_emplacement_us" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_support_right" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="support_right_setup" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="859050122" List.ParentItemID="859050122">
+						<instance_reference name="ext_key" value="racebps\british" overrideParent="True" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-328491422" List.ParentItemID="-328491422">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\british\infantry\crew_howitzer_base_uk" overrideParent="True" />
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_gunner" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+												</template_reference>
+											</template_reference>
+										</group>
+									</template_reference>
+								</group>
+								<group name="role" List.ItemID="1703957639" List.ParentItemID="1703957639">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\british\infantry\crew_howitzer_base_uk" overrideParent="True" />
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_loader" overrideParent="True" />
+								</group>
+								<group name="role" List.ItemID="1412993417" List.ListAction="Append">
+									<string name="name" value="support_left" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="support_left" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\british\infantry\crew_howitzer_base_uk" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_support_left" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="support_left_setup" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="-1172585311" List.ListAction="Append">
+									<string name="name" value="support_right" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="support_right" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\british\infantry\crew_howitzer_base_uk" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_support_right" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="support_right_setup" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="1037958855" List.ParentItemID="1037958855">
+						<instance_reference name="ext_key" value="racebps\british_africa" overrideParent="True" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="1235045711" List.ParentItemID="1235045711">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\british_africa\infantry\crew_howitzer_base_africa_uk" overrideParent="True" />
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_gunner" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+												</template_reference>
+											</template_reference>
+										</group>
+									</template_reference>
+								</group>
+								<group name="role" List.ItemID="1982855118" List.ParentItemID="1982855118">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\british_africa\infantry\crew_howitzer_base_africa_uk" overrideParent="True" />
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_loader" overrideParent="True" />
+								</group>
+								<group name="role" List.ItemID="-634651621" List.ListAction="Append">
+									<string name="name" value="support_left" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="support_left" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\british_africa\infantry\crew_howitzer_base_africa_uk" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_support_left" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="support_left_setup" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="-1436087455" List.ListAction="Append">
+									<string name="name" value="support_right" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="support_right" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\british_africa\infantry\crew_howitzer_base_africa_uk" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_support_right" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="support_right_setup" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="270117709" List.ParentItemID="270117709">
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="2088808629" List.ParentItemID="2088808629">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_howitzer_italian_ger" overrideParent="True" />
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_gunner" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+												</template_reference>
+											</template_reference>
+										</group>
+									</template_reference>
+								</group>
+								<group name="role" List.ItemID="2117596121" List.ParentItemID="2117596121">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_howitzer_italian_ger" overrideParent="True" />
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_loader" overrideParent="True" />
+								</group>
+								<group name="role" List.ItemID="2096785220" List.ListAction="Append">
+									<string name="name" value="support_left" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="support_left" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_howitzer_italian_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_support_left" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="support_left_setup" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="1990609154" List.ListAction="Append">
+									<string name="name" value="support_right" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="support_right" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_howitzer_italian_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_support_right" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="support_right_setup" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-543029902" List.ParentItemID="-543029902">
+				<float name="personnel_pop" value="6" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="269965084" List.ParentItemID="269965084">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-969196399" List.ListAction="Append" />
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2031633" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\buildings\defensive\emplacement_artillery_parent" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions" removedIds="1680833200, 835153980">
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="1448891023" List.ParentItemID="1448891023">
+				<float name="decorator_height" value="3" overrideParent="True" />
+				<locstring name="help_text" value="11241853" overrideParent="True" />
+				<string name="hotkey_name" value="Z" overrideParent="True" />
+				<file name="icon_name" value="races\german\team_weapons\obice_da_210_22_wicd" overrideParent="True" />
+				<locstring name="screen_name" value="11200547" overrideParent="True" />
+				<enum name="selection_name" value="building" overrideParent="True" />
+				<enum name="selection_type" value="multi_entity_select" overrideParent="True" />
+				<float name="minimap_icon_scale" value="1" overrideParent="True" />
+				<locstring name="brief_text" value="11248677" overrideParent="True" />
+				<locstring name="extra_text" value="11235663" overrideParent="True" />
+				<locstring name="help_text_world" value="11235718" overrideParent="True" />
+				<locstring name="extra_text_world" value="11235664" overrideParent="True" />
+				<enum name="map_rotation_type_override" value="no_override" overrideParent="True" />
+				<enum name="occlusion_state" value="can_be_occluded" overrideParent="True" />
+				<file name="portrait_name" value="races\german\team_weapons\obice_da_210_22_wicd_portrait" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1256381469" List.ParentItemID="-1256381469">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="2016466481" List.ParentItemID="2016466481">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="552949704" List.ParentItemID="552949704">
+								<enum name="type" value="default" overrideParent="True" />
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\weapons\explosive_weapons\heavy_artillery\w_210mm_howitzer_obice_dummy_ger" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-38218942" List.ParentItemID="-38218942">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\environment\objects\defenses\sandbags\sandbag_emplacement_02" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="-1496377630" List.ParentItemID="-1496377630">
+				<float name="death_seconds" value="30" overrideParent="True" />
+				<float name="weapon_priority" value="-100" overrideParent="True" />
+				<bool name="can_be_restored" value="True" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\sight_ext" List.ItemID="806234557" List.ParentItemID="806234557">
+				<group name="vertical_truesight">
+					<float name="eye_height" value="2" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="1259953450" List.ParentItemID="1259953450">
+				<list name="race_type_list" removedIds="-1475474949">
+					<instance_reference name="race_type" value="racebps\germans" List.ItemID="2078607773" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="1013180186" List.ParentItemID="1013180186">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="manpower" value="400" overrideParent="True" />
+					</enum_table>
+					<float name="time_seconds" value="45" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_apply_ext" List.ItemID="2041682500" List.ParentItemID="2041682500">
+				<list name="action_state_trees">
+					<group name="container" List.ItemID="-1595017249" List.ListAction="Append">
+						<state_tree_node name="state_tree" value="entity_generic_deformation" />
+					</group>
+				</list>
+				<list name="action_state_trees_run_once" removedIds="-366773301">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-1864866172" List.ParentItemID="-1864866172">
+				<enum_table name="upkeep_per_pop_per_minute_override">
+					<float name="manpower" value="0" overrideParent="True" />
+				</enum_table>
+				<float name="personnel_pop" value="6" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\statemodel_ext" List.ItemID="1843604624" List.ParentItemID="1843604624">
+				<instance_reference name="schema" value="statemodel_schema\infantry" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\presentation_override_ext" List.ItemID="-880835835" List.ParentItemID="-880835835">
+				<list name="race_mapping_list">
+					<group name="race_mapping" List.ItemID="1360346483" List.ParentItemID="1360346483">
+						<instance_reference name="presentation_entity_override" value="ebps\races\british\team_weapons\tw_pack_howitzer_75mm_uk" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\british\team_weapons\pack_howitzer_75mm_uk" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="1379991131" List.ParentItemID="1379991131">
+						<instance_reference name="race_key" value="racebps\british_africa" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\british_africa\team_weapons\tw_pack_howitzer_75mm_africa_uk" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\british_africa\team_weapons\pack_howitzer_75mm_africa_uk" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="-507301885" List.ParentItemID="-507301885">
+						<instance_reference name="presentation_entity_override" value="ebps\races\afrika_korps\team_weapons\tw_howitzer_cannone_da_105_ak" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\afrika_korps\team_weapons\howitzer_cannone_da_105_ak" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="1232191562" List.ParentItemID="1232191562">
+				<instance_reference name="default_role" value="animation_role\buildings\defenses\sandbag_emplacement_obice_210_ger" overrideParent="True" />
+				<enum name="flavour_key" value="wehrmacht" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\requirement_ext" List.ItemID="484244858" List.ParentItemID="484244858">
+				<list name="requirement_table" removedIds="439549420">
+					<template_reference name="required" value="requirements\required_player_upgrade" List.ItemID="830483753" List.ListAction="Append">
+						<enum name="reason" value="usage_and_display" />
+						<locstring name="ui_name" value="0" />
+						<bool name="is_present" value="True" />
+						<int name="max_completed" value="100" />
+						<int name="min_completed" value="1" />
+						<bool name="include_completed" value="True" />
+						<bool name="include_queued" value="False" />
+						<group name="include_pbg_parenting">
+							<bool name="include_child_pbgs" value="False" />
+							<bool name="include_parent_pbgs" value="False" />
+						</group>
+					</template_reference>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="1394669820" List.ParentItemID="1394669820">
+				<group name="speech_parameters">
+					<string name="name_code" value="howitzer" overrideParent="True" />
+					<string name="unit_code" value="howitzer" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\recrewable_ext" List.ItemID="-1366898896" List.ParentItemID="-1366898896">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-1628963435" List.ParentItemID="-1628963435">
+						<instance_reference name="ext_key" comment="default and germans" />
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\emplacements\howitzer_obice_210_ger" overrideParent="True" />
+							<int name="recrew_max_squad_size" value="2" overrideParent="True" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\german\infantry\crew_howitzer_ger" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="1516514755" List.ParentItemID="1516514755">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\emplacements\howitzer_obice_210_ger" overrideParent="True" />
+							<int name="recrew_max_squad_size" value="2" overrideParent="True" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\american\infantry\crew_howitzer_us" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1138525272" List.ParentItemID="-1138525272">
+						<instance_reference name="ext_key" value="racebps\british" overrideParent="True" />
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\emplacements\howitzer_obice_210_ger" overrideParent="True" />
+							<int name="recrew_max_squad_size" value="2" overrideParent="True" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\british\infantry\crew_howitzer_base_uk" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-236121518" List.ParentItemID="-236121518">
+						<instance_reference name="ext_key" value="racebps\british_africa" overrideParent="True" />
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\emplacements\howitzer_obice_210_ger" overrideParent="True" />
+							<int name="recrew_max_squad_size" value="2" overrideParent="True" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\british_africa\infantry\crew_howitzer_base_africa_uk" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="648208453" List.ParentItemID="648208453">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\german\emplacements\howitzer_obice_210_ger" overrideParent="True" />
+							<int name="recrew_max_squad_size" value="2" overrideParent="True" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\afrika_korps\infantry\crew_howitzer_ak" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-45822172" List.ParentItemID="-45822172">
+				<string name="construction_state_name" value="blowtorch_state" overrideParent="True" />
+				<float name="construction_transition_time" value="1.36667" overrideParent="True" />
+				<float name="max_engineers" value="0" overrideParent="True" />
+				<instance_reference name="on_construction_squad" value="sbps\races\german\emplacements\howitzer_obice_210_ger" overrideParent="True" />
+				<float name="replace_ghost_distance" value="5" overrideParent="True" />
+				<instance_reference name="placement_valid" value="ui_rectangle\construction_placement_valid" overrideParent="True" />
+				<instance_reference name="placement_invalid" value="ui_rectangle\construction_placement_invalid" overrideParent="True" />
+				<instance_reference name="ui_range" value="ui_reticule\ability_range_default" overrideParent="True" />
+				<float name="ui_range_radius" value="1000" overrideParent="True" />
+				<bool name="squad_ignore_pathfinding" value="False" overrideParent="True" />
+				<group name="placement_requirements">
+					<list name="requirements" removedIds="1966514500">
+					</list>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\impass_ext" List.ItemID="-361793959" List.ParentItemID="-361793959">
+				<list name="block_path">
+					<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="-1598594805" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\site_ext" List.ItemID="-1148321976" List.ParentItemID="-1148321976">
+				<float name="extra_build_test_footprint_x" value="0" overrideParent="True" />
+				<float name="extra_build_test_footprint_z" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\territory_ext" List.ItemID="1555893794" List.ParentItemID="1555893794">
+				<bool name="default_on" value="True" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="-950498666" List.ParentItemID="-950498666">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-1580047118" List.ParentItemID="-1580047118">
+						<instance_reference name="ext_key" value="racebps\germans" overrideParent="True" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="1983011376" List.ParentItemID="1983011376">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_howitzer_italian_ger" overrideParent="True" />
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_gunner" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+												</template_reference>
+											</template_reference>
+										</group>
+									</template_reference>
+								</group>
+								<group name="role" List.ItemID="-723799234" List.ParentItemID="-723799234">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_howitzer_italian_ger" overrideParent="True" />
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_loader" overrideParent="True" />
+								</group>
+								<group name="role" List.ItemID="36626283" List.ListAction="Append">
+									<string name="name" value="support_left" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="support_left" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_howitzer_italian_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_support_left" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="support_left_setup" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+								<group name="role" List.ItemID="681924619" List.ListAction="Append">
+									<string name="name" value="support_right" />
+									<bool name="spawn_crew_on_create" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="support_right" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_howitzer_italian_ger" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" />
+											<bool name="receive_parent_animations" value="True" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ita_obice_210_support_right" />
+									<string name="parent_inventory_slot" value="hard_point_0" />
+									<bool name="invulnerable" value="True" />
+									<template_reference name="weapon_override" value="weapon_choice">
+										<group name="weapon_choice">
+											<enum name="type" value="default" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+														<enum name="game_object_attachment_type" value="scenegraph" />
+													</template_reference>
+													<instance_reference name="ebp" value="" />
+													<group name="attachment_flags">
+														<bool name="sim_only" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="not_snappable" value="False" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="join_parent_squad" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+													</group>
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="support_right_setup" />
+									<bool name="can_ragdoll" value="True" />
+								</group>
+							</list>
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-691913652" List.ParentItemID="-691913652">
+						<instance_reference name="ext_key" value="racebps\americans" overrideParent="True" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="110337951" List.ParentItemID="110337951">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner_setup" overrideParent="True" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\american\infantry\crew_howitzer_emplacement_us" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="not_snappable" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ger_88mm_flak_emplacement_gunner" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+												</template_reference>
+											</template_reference>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" overrideParent="True" />
+								</group>
+								<group name="role" List.ItemID="682683022" List.ParentItemID="682683022">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_setup" overrideParent="True" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\american\infantry\crew_howitzer_emplacement_us" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="not_snappable" value="False" overrideParent="True" />
+											<bool name="redirect_damage_to_parent_entity" value="True" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ger_88mm_flak_emplacement_loader" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" overrideParent="True" />
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+													<instance_reference name="ebp" value="" overrideParent="True" />
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" overrideParent="True" />
+												<float name="y" value="0" overrideParent="True" />
+												<float name="z" value="0" overrideParent="True" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" overrideParent="True" />
+								</group>
+							</list>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="567325126" List.ParentItemID="567325126">
+						<instance_reference name="ext_key" value="racebps\british" overrideParent="True" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-95565222" List.ParentItemID="-95565222">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner_setup" overrideParent="True" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\british\infantry\crew_howitzer_base_uk" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="not_snappable" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ger_88mm_flak_emplacement_gunner" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+												</template_reference>
+											</template_reference>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" overrideParent="True" />
+								</group>
+								<group name="role" List.ItemID="1883660533" List.ParentItemID="1883660533">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_setup" overrideParent="True" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\british\infantry\crew_howitzer_base_uk" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="not_snappable" value="False" overrideParent="True" />
+											<bool name="redirect_damage_to_parent_entity" value="True" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ger_88mm_flak_emplacement_loader" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" overrideParent="True" />
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+													<instance_reference name="ebp" value="" overrideParent="True" />
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" overrideParent="True" />
+												<float name="y" value="0" overrideParent="True" />
+												<float name="z" value="0" overrideParent="True" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" overrideParent="True" />
+								</group>
+							</list>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="2001605585" List.ParentItemID="2001605585">
+						<instance_reference name="ext_key" value="racebps\british_africa" overrideParent="True" />
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-1526575649" List.ParentItemID="-1526575649">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner_setup" overrideParent="True" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\british_africa\infantry\crew_howitzer_base_africa_uk" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="not_snappable" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ger_88mm_flak_emplacement_gunner" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+												</template_reference>
+											</template_reference>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" overrideParent="True" />
+								</group>
+								<group name="role" List.ItemID="-72296647" List.ParentItemID="-72296647">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_setup" overrideParent="True" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\british_africa\infantry\crew_howitzer_base_africa_uk" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="not_snappable" value="False" overrideParent="True" />
+											<bool name="redirect_damage_to_parent_entity" value="True" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ger_88mm_flak_emplacement_loader" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" overrideParent="True" />
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+													<instance_reference name="ebp" value="" overrideParent="True" />
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" overrideParent="True" />
+												<float name="y" value="0" overrideParent="True" />
+												<float name="z" value="0" overrideParent="True" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" overrideParent="True" />
+								</group>
+							</list>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="807482677" List.ParentItemID="807482677">
+						<group name="info">
+							<list name="role_list">
+								<group name="role" List.ItemID="-879506477" List.ParentItemID="-879506477">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_gunner_setup" overrideParent="True" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\afrika_korps\infantry\crew_howitzer_emplacement_ak" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="not_snappable" value="False" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ger_88mm_flak_emplacement_gunner" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+												</template_reference>
+											</template_reference>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" overrideParent="True" />
+								</group>
+								<group name="role" List.ItemID="-109473286" List.ParentItemID="-109473286">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="loc_loader_setup" overrideParent="True" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\afrika_korps\infantry\crew_howitzer_emplacement_ak" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="not_snappable" value="False" overrideParent="True" />
+											<bool name="redirect_damage_to_parent_entity" value="True" overrideParent="True" />
+										</group>
+									</template_reference>
+									<instance_reference name="animation_role" value="animation_role\team_weapon\ger_88mm_flak_emplacement_loader" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice" comment="blank override to unequip any existing weapons">
+										<group name="weapon_choice">
+											<enum name="type" value="default" overrideParent="True" />
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<string name="marker_name_parent" value="" overrideParent="True" />
+													</template_reference>
+													<instance_reference name="ebp" value="" overrideParent="True" />
+												</template_reference>
+											</template_reference>
+											<group name="heading">
+												<float name="x" value="0" overrideParent="True" />
+												<float name="y" value="0" overrideParent="True" />
+												<float name="z" value="0" overrideParent="True" />
+											</group>
+										</group>
+									</template_reference>
+									<string name="setup_marker_override" value="" overrideParent="True" />
+								</group>
+							</list>
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\interactive_object_ext" List.ItemID="1113442256" List.ParentItemID="1113442256">
+				<list name="type_list" removedIds="738693515">
+					<group name="type" List.ItemID="453815822" List.ParentItemID="453815822">
+						<enum name="interaction_type" value="repair" overrideParent="True" />
+						<template_reference name="node_list_option" value="options\none" overrideParent="True">
+						</template_reference>
+						<bool name="block_pathing_when_interacted" value="False" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="1951497470" List.ParentItemID="1951497470">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-1321464825" List.ListAction="Append" />
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2031633" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\buildings\defensive\emplacement_artillery_parent" />
+	</variant>
+</instance>

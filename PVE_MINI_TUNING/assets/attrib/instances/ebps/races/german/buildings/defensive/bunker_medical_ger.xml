@@ -1,0 +1,516 @@
+<instance version="5" description="Buildable emplacement that can be upgraded with a Machine gun" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="1878148505" List.ParentItemID="1878148505">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\german\buildings\bunker_medical_ger" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="759786906" List.ParentItemID="759786906">
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_uniform">
+					<float name="armor" value="20" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_object_ext" List.ItemID="-1566166775" List.ParentItemID="-1566166775">
+				<group name="shot_collision">
+					<enum_table name="pass_through_projectile">
+						<bool name="tp_vehicle_collide" value="False" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\impass_ext" overrideParent="True" List.ItemID="-1946178376" List.ParentItemID="-1946178376">
+				<bool name="cant_build" value="True" />
+				<group name="impass_simboxes">
+					<bool name="default_simbox" value="True" />
+					<list name="named_simboxes" overrideParent="True">
+						<group name="impass_box" List.ItemID="2042645678">
+							<string name="named_simboxes" value="SidePiece" />
+							<list name="block_path">
+								<instance_reference name="path_type" value="pass_types\infantry" List.ItemID="1696322622" List.ParentItemID="1696322622" />
+								<instance_reference name="path_type" value="pass_types\vehicle_light" List.ItemID="880302449" List.ParentItemID="880302449" />
+								<instance_reference name="path_type" value="pass_types\vehicle_medium" List.ItemID="1315380937" List.ParentItemID="1315380937" />
+								<instance_reference name="path_type" value="pass_types\vehicle_heavy" List.ItemID="-1512449893" List.ParentItemID="-1512449893" />
+								<instance_reference name="path_type" value="pass_types\vaulting_infantry" List.ItemID="-630974238" List.ParentItemID="-630974238" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_heavy" List.ItemID="926260526" List.ParentItemID="926260526" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_light" List.ItemID="599917807" List.ParentItemID="599917807" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_medium" List.ItemID="-1952927493" List.ParentItemID="-1952927493" />
+								<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="730036415" />
+							</list>
+						</group>
+						<group name="impass_box" List.ItemID="-446016901">
+							<string name="named_simboxes" value="SidePiece2" />
+							<list name="block_path">
+								<instance_reference name="path_type" value="pass_types\infantry" List.ItemID="1696322622" List.ParentItemID="1696322622" />
+								<instance_reference name="path_type" value="pass_types\vehicle_light" List.ItemID="880302449" List.ParentItemID="880302449" />
+								<instance_reference name="path_type" value="pass_types\vehicle_medium" List.ItemID="1315380937" List.ParentItemID="1315380937" />
+								<instance_reference name="path_type" value="pass_types\vehicle_heavy" List.ItemID="-1512449893" List.ParentItemID="-1512449893" />
+								<instance_reference name="path_type" value="pass_types\vaulting_infantry" List.ItemID="-630974238" List.ParentItemID="-630974238" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_heavy" List.ItemID="926260526" List.ParentItemID="926260526" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_light" List.ItemID="599917807" List.ParentItemID="599917807" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_medium" List.ItemID="-1952927493" List.ParentItemID="-1952927493" />
+								<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="431693093" />
+							</list>
+						</group>
+						<group name="impass_box" List.ItemID="-47373640">
+							<string name="named_simboxes" value="_default" />
+							<list name="block_path">
+							</list>
+						</group>
+					</list>
+				</group>
+				<list name="block_path">
+					<instance_reference name="path_type" value="pass_types\infantry" List.ItemID="1696322622" List.ParentItemID="1696322622" />
+					<instance_reference name="path_type" value="pass_types\vehicle_light" List.ItemID="880302449" List.ParentItemID="880302449" />
+					<instance_reference name="path_type" value="pass_types\vehicle_medium" List.ItemID="1315380937" List.ParentItemID="1315380937" />
+					<instance_reference name="path_type" value="pass_types\vehicle_heavy" List.ItemID="-1512449893" List.ParentItemID="-1512449893" />
+					<instance_reference name="path_type" value="pass_types\vaulting_infantry" List.ItemID="-630974238" List.ParentItemID="-630974238" />
+					<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_heavy" List.ItemID="926260526" List.ParentItemID="926260526" />
+					<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_light" List.ItemID="599917807" List.ParentItemID="599917807" />
+					<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_medium" List.ItemID="-1952927493" List.ParentItemID="-1952927493" />
+					<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="-60278117" />
+				</list>
+				<bool name="should_rasterize_partial_cells" value="False" />
+				<enum name="blocker_lifetime_type" value="match_entity" />
+				<file name="stamp_blockers" value="" />
+				<group name="center_cell">
+					<bool name="cant_build" value="False" />
+					<list name="block_path">
+					</list>
+				</group>
+				<list name="cant_build_exemptions">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="451975033" List.ParentItemID="451975033">
+				<locstring name="help_text" value="11235763" overrideParent="True" />
+				<locstring name="screen_name" value="11183549" overrideParent="True" />
+				<locstring name="brief_text" value="11273403" overrideParent="True" />
+				<file name="minimap_icon" value="common\units\symbols\emplacement_symbol" overrideParent="True" />
+				<float name="minimap_icon_scale" value="0.5" overrideParent="True" />
+				<file name="icon_name" value="races\german\buildings\bunker_medical_ger" overrideParent="True" />
+				<file name="symbol_icon_name" value="races\common\symbols\medic" overrideParent="True" />
+				<file name="portrait_name" value="races\german\buildings\bunker_medical_ger_portrait" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_apply_ext" List.ItemID="1452903641" List.ParentItemID="1452903641">
+				<list name="action_state_trees">
+					<group name="container" List.ItemID="201671254" List.ListAction="Append">
+						<state_tree_node name="state_tree" value="auto_reinforce\auto_enable_entity\root" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\upgrade_ext" List.ItemID="1664341800" List.ParentItemID="1664341800">
+				<list name="standard_upgrades" removedIds="494957664, 238460974, 130511286, 1303743527, -176513464, -706997805, 1974011500">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1904639171" List.ParentItemID="-1904639171">
+				<instance_reference name="placement_weapon" value="" overrideParent="True" />
+				<group name="on_construction_complete_state_tree_refs">
+					<state_tree_node name="on_construction_complete_entity_state_tree_ref" value="auto_reinforce\auto_enable_entity\root" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-478494298" List.ParentItemID="-478494298">
+				<list name="abilities" removedIds="-1350071036">
+					<instance_reference name="ability" value="abilities\races\common\buildings\common_healing_aura_building" overrideParent="True" List.ItemID="1987652193" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\common\buildings\auto_reinforce" List.ItemID="2770954" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\common\buildings\garrison_combat_bonus" List.ItemID="-1516912140" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\common\buildings\dummy_medic_collection_passive" List.ItemID="-1155553508" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-1258233908" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\interactive_object_ext" List.ItemID="-1242494263" List.ParentItemID="-1242494263">
+				<list name="type_list">
+					<group name="type" List.ItemID="1505866433" List.ParentItemID="1505866433">
+						<enum name="interaction_type" value="repair" overrideParent="True" />
+						<int name="prefer_number" value="-1" overrideParent="True" />
+					</group>
+					<group name="type" List.ItemID="403450502" List.ParentItemID="403450502">
+						<int name="prefer_number" value="-1" overrideParent="True" />
+						<bool name="block_pathing_when_interacted" value="True" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\audio_ext" List.ItemID="404753658" List.ParentItemID="404753658">
+				<string name="single_select_event" value="sfx_ui_buildings_select_triage" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="989653620" List.ParentItemID="989653620">
+				<group name="speech_parameters">
+					<string name="unit_code" value="bunker" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-174658519" List.ParentItemID="-174658519">
+				<instance_reference name="default_role" value="animation_role\buildings\production\pb_ger_bunker_medical" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\repair_station_ext" List.ItemID="2096048261" List.ListAction="Append">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-1203154927">
+						<instance_reference name="ext_key" value="" />
+						<group name="info">
+							<instance_reference name="engineer_to_spawn" value="ebps\races\german\infantry\medic_ger" />
+							<float name="number_of_engineers" value="1" overrideParent="True" />
+							<float name="repair_radius" value="35" overrideParent="True" />
+							<list name="target_requirements">
+								<template_reference name="required" value="requirements\required_all_in_list" List.ItemID="1222726015">
+									<enum name="reason" value="usage" />
+									<locstring name="ui_name" value="0" />
+									<list name="requirements">
+										<template_reference name="requirement" value="requirements\required_ownership" List.ItemID="-1591131159">
+											<enum name="reason" value="usage" />
+											<locstring name="ui_name" value="0" />
+											<enum name="ownership_type" value="ally" />
+										</template_reference>
+										<template_reference name="requirement" value="requirements\required_unit_type" List.ItemID="1762630993">
+											<enum name="reason" value="usage" />
+											<locstring name="ui_name" value="0" />
+											<enum name="unit_type" value="infantry" />
+											<template_reference name="qualify_option" value="options\none">
+											</template_reference>
+											<bool name="search_load_out" value="False" />
+										</template_reference>
+										<template_reference name="requirement" value="requirements\required_not" List.ItemID="759866211">
+											<enum name="reason" value="usage" />
+											<locstring name="ui_name" value="0" />
+											<list name="requirement_table">
+												<template_reference name="required" value="requirements\required_health" List.ItemID="-634735385">
+													<float name="health_range_min_percentage" value="0" />
+													<float name="health_range_max_percentage" value="0" />
+													<locstring name="ui_name" value="0" />
+													<enum name="reason" value="usage" />
+												</template_reference>
+											</list>
+										</template_reference>
+										<template_reference name="requirement" value="requirements\required_not" List.ItemID="614693944">
+											<enum name="reason" value="usage" />
+											<locstring name="ui_name" value="0" />
+											<list name="requirement_table">
+												<template_reference name="required" value="requirements\required_in_state" List.ItemID="1742635573">
+													<enum name="reason" value="usage" />
+													<locstring name="ui_name" value="0" />
+													<float name="was_attacked_within_seconds" value="-1" />
+													<list name="check_states">
+														<enum name="state_requirement_type" value="in_hold" List.ItemID="690080656" />
+													</list>
+													<float name="was_attacking_within_seconds" value="-1" />
+												</template_reference>
+											</list>
+										</template_reference>
+										<template_reference name="requirement" value="requirements\required_not" List.ItemID="866027447">
+											<enum name="reason" value="usage" />
+											<locstring name="ui_name" value="0" />
+											<list name="requirement_table">
+												<template_reference name="required" value="requirements\required_in_state" List.ItemID="1972493474">
+													<enum name="reason" value="usage" />
+													<locstring name="ui_name" value="0" />
+													<float name="was_attacked_within_seconds" value="-1" />
+													<list name="check_states">
+														<enum name="state_requirement_type" value="not_idle" List.ItemID="1236287186" />
+													</list>
+													<float name="was_attacking_within_seconds" value="-1" />
+												</template_reference>
+											</list>
+										</template_reference>
+									</list>
+								</template_reference>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\spawner_ext" List.ItemID="465935679" List.ListAction="Append">
+				<bool name="must_be_in_supply" value="False" overrideParent="True" />
+				<float name="reinforce_radius" value="20" />
+				<list name="spawn_items">
+				</list>
+				<list name="bonus_xp_from_hold_list">
+				</list>
+				<list name="reinforce_requirements">
+				</list>
+				<bool name="spawn_to_hold_try_first" value="False" />
+				<list name="queue_requirements">
+				</list>
+				<bool name="can_rally" value="True" />
+				<template_reference name="animated_spawn_option" value="options\none">
+				</template_reference>
+				<int name="max_queue_size_override" value="-1" />
+				<state_tree_node name="queue_requirements_openingbranch" value="" />
+				<state_tree_node name="reinforce_requirements_openingbranch" value="" />
+				<state_tree_node name="production_item_completed_openingbranch" value="" />
+				<bool name="enforce_minimum_clearance_at_spawn_positions" value="False" />
+				<bool name="enforce_minimum_clearance_if_entities_blocking" value="True" />
+				<float name="enforce_minimum_clearance_at_spawn_positions_search_range" value="0" />
+				<instance_reference name="rally_pass_type" value="" />
+				<int name="parallel_production_count" value="1" />
+				<template_reference name="default_rally_point_offset" value="">
+				</template_reference>
+				<bool name="always_paradrop_spawn" value="False" />
+				<bool name="shared_team_production" value="False" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\aide_station_ext" List.ItemID="839228284" List.ListAction="Append">
+				<float name="casualty_search_radius" value="400" />
+				<instance_reference name="medic_to_spawn" value="ebps\races\german\infantry\medic_ger" overrideParent="True" />
+				<float name="number_of_medics" value="1" overrideParent="True" />
+				<state_tree_node name="casualty_conditions_override" value="" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2059313" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\buildings\defensive\bunker_ger" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions" removedIds="-156423515">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="1878148505" List.ParentItemID="1878148505">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\german\buildings\bunker_medical_ger" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="759786906" List.ParentItemID="759786906">
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_uniform">
+					<float name="armor" value="25" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_object_ext" List.ItemID="-1566166775" List.ParentItemID="-1566166775">
+				<group name="shot_collision">
+					<enum_table name="pass_through_projectile">
+						<bool name="tp_vehicle_collide" value="False" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\impass_ext" overrideParent="True" List.ItemID="-1946178376" List.ParentItemID="-1946178376">
+				<bool name="cant_build" value="True" />
+				<group name="impass_simboxes">
+					<bool name="default_simbox" value="True" />
+					<list name="named_simboxes" overrideParent="True">
+						<group name="impass_box" List.ItemID="2042645678">
+							<string name="named_simboxes" value="SidePiece" />
+							<list name="block_path">
+								<instance_reference name="path_type" value="pass_types\infantry" List.ItemID="1696322622" List.ParentItemID="1696322622" />
+								<instance_reference name="path_type" value="pass_types\vehicle_light" List.ItemID="880302449" List.ParentItemID="880302449" />
+								<instance_reference name="path_type" value="pass_types\vehicle_medium" List.ItemID="1315380937" List.ParentItemID="1315380937" />
+								<instance_reference name="path_type" value="pass_types\vehicle_heavy" List.ItemID="-1512449893" List.ParentItemID="-1512449893" />
+								<instance_reference name="path_type" value="pass_types\vaulting_infantry" List.ItemID="-630974238" List.ParentItemID="-630974238" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_heavy" List.ItemID="926260526" List.ParentItemID="926260526" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_light" List.ItemID="599917807" List.ParentItemID="599917807" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_medium" List.ItemID="-1952927493" List.ParentItemID="-1952927493" />
+								<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="1580852992" />
+							</list>
+						</group>
+						<group name="impass_box" List.ItemID="-446016901">
+							<string name="named_simboxes" value="SidePiece2" />
+							<list name="block_path">
+								<instance_reference name="path_type" value="pass_types\infantry" List.ItemID="1696322622" List.ParentItemID="1696322622" />
+								<instance_reference name="path_type" value="pass_types\vehicle_light" List.ItemID="880302449" List.ParentItemID="880302449" />
+								<instance_reference name="path_type" value="pass_types\vehicle_medium" List.ItemID="1315380937" List.ParentItemID="1315380937" />
+								<instance_reference name="path_type" value="pass_types\vehicle_heavy" List.ItemID="-1512449893" List.ParentItemID="-1512449893" />
+								<instance_reference name="path_type" value="pass_types\vaulting_infantry" List.ItemID="-630974238" List.ParentItemID="-630974238" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_heavy" List.ItemID="926260526" List.ParentItemID="926260526" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_light" List.ItemID="599917807" List.ParentItemID="599917807" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_medium" List.ItemID="-1952927493" List.ParentItemID="-1952927493" />
+								<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="1312700757" />
+							</list>
+						</group>
+						<group name="impass_box" List.ItemID="-47373640">
+							<string name="named_simboxes" value="_default" />
+							<list name="block_path">
+							</list>
+						</group>
+					</list>
+				</group>
+				<list name="block_path">
+					<instance_reference name="path_type" value="pass_types\infantry" List.ItemID="1696322622" List.ParentItemID="1696322622" />
+					<instance_reference name="path_type" value="pass_types\vehicle_light" List.ItemID="880302449" List.ParentItemID="880302449" />
+					<instance_reference name="path_type" value="pass_types\vehicle_medium" List.ItemID="1315380937" List.ParentItemID="1315380937" />
+					<instance_reference name="path_type" value="pass_types\vehicle_heavy" List.ItemID="-1512449893" List.ParentItemID="-1512449893" />
+					<instance_reference name="path_type" value="pass_types\vaulting_infantry" List.ItemID="-630974238" List.ParentItemID="-630974238" />
+					<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_heavy" List.ItemID="926260526" List.ParentItemID="926260526" />
+					<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_light" List.ItemID="599917807" List.ParentItemID="599917807" />
+					<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_medium" List.ItemID="-1952927493" List.ParentItemID="-1952927493" />
+					<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="1133429259" />
+				</list>
+				<bool name="should_rasterize_partial_cells" value="False" />
+				<enum name="blocker_lifetime_type" value="match_entity" />
+				<file name="stamp_blockers" value="" />
+				<group name="center_cell">
+					<bool name="cant_build" value="False" />
+					<list name="block_path">
+					</list>
+				</group>
+				<list name="cant_build_exemptions">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="451975033" List.ParentItemID="451975033">
+				<locstring name="help_text" value="11235763" overrideParent="True" />
+				<locstring name="screen_name" value="11183549" overrideParent="True" />
+				<locstring name="brief_text" value="11235823" overrideParent="True" />
+				<file name="minimap_icon" value="common\units\symbols\emplacement_symbol" overrideParent="True" />
+				<float name="minimap_icon_scale" value="0.2" overrideParent="True" />
+				<int name="global_unit_control_row" value="-1" comment="SP medical bunker doesn't have a hold, so it doesn't appear on the GUC." overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_apply_ext" List.ItemID="1452903641" List.ParentItemID="1452903641">
+				<list name="action_state_trees">
+					<group name="container" List.ItemID="661165751" List.ListAction="Append">
+						<state_tree_node name="state_tree" value="sp_auto_reinforce\auto_enable_entity\root" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\upgrade_ext" List.ItemID="1664341800" List.ParentItemID="1664341800">
+				<list name="standard_upgrades" removedIds="494957664, 238460974, -1407563473, 130511286, 1303743527, -176513464">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1904639171" List.ParentItemID="-1904639171">
+				<instance_reference name="placement_weapon" value="" overrideParent="True" />
+				<group name="on_construction_complete_state_tree_refs">
+					<state_tree_node name="on_construction_complete_entity_state_tree_ref" value="sp_auto_reinforce\auto_enable_entity\root" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-478494298" List.ParentItemID="-478494298">
+				<list name="abilities" removedIds="-410797189">
+					<instance_reference name="ability" value="abilities\races\common\buildings\common_healing_aura_building" overrideParent="True" List.ItemID="1987652193" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\common\buildings\auto_reinforce" List.ItemID="1938052501" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-1039667366" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\interactive_object_ext" List.ItemID="-1242494263" List.ParentItemID="-1242494263">
+				<list name="type_list">
+					<group name="type" List.ItemID="1505866433" List.ParentItemID="1505866433">
+						<enum name="interaction_type" value="repair" overrideParent="True" />
+						<int name="prefer_number" value="-1" overrideParent="True" />
+					</group>
+					<group name="type" List.ItemID="403450502" List.ParentItemID="403450502">
+						<int name="prefer_number" value="-1" overrideParent="True" />
+						<bool name="block_pathing_when_interacted" value="True" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\audio_ext" List.ItemID="404753658" List.ParentItemID="404753658">
+				<string name="single_select_event" value="sfx_ui_buildings_select_triage" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="989653620" List.ParentItemID="989653620">
+				<group name="speech_parameters">
+					<string name="unit_code" value="bunker" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-174658519" List.ParentItemID="-174658519">
+				<instance_reference name="default_role" value="animation_role\buildings\production\pb_ger_bunker_medical" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-352703929" List.ParentItemID="-352703929">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="-948077526" List.ListAction="Append">
+						<float name="parent_hardpoint" value="-1" />
+						<list name="weapon_table">
+						</list>
+						<bool name="receives_attack_commands" value="True" />
+						<string name="base_marker" value="" />
+						<list name="preferred_inventory_item_categories">
+						</list>
+						<list name="firing_offset_markers">
+						</list>
+						<string name="offhand_marker" value="" />
+						<bool name="initialize_weapons_on_creation" value="True" />
+					</group>
+				</list>
+				<template_reference name="kill_action_tree" value="state_tree_reference_info">
+					<state_tree_node name="ActionTree_OpeningBranch" value="" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\repair_station_ext" List.ItemID="2096048261" List.ListAction="Append">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-1203154927">
+						<instance_reference name="ext_key" value="" />
+						<group name="info">
+							<instance_reference name="engineer_to_spawn" value="ebps\races\german\infantry\medic_ger" />
+							<float name="number_of_engineers" value="1" overrideParent="True" />
+							<float name="repair_radius" value="35" overrideParent="True" />
+							<list name="target_requirements">
+								<template_reference name="required" value="requirements\required_all_in_list" List.ItemID="1222726015">
+									<enum name="reason" value="usage" />
+									<locstring name="ui_name" value="0" />
+									<list name="requirements">
+										<template_reference name="requirement" value="requirements\required_ownership" List.ItemID="-1591131159">
+											<enum name="reason" value="usage" />
+											<locstring name="ui_name" value="0" />
+											<enum name="ownership_type" value="ally" />
+										</template_reference>
+										<template_reference name="requirement" value="requirements\required_unit_type" List.ItemID="1762630993">
+											<enum name="reason" value="usage" />
+											<locstring name="ui_name" value="0" />
+											<enum name="unit_type" value="infantry" />
+											<template_reference name="qualify_option" value="options\none">
+											</template_reference>
+											<bool name="search_load_out" value="False" />
+										</template_reference>
+										<template_reference name="requirement" value="requirements\required_not" List.ItemID="759866211">
+											<enum name="reason" value="usage" />
+											<locstring name="ui_name" value="0" />
+											<list name="requirement_table">
+												<template_reference name="required" value="requirements\required_health" List.ItemID="-634735385">
+													<float name="health_range_min_percentage" value="0" />
+													<float name="health_range_max_percentage" value="0" />
+													<locstring name="ui_name" value="0" />
+													<enum name="reason" value="usage" />
+												</template_reference>
+											</list>
+										</template_reference>
+										<template_reference name="requirement" value="requirements\required_not" List.ItemID="614693944">
+											<enum name="reason" value="usage" />
+											<locstring name="ui_name" value="0" />
+											<list name="requirement_table">
+												<template_reference name="required" value="requirements\required_in_state" List.ItemID="1742635573">
+													<enum name="reason" value="usage" />
+													<locstring name="ui_name" value="0" />
+													<float name="was_attacked_within_seconds" value="-1" />
+													<list name="check_states">
+														<enum name="state_requirement_type" value="in_hold" List.ItemID="690080656" />
+													</list>
+													<float name="was_attacking_within_seconds" value="-1" />
+												</template_reference>
+											</list>
+										</template_reference>
+										<template_reference name="requirement" value="requirements\required_not" List.ItemID="866027447">
+											<enum name="reason" value="usage" />
+											<locstring name="ui_name" value="0" />
+											<list name="requirement_table">
+												<template_reference name="required" value="requirements\required_in_state" List.ItemID="1972493474">
+													<enum name="reason" value="usage" />
+													<locstring name="ui_name" value="0" />
+													<float name="was_attacked_within_seconds" value="-1" />
+													<list name="check_states">
+														<enum name="state_requirement_type" value="not_idle" List.ItemID="1236287186" />
+													</list>
+													<float name="was_attacking_within_seconds" value="-1" />
+												</template_reference>
+											</list>
+										</template_reference>
+									</list>
+								</template_reference>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\spawner_ext" List.ItemID="108817417" List.ListAction="Append">
+				<bool name="must_be_in_supply" value="False" overrideParent="True" />
+				<float name="reinforce_radius" value="20" />
+				<list name="spawn_items">
+				</list>
+				<list name="bonus_xp_from_hold_list">
+				</list>
+				<list name="reinforce_requirements">
+				</list>
+				<bool name="spawn_to_hold_try_first" value="False" />
+				<list name="queue_requirements">
+				</list>
+				<bool name="can_rally" value="True" />
+				<template_reference name="animated_spawn_option" value="options\none">
+				</template_reference>
+				<int name="max_queue_size_override" value="-1" />
+				<state_tree_node name="queue_requirements_openingbranch" value="" />
+				<state_tree_node name="reinforce_requirements_openingbranch" value="" />
+				<state_tree_node name="production_item_completed_openingbranch" value="" />
+				<bool name="enforce_minimum_clearance_at_spawn_positions" value="False" />
+				<bool name="enforce_minimum_clearance_if_entities_blocking" value="True" />
+				<float name="enforce_minimum_clearance_at_spawn_positions_search_range" value="0" />
+				<instance_reference name="rally_pass_type" value="" />
+				<int name="parallel_production_count" value="1" />
+				<template_reference name="default_rally_point_offset" value="">
+				</template_reference>
+				<bool name="always_paradrop_spawn" value="False" />
+				<bool name="shared_team_production" value="False" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2059313" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\buildings\defensive\bunker_ger" />
+	</variant>
+</instance>

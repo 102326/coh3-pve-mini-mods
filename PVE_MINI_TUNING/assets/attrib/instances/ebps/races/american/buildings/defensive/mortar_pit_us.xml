@@ -62,6 +62,7 @@
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-519172679" List.ParentItemID="-519172679">
 				<list name="abilities" removedIds="1048591280">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="844890499" List.ListAction="Append" />
 				</list>
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="-1172505503" List.ParentItemID="-1172505503">
@@ -530,6 +531,11 @@
 				<float name="personnel_pop" value="0" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-519172679" List.ParentItemID="-519172679">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="1163604245" List.ListAction="Append" />
+				</list>
 			</template_reference>
 		</list>
 		<uniqueid name="pbgid" value="1841182" />

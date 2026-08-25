@@ -20,7 +20,6 @@ UNUSED_BROKEN_DEFENSIVE = frozenset(
         Path(
             r"ebps\races\german\buildings\defensive\sp\anti_tank_88mm_gun_no_sandbags_ger.xml"
         ),
-        Path(r"ebps\races\german\emplacements\tw_howitzer_obice_210_ger.xml"),
     }
 )
 POPULATION_EXT = r"ebpextensions\population_ext"
@@ -31,6 +30,9 @@ VEHICLE_WITHDRAW_ABILITY = (
 )
 PRIEST_RELATIVE = Path(
     r"ebps\races\british_africa\vehicles\priest_africa_uk.xml"
+)
+OBICE_210_RELATIVE = Path(
+    r"ebps\races\german\emplacements\tw_howitzer_obice_210_ger.xml"
 )
 BROKEN_PRIEST_ALTERNATE_SUA = (
     r"art\armies\american\vehicles\m7b1_priest\body\chassis\chassis"
@@ -62,6 +64,11 @@ BROKEN_STOCK_INSTANCE_REFS: dict[Path, frozenset[str]] = {
             r"upgrade\american\campaign\company\infantry\active_unlocks\c_infantry_unlock_105mm_howitzer_core_us",
             r"upgrade\american\campaign\company\infantry\active_unlocks\specialization_unlocks\c_infantry_105mm_howitzer_cost_reduction_us",
             r"upgrade\american\campaign\company\infantry\active_unlocks\specialization_unlocks\c_infantry_105mm_howitzer_zero_in_us",
+        }
+    ),
+    Path(r"ebps\races\german\emplacements\tw_howitzer_obice_210_ger.xml"): frozenset(
+        {
+            r"upgrade\german\battlegroups\italian_artillery\cut\italian_artillery_obice_210_emplacement_ger",
         }
     ),
     Path(r"sbps\races\american\infantry\ranger_us.xml"): frozenset(
@@ -515,7 +522,11 @@ def is_campaign(relative: Path) -> bool:
     return "campaign" in {part.lower() for part in relative.parts}
 
 
-def is_recyclable_building(relative: Path, text: str) -> bool:
+def is_recyclable_building(
+    relative: Path,
+    resolver: PopulationResolver,
+    resolving: set[Path] | None = None,
+) -> bool:
     lowered = str(relative).lower()
     filename = relative.name.lower()
     if (
@@ -525,18 +536,45 @@ def is_recyclable_building(relative: Path, text: str) -> bool:
         or filename.startswith("tw_base_")
     ):
         return False
-    if "salvage_emplacement_common" in text.lower():
+    if relative == OBICE_210_RELATIVE:
+        return True
+
+    resolving = set() if resolving is None else resolving
+    if relative in resolving:
         return False
-    if not re.search(
-        r'<enum name="unit_type" value="(?:building|emplacement)"', text
-    ):
+    resolving.add(relative)
+    root = resolver._root(relative)
+    if root is None:
+        resolving.remove(relative)
         return False
-    return bool(
-        re.search(
+
+    text = ET.tostring(root, encoding="unicode")
+    is_direct_target = bool(
+        re.search(r'<enum name="unit_type" value="(?:building|emplacement)"', text)
+        and re.search(
             r'<float name="(?:manpower|fuel|munition)" value="(?!0(?:\.0+)?")[0-9.]+"',
             text,
         )
     )
+    if is_direct_target or SALVAGE_ABILITY in text:
+        resolving.remove(relative)
+        return True
+
+    for parent in root.findall("variant/instance_reference[@name='parent_pbg']"):
+        parent_value = parent.get("value", "")
+        parent_name = Path(parent_value).name.lower()
+        is_bunker_family = any(
+            marker in parent_name
+            for marker in ("bunker", "strong_point", "fighting_position")
+        )
+        if parent_value and is_bunker_family and is_recyclable_building(
+            Path(parent_value + ".xml"), resolver, resolving
+        ):
+            resolving.remove(relative)
+            return True
+
+    resolving.remove(relative)
+    return False
 
 
 def is_vehicle_factory(relative: Path, text: str) -> bool:
@@ -718,7 +756,7 @@ def main() -> None:
                     )
                     if changed:
                         mark(relative, f"defense-pop-half({count})")
-                if is_recyclable_building(relative, text):
+                if is_recyclable_building(relative, population_resolver):
                     tree = edit(relative)
                     if add_ability(
                         tree.getroot(),

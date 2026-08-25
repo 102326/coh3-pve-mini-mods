@@ -1,0 +1,112 @@
+<instance version="5" description="Buildable emplacement that can be upgraded with a Machine gun" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="1878148505" List.ParentItemID="1878148505">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\german\buildings\bunker_repair_ger" overrideParent="True" />
+				<file name="alternate_sua" value="art\armies\german\structures\base_defense\bunker" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_object_ext" List.ItemID="-1566166775" List.ParentItemID="-1566166775">
+				<group name="shot_collision">
+					<enum_table name="pass_through_projectile">
+						<bool name="tp_vehicle_collide" value="False" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="2003012103" List.ParentItemID="2003012103">
+				<list name="unit_type_list">
+					<enum name="unit_type" value="repair_bunker" List.ItemID="-100210763" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="451975033" List.ParentItemID="451975033">
+				<locstring name="screen_name" value="11190185" overrideParent="True" />
+				<locstring name="brief_text" value="11260609" overrideParent="True" />
+				<locstring name="help_text" value="11235763" overrideParent="True" />
+				<file name="icon_name" value="races\german\buildings\bunker_repair_ger" overrideParent="True" />
+				<file name="minimap_icon" value="common\units\symbols\emplacement_symbol" overrideParent="True" />
+				<float name="minimap_icon_scale" value="0.5" overrideParent="True" />
+				<locstring name="extra_text" value="0" overrideParent="True" />
+				<file name="symbol_icon_name" value="races\common\symbols\engineer" overrideParent="True" />
+				<file name="portrait_name" value="races\german\buildings\bunker_repair_ger_portrait" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\upgrade_ext" List.ItemID="1664341800" List.ParentItemID="1664341800">
+				<list name="standard_upgrades" removedIds="494957664, 238460974, 130511286, 1303743527, -176513464, -706997805, 1974011500">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1904639171" List.ParentItemID="-1904639171">
+				<instance_reference name="placement_weapon" value="" overrideParent="True" />
+				<float name="construction_transition_time" value="15" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-478494298" List.ParentItemID="-478494298">
+				<list name="abilities" removedIds="-1350071036">
+					<instance_reference name="ability" value="abilities\races\german\buildings\repair_aura_bunker_ger" List.ItemID="-2066837363" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\common\buildings\garrison_combat_bonus" List.ItemID="-2099228660" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-1879752858" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="989653620" List.ParentItemID="989653620">
+				<group name="speech_parameters">
+					<string name="unit_code" value="bunker" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-174658519" List.ParentItemID="-174658519">
+				<instance_reference name="default_role" value="animation_role\buildings\production\pb_ger_bunker_repair" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2059312" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\buildings\defensive\bunker_ger" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions" removedIds="-156423515">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="1878148505" List.ParentItemID="1878148505">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\german\buildings\bunker_repair_ger" overrideParent="True" />
+				<file name="alternate_sua" value="art\armies\german\structures\base_defense\bunker" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_object_ext" List.ItemID="-1566166775" List.ParentItemID="-1566166775">
+				<group name="shot_collision">
+					<enum_table name="pass_through_projectile">
+						<bool name="tp_vehicle_collide" value="False" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="2003012103" List.ParentItemID="2003012103">
+				<list name="unit_type_list">
+					<enum name="unit_type" value="repair_bunker" List.ItemID="-562134578" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="451975033" List.ParentItemID="451975033">
+				<locstring name="screen_name" value="11190185" overrideParent="True" />
+				<locstring name="brief_text" value="11260609" overrideParent="True" />
+				<locstring name="help_text" value="11235763" overrideParent="True" />
+				<file name="icon_name" value="races\german\buildings\bunker_repair_ger" overrideParent="True" />
+				<file name="minimap_icon" value="common\units\symbols\emplacement_symbol" overrideParent="True" />
+				<float name="minimap_icon_scale" value="0.5" overrideParent="True" />
+				<locstring name="extra_text" value="0" overrideParent="True" />
+				<file name="portrait_name" value="races\german\buildings\bunker_repair_ger_portrait" overrideParent="True" />
+				<int name="global_unit_control_row" value="-1" comment="Buildings with holds should be in Row 3. Buildings without holds should be -1." overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\upgrade_ext" List.ItemID="1664341800" List.ParentItemID="1664341800">
+				<list name="standard_upgrades" removedIds="494957664, 238460974, -1407563473, 130511286, 1303743527, -176513464">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1904639171" List.ParentItemID="-1904639171">
+				<instance_reference name="placement_weapon" value="" overrideParent="True" />
+				<float name="construction_transition_time" value="15" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-478494298" List.ParentItemID="-478494298">
+				<list name="abilities" removedIds="-410797189">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-118353936" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="989653620" List.ParentItemID="989653620">
+				<group name="speech_parameters">
+					<string name="unit_code" value="bunker" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-174658519" List.ParentItemID="-174658519">
+				<instance_reference name="default_role" value="animation_role\buildings\production\pb_ger_bunker_repair" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2059312" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\buildings\defensive\bunker_ger" />
+	</variant>
+</instance>

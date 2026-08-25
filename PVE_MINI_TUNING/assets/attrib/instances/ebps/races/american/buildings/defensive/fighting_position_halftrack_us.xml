@@ -1,0 +1,46 @@
+<instance version="5" description="Buildable emplacement that can be upgraded with a Machine gun" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="1807718866" List.ParentItemID="1807718866">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="manpower" value="50" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1564017753" List.ParentItemID="-1564017753">
+				<bool name="self_construct" value="True" overrideParent="True" />
+				<bool name="can_be_cancelled" value="False" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-519172679" List.ParentItemID="-519172679">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-764561191" List.ListAction="Append" />
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2165192" />
+		<instance_reference name="parent_pbg" value="ebps\races\american\buildings\defensive\fighting_position_us" />
+	</variant>
+	<variant name="sp">
+		<uniqueid name="pbgid" value="2165192" />
+		<instance_reference name="parent_pbg" value="ebps\races\american\buildings\defensive\fighting_position_us" />
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="1807718866" List.ParentItemID="1807718866">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="manpower" value="0" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1564017753" List.ParentItemID="-1564017753">
+				<bool name="self_construct" value="True" overrideParent="True" />
+				<bool name="can_be_cancelled" value="False" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-519172679" List.ParentItemID="-519172679">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-1519744945" List.ListAction="Append" />
+				</list>
+			</template_reference>
+		</list>
+	</variant>
+</instance>

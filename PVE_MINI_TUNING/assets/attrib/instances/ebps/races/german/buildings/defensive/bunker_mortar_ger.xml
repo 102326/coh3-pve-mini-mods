@@ -1,0 +1,376 @@
+<instance version="5" description="" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="1878148505" List.ParentItemID="1878148505">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\german\buildings\bunker_mortar_ger" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\site_ext" List.ItemID="1075485898" List.ParentItemID="1075485898">
+				<float name="extra_build_test_footprint_x" value="0.8" overrideParent="True" />
+				<float name="extra_build_test_footprint_z" value="0.8" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="1988895230" List.ParentItemID="1988895230">
+				<group name="time_cost">
+					<float name="time_seconds" value="35" overrideParent="True" />
+					<enum_table name="cost">
+						<float name="manpower" value="250" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="451975033" List.ParentItemID="451975033">
+				<locstring name="help_text" value="0" overrideParent="True" />
+				<locstring name="screen_name" value="11275314" overrideParent="True" />
+				<locstring name="brief_text" value="11235524" overrideParent="True" />
+				<locstring name="extra_text" value="11235473" overrideParent="True" />
+				<enum name="map_rotation_type_override" value="none" overrideParent="True" />
+				<enum name="occlusion_state" value="terrain_layer" overrideParent="True" />
+				<file name="minimap_icon" value="common\units\symbols\emplacement_symbol" overrideParent="True" />
+				<int name="global_unit_control_row" value="-1" comment="Buildings with holds should be in Row 3. Buildings without holds should be -1." overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\upgrade_ext" List.ItemID="1664341800" List.ParentItemID="1664341800">
+				<list name="standard_upgrades" removedIds="1974011500, 494957664, 238460974, 130511286, -176513464, 1303743527, -706997805">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1904639171" List.ParentItemID="-1904639171">
+				<instance_reference name="on_construction_squad" value="sbps\races\german\emplacements\mortar_bunker_ger" overrideParent="True" />
+				<instance_reference name="ui_range" value="ui_reticule\ability_range_default" overrideParent="True" />
+				<float name="ui_range_radius" value="0" overrideParent="True" />
+				<instance_reference name="placement_weapon" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-478494298" List.ParentItemID="-478494298">
+				<list name="abilities" removedIds="-1350071036">
+					<instance_reference name="ability" value="abilities\races\common\buildings\garrison_combat_bonus" List.ItemID="-1697487901" List.ListAction="Append" />
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-1715358305" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\audio_ext" List.ItemID="404753658" List.ParentItemID="404753658">
+				<string name="single_select_event" value="sfx_ui_buildings_select_bunker" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="989653620" List.ParentItemID="989653620">
+				<group name="speech_parameters">
+					<string name="unit_code" value="bunker" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-174658519" List.ParentItemID="-174658519">
+				<instance_reference name="default_role" value="animation_role\buildings\production\pb_ger_bunker_mortar" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-264755537" List.ParentItemID="-264755537">
+				<list name="hardpoints" overrideParent="True">
+					<group name="hardpoint" List.ItemID="770727981">
+						<float name="parent_hardpoint" value="-1" />
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="1547566071">
+								<group name="heading">
+									<float name="x" value="0" />
+									<float name="y" value="0" />
+									<float name="z" value="1" />
+								</group>
+								<float name="length" value="0" />
+								<group name="origin">
+									<float name="x" value="0" />
+									<float name="y" value="0.5" />
+									<float name="z" value="0" />
+								</group>
+								<enum name="type" value="default" />
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="" />
+											<string name="parent_rigidbody_target_name" value="" />
+											<enum name="game_object_attachment_type" value="scenegraph" />
+										</template_reference>
+										<instance_reference name="ebp" value="ebps\races\german\weapons\explosive_weapons\mortar\w_81mm_mortar_bunker_ger" overrideParent="True" />
+										<group name="attachment_flags">
+											<bool name="sim_only" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="not_snappable" value="False" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="join_parent_squad" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="receive_parent_animations" value="False" />
+											<bool name="receive_parent_death" value="False" />
+										</group>
+									</template_reference>
+								</template_reference>
+							</group>
+						</list>
+						<bool name="receives_attack_commands" value="True" />
+						<string name="base_marker" value="loc_attachment_01" />
+						<list name="preferred_inventory_item_categories">
+						</list>
+						<list name="firing_offset_markers">
+						</list>
+						<string name="offhand_marker" value="" />
+						<bool name="initialize_weapons_on_creation" value="True" />
+					</group>
+					<group name="hardpoint" List.ItemID="-642426757">
+						<float name="parent_hardpoint" value="1" />
+						<list name="weapon_table">
+						</list>
+						<bool name="receives_attack_commands" value="False" />
+						<string name="base_marker" value="" />
+						<list name="preferred_inventory_item_categories">
+						</list>
+						<list name="firing_offset_markers">
+						</list>
+						<string name="offhand_marker" value="" />
+						<bool name="initialize_weapons_on_creation" value="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crew_ext" List.ItemID="-1675962012" List.ListAction="Append">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="1936959135">
+						<instance_reference name="ext_key" value="" />
+						<group name="info">
+							<bool name="add_attachment_dynamics_to_crew_and_apply_root_motion" value="False" />
+							<template_reference name="additional_crew_option" value="options\none">
+							</template_reference>
+							<list name="role_list">
+								<group name="role" List.ItemID="582317729">
+									<instance_reference name="animation_role" value="animation_role\soldier\mortar_variants\ger_mortar_gunner" overrideParent="True" />
+									<bool name="can_ragdoll" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<enum name="game_object_attachment_type" value="scenegraph" />
+											<string name="marker_name_parent" value="" />
+											<string name="parent_rigidbody_target_name" value="" />
+										</template_reference>
+										<group name="attachment_flags">
+											<bool name="join_parent_squad" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="not_snappable" value="False" />
+											<bool name="receive_parent_animations" value="True" overrideParent="True" />
+											<bool name="receive_parent_death" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" overrideParent="True" />
+											<bool name="sim_only" value="False" />
+										</group>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_mortar_dummy_ger" overrideParent="True" />
+									</template_reference>
+									<bool name="invulnerable" value="True" />
+									<string name="name" value="gunner" overrideParent="True" />
+									<string name="parent_inventory_slot" value="hard_point_0" overrideParent="True" />
+									<string name="setup_marker_override" value="loc_gunner" overrideParent="True" />
+									<bool name="spawn_crew_on_create" value="True" overrideParent="True" />
+									<template_reference name="weapon_override" value="weapon_choice" overrideParent="True">
+										<group name="weapon_choice">
+											<group name="heading">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<float name="length" value="0" />
+											<template_reference name="non_entity_weapon_wrapper" value="">
+											</template_reference>
+											<group name="origin">
+												<float name="x" value="0" />
+												<float name="y" value="0" />
+												<float name="z" value="0" />
+											</group>
+											<enum name="type" value="default" />
+											<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+												<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+													<template_reference name="attach_data" value="attachments\attach_data">
+														<enum name="game_object_attachment_type" value="scenegraph" />
+														<string name="marker_name_parent" value="" />
+														<string name="parent_rigidbody_target_name" value="" />
+													</template_reference>
+													<group name="attachment_flags">
+														<bool name="join_parent_squad" value="False" />
+														<bool name="no_pathfinding" value="True" />
+														<bool name="no_sim_update" value="False" />
+														<bool name="not_snappable" value="False" />
+														<bool name="receive_parent_animations" value="False" />
+														<bool name="receive_parent_death" value="False" />
+														<bool name="redirect_damage_to_parent_entity" value="True" />
+														<bool name="restore_snap_to_ground_on_detach" value="False" />
+														<bool name="sim_only" value="False" />
+													</group>
+													<instance_reference name="ebp" value="" />
+												</template_reference>
+											</template_reference>
+										</group>
+									</template_reference>
+								</group>
+								<group name="role" List.ItemID="-1488229664">
+									<instance_reference name="animation_role" value="animation_role\soldier\mortar_variants\ger_mortar_loader" overrideParent="True" />
+									<bool name="can_ragdoll" value="True" />
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<enum name="game_object_attachment_type" value="scenegraph" />
+											<string name="marker_name_parent" value="loc_loader" overrideParent="True" />
+											<string name="parent_rigidbody_target_name" value="" />
+										</template_reference>
+										<group name="attachment_flags">
+											<bool name="join_parent_squad" value="False" />
+											<bool name="no_pathfinding" value="True" />
+											<bool name="no_sim_update" value="False" />
+											<bool name="not_snappable" value="False" />
+											<bool name="receive_parent_animations" value="True" overrideParent="True" />
+											<bool name="receive_parent_death" value="False" />
+											<bool name="redirect_damage_to_parent_entity" value="False" overrideParent="True" />
+											<bool name="restore_snap_to_ground_on_detach" value="False" />
+											<bool name="sim_only" value="False" />
+										</group>
+										<instance_reference name="ebp" value="ebps\races\german\infantry\crew_mortar_dummy_ger" overrideParent="True" />
+									</template_reference>
+									<bool name="invulnerable" value="True" />
+									<string name="name" value="loader" overrideParent="True" />
+									<string name="parent_inventory_slot" value="hard_point_0" overrideParent="True" />
+									<string name="setup_marker_override" value="loc_loader" overrideParent="True" />
+									<bool name="spawn_crew_on_create" value="True" overrideParent="True" />
+									<template_reference name="weapon_override" value="" overrideParent="True">
+									</template_reference>
+								</group>
+							</list>
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\modifier_apply_ext" List.ItemID="-2133333157" List.ListAction="Append">
+				<list name="modifiers">
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2059232" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\buildings\defensive\bunker_ger" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions" removedIds="-156423515, 1695694039, 404753658">
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="1878148505" List.ParentItemID="1878148505">
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\german\buildings\bunker_mortar_ger" overrideParent="True" />
+				<float name="animator_scale" value="100" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\health_ext" List.ItemID="759786906" List.ParentItemID="759786906">
+				<float name="death_seconds" value="1" overrideParent="True" />
+				<template_reference name="armor_layout_option" value="options\ebpextensions\healthext\armor_layouts\armor_layout_uniform">
+					<float name="armor" value="25" overrideParent="True" />
+				</template_reference>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_object_ext" List.ItemID="-1566166775" List.ParentItemID="-1566166775">
+				<group name="shot_collision">
+					<enum_table name="pass_through_projectile">
+						<bool name="tp_vehicle_collide" value="False" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\site_ext" List.ItemID="1075485898" List.ParentItemID="1075485898">
+				<float name="extra_build_test_footprint_x" value="0.8" overrideParent="True" />
+				<float name="extra_build_test_footprint_z" value="0.8" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="1988895230" List.ParentItemID="1988895230">
+				<group name="time_cost">
+					<float name="time_seconds" value="35" overrideParent="True" />
+					<enum_table name="cost">
+						<float name="manpower" value="250" overrideParent="True" />
+					</enum_table>
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\impass_ext" overrideParent="True" List.ItemID="-1946178376" List.ParentItemID="-1946178376">
+				<bool name="cant_build" value="True" />
+				<group name="impass_simboxes">
+					<bool name="default_simbox" value="True" />
+					<list name="named_simboxes" overrideParent="True">
+						<group name="impass_box" List.ItemID="-969628597">
+							<string name="named_simboxes" value="SidePiece" />
+							<list name="block_path">
+								<instance_reference name="path_type" value="pass_types\infantry" List.ItemID="1696322622" List.ParentItemID="1696322622" />
+								<instance_reference name="path_type" value="pass_types\vehicle_light" List.ItemID="880302449" List.ParentItemID="880302449" />
+								<instance_reference name="path_type" value="pass_types\vehicle_medium" List.ItemID="1315380937" List.ParentItemID="1315380937" />
+								<instance_reference name="path_type" value="pass_types\vehicle_heavy" List.ItemID="-1512449893" List.ParentItemID="-1512449893" />
+								<instance_reference name="path_type" value="pass_types\vaulting_infantry" List.ItemID="-630974238" List.ParentItemID="-630974238" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_heavy" List.ItemID="926260526" List.ParentItemID="926260526" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_light" List.ItemID="599917807" List.ParentItemID="599917807" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_medium" List.ItemID="-1952927493" List.ParentItemID="-1952927493" />
+								<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="408384633" />
+							</list>
+						</group>
+						<group name="impass_box" List.ItemID="-369552087">
+							<string name="named_simboxes" value="SidePiece2" />
+							<list name="block_path">
+								<instance_reference name="path_type" value="pass_types\infantry" List.ItemID="1696322622" List.ParentItemID="1696322622" />
+								<instance_reference name="path_type" value="pass_types\vehicle_light" List.ItemID="880302449" List.ParentItemID="880302449" />
+								<instance_reference name="path_type" value="pass_types\vehicle_medium" List.ItemID="1315380937" List.ParentItemID="1315380937" />
+								<instance_reference name="path_type" value="pass_types\vehicle_heavy" List.ItemID="-1512449893" List.ParentItemID="-1512449893" />
+								<instance_reference name="path_type" value="pass_types\vaulting_infantry" List.ItemID="-630974238" List.ParentItemID="-630974238" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_heavy" List.ItemID="926260526" List.ParentItemID="926260526" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_light" List.ItemID="599917807" List.ParentItemID="599917807" />
+								<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_medium" List.ItemID="-1952927493" List.ParentItemID="-1952927493" />
+								<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="425647791" />
+							</list>
+						</group>
+						<group name="impass_box" List.ItemID="354141686">
+							<string name="named_simboxes" value="_default" />
+							<list name="block_path">
+							</list>
+						</group>
+					</list>
+				</group>
+				<list name="block_path">
+					<instance_reference name="path_type" value="pass_types\infantry" List.ItemID="1696322622" List.ParentItemID="1696322622" />
+					<instance_reference name="path_type" value="pass_types\vehicle_light" List.ItemID="880302449" List.ParentItemID="880302449" />
+					<instance_reference name="path_type" value="pass_types\vehicle_medium" List.ItemID="1315380937" List.ParentItemID="1315380937" />
+					<instance_reference name="path_type" value="pass_types\vehicle_heavy" List.ItemID="-1512449893" List.ParentItemID="-1512449893" />
+					<instance_reference name="path_type" value="pass_types\vaulting_infantry" List.ItemID="-630974238" List.ParentItemID="-630974238" />
+					<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_heavy" List.ItemID="926260526" List.ParentItemID="926260526" />
+					<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_light" List.ItemID="599917807" List.ParentItemID="599917807" />
+					<instance_reference name="path_type" value="pass_types\trench_crossing_vehicle_medium" List.ItemID="-1952927493" List.ParentItemID="-1952927493" />
+					<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="-440161000" />
+				</list>
+				<bool name="should_rasterize_partial_cells" value="False" />
+				<enum name="blocker_lifetime_type" value="match_entity" />
+				<file name="stamp_blockers" value="" />
+				<group name="center_cell">
+					<bool name="cant_build" value="False" />
+					<list name="block_path">
+					</list>
+				</group>
+				<list name="cant_build_exemptions">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="451975033" List.ParentItemID="451975033">
+				<locstring name="help_text" value="0" overrideParent="True" />
+				<locstring name="screen_name" value="11216386" overrideParent="True" />
+				<locstring name="brief_text" value="11235524" overrideParent="True" />
+				<locstring name="extra_text" value="11235473" overrideParent="True" />
+				<enum name="map_rotation_type_override" value="none" overrideParent="True" />
+				<enum name="occlusion_state" value="terrain_layer" overrideParent="True" />
+				<file name="minimap_icon" value="common\units\symbols\emplacement_symbol" overrideParent="True" />
+				<int name="global_unit_control_row" value="-1" comment="Buildings with holds should be in Row 3. Buildings without holds should be -1." overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\construction_ext" List.ItemID="-1904639171" List.ParentItemID="-1904639171">
+				<instance_reference name="on_construction_squad" value="sbps\races\german\emplacements\mortar_bunker_ger" overrideParent="True" />
+				<instance_reference name="ui_range" value="ui_reticule\ability_range_default" overrideParent="True" />
+				<float name="ui_range_radius" value="0" overrideParent="True" />
+				<bool name="squad_ignore_pathfinding" value="True" overrideParent="True" />
+				<bool name="construction_site_erase_inactive" value="False" overrideParent="True" />
+				<instance_reference name="placement_weapon" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-478494298" List.ParentItemID="-478494298">
+				<list name="abilities" removedIds="-410797189">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-288979703" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\interactive_object_ext" List.ItemID="-1242494263" List.ParentItemID="-1242494263">
+				<list name="type_list">
+					<group name="type" List.ItemID="1505866433" List.ParentItemID="1505866433">
+						<enum name="interaction_type" value="repair" overrideParent="True" />
+						<int name="prefer_number" value="-1" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="989653620" List.ParentItemID="989653620">
+				<group name="speech_parameters">
+					<string name="unit_code" value="bunker" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-174658519" List.ParentItemID="-174658519">
+				<instance_reference name="default_role" value="animation_role\buildings\production\pb_ger_bunker_mortar" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="2059232" />
+		<instance_reference name="parent_pbg" value="ebps\races\german\buildings\defensive\bunker_ger" />
+	</variant>
+</instance>
