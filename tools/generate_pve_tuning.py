@@ -15,6 +15,14 @@ UNUSED_BROKEN_VEHICLES = frozenset(
         Path(r"ebps\races\afrika_korps\vehicles\panzer_i_command_ak.xml"),
     }
 )
+UNUSED_BROKEN_DEFENSIVE = frozenset(
+    {
+        Path(
+            r"ebps\races\german\buildings\defensive\sp\anti_tank_88mm_gun_no_sandbags_ger.xml"
+        ),
+        Path(r"ebps\races\german\emplacements\tw_howitzer_obice_210_ger.xml"),
+    }
+)
 POPULATION_EXT = r"ebpextensions\population_ext"
 SQUAD_POPULATION_EXT = r"sbpextensions\squad_population_ext"
 SALVAGE_ABILITY = r"abilities\races\common\buildings\salvage_emplacement_common"
@@ -700,7 +708,7 @@ def main() -> None:
                 continue
             for source in search_root.rglob("*.xml"):
                 relative = source.relative_to(args.reference_root)
-                if is_campaign(relative):
+                if is_campaign(relative) or relative in UNUSED_BROKEN_DEFENSIVE:
                     continue
                 text = source.read_text(encoding="utf-8")
                 if is_defensive_population_target(relative):

@@ -44,6 +44,14 @@ UNUSED_BROKEN_VEHICLES = frozenset(
         Path(r"ebps\races\afrika_korps\vehicles\panzer_i_command_ak.xml"),
     }
 )
+UNUSED_BROKEN_DEFENSIVE = frozenset(
+    {
+        Path(
+            r"ebps\races\german\buildings\defensive\sp\anti_tank_88mm_gun_no_sandbags_ger.xml"
+        ),
+        Path(r"ebps\races\german\emplacements\tw_howitzer_obice_210_ger.xml"),
+    }
+)
 POPULATION_FIELDS = ("personnel_pop", "vehicle_pop", "medic_pop")
 
 
@@ -516,16 +524,24 @@ def main() -> None:
             "unused broken vehicle overrides remain: "
             + "; ".join(str(path) for path in unexpected_unused_files)
         )
+    unexpected_unused_defensive = sorted(
+        path for path in UNUSED_BROKEN_DEFENSIVE if (OUTPUT / path).exists()
+    )
+    if unexpected_unused_defensive:
+        errors.append(
+            "unused broken defensive overrides remain: "
+            + "; ".join(str(path) for path in unexpected_unused_defensive)
+        )
     if salvage_files != 39:
         errors.append(f"salvage building count is {salvage_files}, expected 39")
     if vehicle_withdraw_files != 13:
         errors.append(
             f"vehicle withdraw building count is {vehicle_withdraw_files}, expected 13"
         )
-    if categories["defense_discounted"] != 14:
+    if categories["defense_discounted"] != 12:
         errors.append(
             "defensive-structure population discount count is "
-            f"{categories['defense_discounted']}, expected 14"
+            f"{categories['defense_discounted']}, expected 12"
         )
     if categories["special_squad_extra"] != 6:
         errors.append(
