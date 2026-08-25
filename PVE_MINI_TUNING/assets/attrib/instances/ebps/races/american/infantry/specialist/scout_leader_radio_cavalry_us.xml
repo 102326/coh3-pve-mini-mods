@@ -53,7 +53,7 @@
 			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="-427855829" List.ParentItemID="-427855829">
 				<string name="speaker_code" value="" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1601396839">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 			</template_reference>
 		</list>
@@ -114,7 +114,7 @@
 			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="-427855829" List.ParentItemID="-427855829">
 				<string name="speaker_code" value="" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="678711537">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 			</template_reference>
 		</list>

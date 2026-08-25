@@ -35,7 +35,7 @@
 			<template_reference name="exts" value="ebpextensions\hold_ext" List.ItemID="-643792628" List.ParentItemID="-643792628">
 				<float name="load_distance" value="10" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-1686273299">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="5" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />
@@ -80,7 +80,7 @@
 			<template_reference name="exts" value="ebpextensions\hold_ext" List.ItemID="-643792628" List.ParentItemID="-643792628">
 				<float name="load_distance" value="10" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-327503237">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="5" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />

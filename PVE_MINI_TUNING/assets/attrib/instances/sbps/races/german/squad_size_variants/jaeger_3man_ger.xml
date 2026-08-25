@@ -41,7 +41,7 @@
 					</group>
 				</list>
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-1183705794">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1687884963" List.ParentItemID="1687884963">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>
@@ -88,7 +88,7 @@
 					</group>
 				</list>
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-831183448">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1687884963" List.ParentItemID="1687884963">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>

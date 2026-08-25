@@ -132,7 +132,7 @@
 					<string name="squad_unit_code" value="at_gun_3in_m5_us" overrideParent="True" />
 				</group>
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1416511479">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-569774296" List.ParentItemID="-569774296">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>

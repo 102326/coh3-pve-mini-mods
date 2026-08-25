@@ -30,7 +30,7 @@
 			<template_reference name="exts" value="ebpextensions\statemodel_ext" List.ItemID="1115493184" List.ListAction="Append">
 				<instance_reference name="schema" value="statemodel_schema\building" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-835932717">
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-288625445" List.ParentItemID="-288625445">
 				<list name="abilities">
 					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-90658754" List.ListAction="Append" />
 				</list>

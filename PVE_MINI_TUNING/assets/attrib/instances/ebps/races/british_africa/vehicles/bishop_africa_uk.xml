@@ -28,7 +28,7 @@
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\animation_action_tree_ext" comment="Temporarily setting the wespe to physical_infantry so it can rotate towards targets with its fixed turret." List.ItemID="-62616970" List.ParentItemID="-62616970">
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1844714754">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="6" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />
@@ -61,7 +61,7 @@
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\animation_action_tree_ext" comment="Temporarily setting the wespe to physical_infantry so it can rotate towards targets with its fixed turret." List.ItemID="-62616970" List.ParentItemID="-62616970">
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="452144532">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="6" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />

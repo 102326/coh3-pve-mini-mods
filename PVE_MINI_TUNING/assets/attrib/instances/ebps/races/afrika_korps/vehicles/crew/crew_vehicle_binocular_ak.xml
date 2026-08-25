@@ -71,7 +71,7 @@
 					<string name="unit_code" value="" overrideParent="True" />
 				</group>
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-33443635">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />
@@ -152,7 +152,7 @@
 					<string name="unit_code" value="" overrideParent="True" />
 				</group>
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-1996062629">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />

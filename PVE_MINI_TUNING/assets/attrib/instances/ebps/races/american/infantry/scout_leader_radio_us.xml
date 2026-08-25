@@ -19,7 +19,7 @@
 					<float name="outer_height" comment="Based on the comments, it feels like this should be less than 0 and it traditionally has been. However, through testing, it seems like even if this is set to 0, units are still able to see below them just fine.&#13;&#10;&#13;&#10;NOTE: Jianfu suggested that this may exist just to soften the slope of the lampshade.&#13;&#10;-Brock 2017" />
 				</group>
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1159323333">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 			</template_reference>
 		</list>
@@ -70,7 +70,7 @@
 			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="-427855829" List.ParentItemID="-427855829">
 				<string name="speaker_code" value="" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="840887891">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 			</template_reference>
 		</list>

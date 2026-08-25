@@ -167,7 +167,7 @@
 					<string name="squad_unit_code" value="aa_gun_20mm_ger" overrideParent="True" />
 				</group>
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1228212541">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-569774296" List.ParentItemID="-569774296">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>

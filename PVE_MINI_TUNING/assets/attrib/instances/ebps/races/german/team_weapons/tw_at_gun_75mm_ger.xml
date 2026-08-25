@@ -424,7 +424,7 @@
 					<bool name="occupants_killed_on_cell_destruction" value="False" />
 				</group>
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-2039463102">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-150684900" List.ParentItemID="-150684900">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />

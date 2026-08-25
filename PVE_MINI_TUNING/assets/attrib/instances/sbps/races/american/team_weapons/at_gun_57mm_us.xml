@@ -52,7 +52,7 @@
 				</group>
 				<string name="squad_speaker_code" value="us_weapon_crew_direct" overrideParent="True" />
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-2070043348">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-569774296" List.ParentItemID="-569774296">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>
@@ -96,7 +96,7 @@
 					</group>
 				</list>
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-207972934">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="491173673" List.ParentItemID="491173673">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>

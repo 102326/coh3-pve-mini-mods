@@ -22,7 +22,12 @@
 					<instance_reference name="path_type" value="pass_types\vehicle_ultra_light" List.ItemID="931436928" List.ListAction="Append" />
 				</list>
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-902432589">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-543029902" List.ParentItemID="-543029902">
+				<float name="personnel_pop" value="6" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="269965084" List.ParentItemID="269965084">
 				<list name="abilities">
 					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-166079648" List.ListAction="Append" />
 				</list>
@@ -584,9 +589,9 @@
 				</list>
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1120718411">
-				<float name="medic_pop" value="0" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 				<float name="personnel_pop" value="6" overrideParent="True" />
-				<float name="vehicle_pop" value="0" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<enum_table name="upkeep_per_pop_per_minute_override">
 					<float name="action" value="0" />
 					<float name="command" value="0" />

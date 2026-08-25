@@ -52,6 +52,7 @@ class PopulationResolver:
         self.reference_root = reference_root
         self.roots: dict[Path, ET.Element] = {}
         self.values: dict[tuple[Path, str, str], float] = {}
+        self.extension_ids: dict[tuple[Path, str, str], str | None] = {}
 
     def root(self, relative: Path) -> ET.Element | None:
         if relative not in self.roots:
@@ -117,9 +118,92 @@ class PopulationResolver:
             for field_name in POPULATION_FIELDS
         }
 
+    def extension_item_id(
+        self,
+        relative: Path,
+        variant_name: str,
+        extension_name: str,
+        resolving: set[tuple[Path, str, str]] | None = None,
+    ) -> str | None:
+        key = (relative, variant_name, extension_name)
+        if key in self.extension_ids:
+            return self.extension_ids[key]
+        resolving = set() if resolving is None else resolving
+        if key in resolving:
+            return None
+        resolving.add(key)
+
+        item_id: str | None = None
+        root = self.root(relative)
+        variant = self.variant(root, variant_name) if root is not None else None
+        if variant is not None:
+            extension = variant.find(
+                "list[@name='extensions']/"
+                f"template_reference[@value='{extension_name}']"
+            )
+            if extension is not None:
+                item_id = extension.get("List.ItemID")
+            else:
+                parent = variant.find("instance_reference[@name='parent_pbg']")
+                parent_value = parent.get("value", "") if parent is not None else ""
+                if parent_value:
+                    item_id = self.extension_item_id(
+                        Path(parent_value + ".xml"),
+                        variant_name,
+                        extension_name,
+                        resolving,
+                    )
+
+        resolving.remove(key)
+        self.extension_ids[key] = item_id
+        return item_id
+
 
 def population_extensions(root: ET.Element, extension: str) -> list[ET.Element]:
     return root.findall(f".//template_reference[@value='{extension}']")
+
+
+def check_inherited_extension_bindings(
+    relative: Path,
+    output_root: ET.Element,
+    resolver: PopulationResolver,
+    errors: list[str],
+) -> None:
+    source_root = resolver.root(relative)
+    if source_root is None:
+        return
+    source_variants = source_root.findall("variant")
+    output_variants = output_root.findall("variant")
+    for variant_index, (source_variant, output_variant) in enumerate(
+        zip(source_variants, output_variants)
+    ):
+        source_extension_names = {
+            extension.get("value")
+            for extension in source_variant.findall(
+                "list[@name='extensions']/template_reference"
+            )
+        }
+        for extension in output_variant.findall(
+            "list[@name='extensions']/template_reference"
+        ):
+            extension_name = extension.get("value", "")
+            if not extension_name or extension_name in source_extension_names:
+                continue
+            inherited_id = resolver.extension_item_id(
+                relative,
+                output_variant.get("name", "default"),
+                extension_name,
+            )
+            if inherited_id is None:
+                continue
+            item_id = extension.get("List.ItemID")
+            parent_item_id = extension.get("List.ParentItemID")
+            if item_id != inherited_id or parent_item_id != inherited_id:
+                errors.append(
+                    f"{relative} variant {variant_index}: inherited {extension_name} "
+                    f"must bind to list item {inherited_id}; found "
+                    f"ItemID={item_id}, ParentItemID={parent_item_id}"
+                )
 
 
 def check_value(
@@ -323,6 +407,8 @@ def main() -> None:
             errors.append(f"{relative}: XML parse failed: {exc}")
             continue
 
+        check_inherited_extension_bindings(relative, output_root, resolver, errors)
+
         values = [node.get("value", "") for node in output_root.iter()]
         if SALVAGE in values:
             salvage_files += 1
@@ -356,7 +442,18 @@ def main() -> None:
             or "\\emplacements\\" in lowered
         ):
             categories["defense"] += 1
-            if check_discounted_population(relative, output_root, errors, 0.5):
+            source_values = [
+                resolver.variant_values(relative, variant.get("name", "default"))
+                for variant in output_root.findall("variant")
+            ]
+            if any(
+                value > 0
+                for values in source_values
+                for value in values.values()
+            ):
+                check_effective_discounted_population(
+                    relative, output_root, resolver, errors, 0.5
+                )
                 categories["defense_discounted"] += 1
             source_root = ET.parse(REFERENCE / relative).getroot()
             resource_names = {"manpower", "munition", "fuel"}
@@ -425,10 +522,10 @@ def main() -> None:
         errors.append(
             f"vehicle withdraw building count is {vehicle_withdraw_files}, expected 13"
         )
-    if categories["defense_discounted"] != 11:
+    if categories["defense_discounted"] != 14:
         errors.append(
             "defensive-structure population discount count is "
-            f"{categories['defense_discounted']}, expected 11"
+            f"{categories['defense_discounted']}, expected 14"
         )
     if categories["special_squad_extra"] != 6:
         errors.append(

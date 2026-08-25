@@ -68,7 +68,7 @@
 					<state_tree_node name="squad_state_unload" value="" />
 				</enum_table>
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="965126712">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-569774296" List.ParentItemID="-569774296">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>
@@ -144,7 +144,7 @@
 					<state_tree_node name="squad_state_unload" value="" />
 				</enum_table>
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1317116590">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1703760819" List.ParentItemID="1703760819">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>

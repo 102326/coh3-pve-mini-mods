@@ -3,7 +3,7 @@
 		<uniqueid name="pbgid" value="2063145" />
 		<instance_reference name="parent_pbg" value="sbps\races\american\team_weapons\at_gun_57mm_us" />
 		<list name="extensions">
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-879582315">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-569774296" List.ParentItemID="-569774296">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>
@@ -12,7 +12,7 @@
 		<uniqueid name="pbgid" value="2063145" />
 		<instance_reference name="parent_pbg" value="sbps\races\american\team_weapons\at_gun_57mm_us" />
 		<list name="extensions">
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-1131048189">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="491173673" List.ParentItemID="491173673">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>

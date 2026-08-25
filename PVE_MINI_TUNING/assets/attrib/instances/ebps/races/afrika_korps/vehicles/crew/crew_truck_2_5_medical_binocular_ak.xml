@@ -4,7 +4,7 @@
 			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
 				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\afrika_korps\infantry\crew_truck_2_5_medical_binocular_ak" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="2097656456">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />
@@ -18,7 +18,7 @@
 			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="-904066794" List.ParentItemID="-904066794">
 				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\afrika_korps\infantry\crew_truck_2_5_medical_binocular_ak" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="167805470">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />

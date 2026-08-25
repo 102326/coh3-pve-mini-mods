@@ -173,7 +173,7 @@
 			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="-1334780742" List.ParentItemID="-1334780742">
 				<int name="importance" value="25" overrideParent="True" />
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1214196350">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-569774296" List.ParentItemID="-569774296">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>
@@ -361,7 +361,7 @@
 			<template_reference name="squadexts" value="sbpextensions\squad_audio_ext" List.ItemID="-1274632866" List.ParentItemID="-1274632866">
 				<int name="importance" value="25" overrideParent="True" />
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1062738664">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="491173673" List.ParentItemID="491173673">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>

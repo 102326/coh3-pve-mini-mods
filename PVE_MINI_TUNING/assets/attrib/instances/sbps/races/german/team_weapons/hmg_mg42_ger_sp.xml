@@ -995,7 +995,7 @@
 				<float name="radius" value="35" />
 				<enum name="shared_veterancy_type" value="vet_support_vehicle" />
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1987965140">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-569774296" List.ParentItemID="-569774296">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>

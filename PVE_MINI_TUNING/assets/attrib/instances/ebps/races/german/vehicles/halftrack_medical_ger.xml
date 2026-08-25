@@ -210,7 +210,7 @@
 				<bool name="disable_shot_blocking_on_death" value="False" />
 				<bool name="blocks_ground_targeting_if_shot_block" value="False" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-1434483600">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="3" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />
@@ -431,7 +431,7 @@
 				<bool name="disable_shot_blocking_on_death" value="False" />
 				<bool name="blocks_ground_targeting_if_shot_block" value="False" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-579291930">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="3" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />

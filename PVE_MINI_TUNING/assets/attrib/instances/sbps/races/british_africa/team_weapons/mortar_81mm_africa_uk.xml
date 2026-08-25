@@ -168,7 +168,7 @@
 				<enum name="unit_type" value="" overrideParent="True" />
 				<int name="importance" value="0" overrideParent="True" />
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-630084517">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-569774296" List.ParentItemID="-569774296">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>
@@ -325,7 +325,7 @@
 				<enum name="unit_type" value="" overrideParent="True" />
 				<int name="importance" value="0" overrideParent="True" />
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-1384735539">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="491173673" List.ParentItemID="491173673">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>

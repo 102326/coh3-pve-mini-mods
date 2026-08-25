@@ -352,7 +352,12 @@
 				<instance_reference name="medic_to_spawn" value="ebps\races\american\infantry\medic_us" overrideParent="True" />
 				<float name="number_of_medics" value="1" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-255833876">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-260784605" List.ParentItemID="-260784605">
+				<float name="personnel_pop" value="2" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="1792827527" List.ParentItemID="1792827527">
 				<list name="abilities">
 					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="927855218" List.ListAction="Append" />
 				</list>
@@ -672,6 +677,11 @@
 				<float name="casualty_search_radius" value="400" />
 				<instance_reference name="medic_to_spawn" value="ebps\races\american\infantry\medic_us" />
 				<float name="number_of_medics" value="1" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-605832448" List.ParentItemID="-605832448">
+				<float name="personnel_pop" value="3" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>
 		<uniqueid name="pbgid" value="2168936" />

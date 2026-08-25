@@ -113,6 +113,7 @@ class PopulationResolver:
         self.reference_root = reference_root
         self._roots: dict[Path, ET.Element] = {}
         self._values: dict[tuple[Path, str, str], float] = {}
+        self._extension_ids: dict[tuple[Path, str, str], str | None] = {}
 
     def _root(self, relative: Path) -> ET.Element | None:
         if relative not in self._roots:
@@ -187,6 +188,47 @@ class PopulationResolver:
             for field_name in self.FIELD_NAMES
         }
 
+    def extension_item_id(
+        self,
+        relative: Path,
+        variant_name: str,
+        extension_name: str,
+        resolving: set[tuple[Path, str, str]] | None = None,
+    ) -> str | None:
+        """Resolve the list-item identity used by an inherited extension."""
+        key = (relative, variant_name, extension_name)
+        if key in self._extension_ids:
+            return self._extension_ids[key]
+        resolving = set() if resolving is None else resolving
+        if key in resolving:
+            return None
+        resolving.add(key)
+
+        item_id: str | None = None
+        root = self._root(relative)
+        variant = self._variant(root, variant_name) if root is not None else None
+        if variant is not None:
+            extension = variant.find(
+                "list[@name='extensions']/"
+                f"template_reference[@value='{extension_name}']"
+            )
+            if extension is not None:
+                item_id = extension.get("List.ItemID")
+            else:
+                parent = variant.find("instance_reference[@name='parent_pbg']")
+                parent_value = parent.get("value", "") if parent is not None else ""
+                if parent_value:
+                    item_id = self.extension_item_id(
+                        Path(parent_value + ".xml"),
+                        variant_name,
+                        extension_name,
+                        resolving,
+                    )
+
+        resolving.remove(key)
+        self._extension_ids[key] = item_id
+        return item_id
+
 
 def write_tree(tree: ET.ElementTree, destination: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -199,6 +241,7 @@ def find_or_add_extension(
     extension_name: str,
     relative: Path,
     variant_index: int,
+    resolver: PopulationResolver,
 ) -> ET.Element | None:
     extensions = variant.find("list[@name='extensions']")
     if extensions is None:
@@ -209,16 +252,24 @@ def find_or_add_extension(
     for extension in extensions.findall("template_reference"):
         if extension.get("value") == extension_name:
             return extension
-    extension = ET.Element(
-        "template_reference",
-        {
-            "name": "exts" if extension_name.startswith("ebp") else "squadexts",
-            "value": extension_name,
-            "List.ItemID": signed_crc32(
-                f"{relative}:{extension_name}:{variant_index}"
-            ),
-        },
+    inherited_item_id = resolver.extension_item_id(
+        relative,
+        variant.get("name", "default"),
+        extension_name,
     )
+    item_id = inherited_item_id or signed_crc32(
+        f"{relative}:{extension_name}:{variant_index}"
+    )
+    attributes = {
+        "name": "exts" if extension_name.startswith("ebp") else "squadexts",
+        "value": extension_name,
+        "List.ItemID": item_id,
+    }
+    if inherited_item_id is not None:
+        # Essence list inheritance is keyed by item ID. Without the matching
+        # parent ID this becomes a second extension and the stock value wins.
+        attributes["List.ParentItemID"] = inherited_item_id
+    extension = ET.Element("template_reference", attributes)
     extensions.append(extension)
     return extension
 
@@ -238,11 +289,15 @@ def set_float(extension: ET.Element, name: str, value: int) -> bool:
     return changed
 
 
-def set_infantry_entity_pop(root: ET.Element, relative: Path) -> bool:
+def set_infantry_entity_pop(
+    root: ET.Element,
+    relative: Path,
+    resolver: PopulationResolver,
+) -> bool:
     changed = False
     for variant_index, variant in enumerate(root.findall("variant")):
         extension = find_or_add_extension(
-            variant, POPULATION_EXT, relative, variant_index
+            variant, POPULATION_EXT, relative, variant_index, resolver
         )
         if extension is not None:
             field = extension.find("float[@name='personnel_pop']")
@@ -263,11 +318,15 @@ def set_infantry_entity_pop(root: ET.Element, relative: Path) -> bool:
     return changed
 
 
-def clear_squad_extra_pop(root: ET.Element, relative: Path) -> bool:
+def clear_squad_extra_pop(
+    root: ET.Element,
+    relative: Path,
+    resolver: PopulationResolver,
+) -> bool:
     changed = False
     for variant_index, variant in enumerate(root.findall("variant")):
         extension = find_or_add_extension(
-            variant, SQUAD_POPULATION_EXT, relative, variant_index
+            variant, SQUAD_POPULATION_EXT, relative, variant_index, resolver
         )
         if extension is not None:
             changed |= set_float(extension, "personnel_pop", 0)
@@ -339,7 +398,7 @@ def discount_effective_population(
     values_changed = 0
     for variant_index, (variant, values) in enumerate(zip(variants, resolved)):
         extension = find_or_add_extension(
-            variant, POPULATION_EXT, relative, variant_index
+            variant, POPULATION_EXT, relative, variant_index, resolver
         )
         if extension is None:
             continue
@@ -386,11 +445,15 @@ def has_positive_entity_population(root: ET.Element) -> bool:
     return False
 
 
-def set_team_weapon_entity_pop_zero(root: ET.Element, relative: Path) -> bool:
+def set_team_weapon_entity_pop_zero(
+    root: ET.Element,
+    relative: Path,
+    resolver: PopulationResolver,
+) -> bool:
     changed = False
     for variant_index, variant in enumerate(root.findall("variant")):
         extension = find_or_add_extension(
-            variant, POPULATION_EXT, relative, variant_index
+            variant, POPULATION_EXT, relative, variant_index, resolver
         )
         if extension is None:
             continue
@@ -399,11 +462,20 @@ def set_team_weapon_entity_pop_zero(root: ET.Element, relative: Path) -> bool:
     return changed
 
 
-def add_ability(root: ET.Element, relative: Path, ability: str) -> bool:
+def add_ability(
+    root: ET.Element,
+    relative: Path,
+    ability: str,
+    resolver: PopulationResolver,
+) -> bool:
     changed = False
     for variant_index, variant in enumerate(root.findall("variant")):
         ability_ext = find_or_add_extension(
-            variant, r"ebpextensions\ability_ext", relative, variant_index
+            variant,
+            r"ebpextensions\ability_ext",
+            relative,
+            variant_index,
+            resolver,
         )
         if ability_ext is None:
             continue
@@ -548,7 +620,9 @@ def main() -> None:
                 if is_campaign(relative):
                     continue
                 tree = edit(relative)
-                if set_infantry_entity_pop(tree.getroot(), relative):
+                if set_infantry_entity_pop(
+                    tree.getroot(), relative, population_resolver
+                ):
                     mark(relative, "infantry-entity-pop=1")
 
         for category in ("infantry", "team_weapons"):
@@ -560,7 +634,9 @@ def main() -> None:
                 if is_campaign(relative):
                     continue
                 tree = edit(relative)
-                if clear_squad_extra_pop(tree.getroot(), relative):
+                if clear_squad_extra_pop(
+                    tree.getroot(), relative, population_resolver
+                ):
                     mark(relative, "squad-extra-pop=0")
 
         # A few emplacement and scripted squad-size blueprints carry their own
@@ -581,7 +657,9 @@ def main() -> None:
                 ):
                     continue
                 tree = edit(relative)
-                if clear_squad_extra_pop(tree.getroot(), relative):
+                if clear_squad_extra_pop(
+                    tree.getroot(), relative, population_resolver
+                ):
                     mark(relative, "special-squad-extra-pop=0")
 
         vehicle_root = args.reference_root / "ebps" / "races" / race / "vehicles"
@@ -610,7 +688,9 @@ def main() -> None:
                     tree.getroot(), relative, population_resolver
                 ):
                     continue
-                if set_team_weapon_entity_pop_zero(tree.getroot(), relative):
+                if set_team_weapon_entity_pop_zero(
+                    tree.getroot(), relative, population_resolver
+                ):
                     mark(relative, "team-weapon-entity-pop-zero")
 
         race_ebps = args.reference_root / "ebps" / "races" / race
@@ -625,17 +705,27 @@ def main() -> None:
                 text = source.read_text(encoding="utf-8")
                 if is_defensive_population_target(relative):
                     tree = edit(relative)
-                    changed, count = discount_population(tree.getroot(), 0.5)
+                    changed, count = discount_effective_population(
+                        tree.getroot(), relative, population_resolver, 0.5
+                    )
                     if changed:
                         mark(relative, f"defense-pop-half({count})")
                 if is_recyclable_building(relative, text):
                     tree = edit(relative)
-                    if add_ability(tree.getroot(), relative, SALVAGE_ABILITY):
+                    if add_ability(
+                        tree.getroot(),
+                        relative,
+                        SALVAGE_ABILITY,
+                        population_resolver,
+                    ):
                         mark(relative, "building-salvage")
                 if is_vehicle_factory(relative, text):
                     tree = edit(relative)
                     if add_ability(
-                        tree.getroot(), relative, VEHICLE_WITHDRAW_ABILITY
+                        tree.getroot(),
+                        relative,
+                        VEHICLE_WITHDRAW_ABILITY,
+                        population_resolver,
                     ):
                         mark(relative, "vehicle-withdraw")
 

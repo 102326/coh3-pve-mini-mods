@@ -280,7 +280,7 @@
 					<enum name="resource_shown" value="ability_resource_1" overrideParent="True" />
 				</group>
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1699427854">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1687884963" List.ParentItemID="1687884963">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>
@@ -569,7 +569,7 @@
 					<enum name="resource_shown" value="ability_resource_1" overrideParent="True" />
 				</group>
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="306972312">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1687884963" List.ParentItemID="1687884963">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>

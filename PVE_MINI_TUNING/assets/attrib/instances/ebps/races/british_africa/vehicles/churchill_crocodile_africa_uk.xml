@@ -9,7 +9,7 @@
 			<template_reference name="exts" value="ebpextensions\hold_ext" List.ItemID="944140621" List.ParentItemID="944140621">
 				<float name="load_distance" value="10" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="898259921">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="10" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />

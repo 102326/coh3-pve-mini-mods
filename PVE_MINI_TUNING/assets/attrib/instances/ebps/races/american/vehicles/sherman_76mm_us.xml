@@ -38,7 +38,7 @@
 			<template_reference name="exts" value="ebpextensions\hold_ext" List.ItemID="-977656570" List.ParentItemID="-977656570">
 				<float name="unload_seconds_per_entity" value="0" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-161480674">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="6" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />

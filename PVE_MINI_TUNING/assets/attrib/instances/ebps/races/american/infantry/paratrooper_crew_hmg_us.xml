@@ -163,7 +163,7 @@
 					<state_tree_node name="ActionTree_OpeningBranch" value="airborne_paradrop_util\global_library\on_start_paradrop" overrideParent="True" />
 				</template_reference>
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1496934307">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 			</template_reference>
 		</list>
@@ -334,7 +334,7 @@
 					<state_tree_node name="ActionTree_OpeningBranch" value="sp_airborne_paradrop_util\global_library\on_start_paradrop" overrideParent="True" />
 				</template_reference>
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="775837493">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 			</template_reference>
 		</list>

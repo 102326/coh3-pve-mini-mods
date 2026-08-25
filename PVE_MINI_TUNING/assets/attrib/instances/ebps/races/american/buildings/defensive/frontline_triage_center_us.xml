@@ -107,7 +107,7 @@
 					</group>
 				</list>
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="270243598">
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-812441968" List.ParentItemID="-812441968">
 				<list name="abilities">
 					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="-819113417" List.ListAction="Append" />
 				</list>

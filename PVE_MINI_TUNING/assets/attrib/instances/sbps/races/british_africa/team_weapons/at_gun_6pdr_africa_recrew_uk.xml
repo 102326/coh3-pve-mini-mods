@@ -30,7 +30,7 @@
 					</group>
 				</list>
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="2060890084">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-569774296" List.ParentItemID="-569774296">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>
@@ -83,7 +83,7 @@
 			<template_reference name="squadexts" value="sbpextensions\squad_statemodel_ext" List.ItemID="1145442786" List.ParentItemID="1145442786">
 				<instance_reference name="schema" value="statemodel_schema\towable_team_weapon" overrideParent="True" />
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="231841650">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="491173673" List.ParentItemID="491173673">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>

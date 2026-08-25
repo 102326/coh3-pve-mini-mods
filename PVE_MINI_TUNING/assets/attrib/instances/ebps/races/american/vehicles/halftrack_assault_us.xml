@@ -96,7 +96,7 @@
 				<instance_reference name="committed_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
 				<instance_reference name="pre_commit_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-1421422468">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="3" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />
@@ -150,7 +150,7 @@
 				<instance_reference name="committed_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
 				<instance_reference name="pre_commit_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-599662358">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
 				<float name="personnel_pop" value="3" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
 				<float name="medic_pop" value="0" overrideParent="True" />

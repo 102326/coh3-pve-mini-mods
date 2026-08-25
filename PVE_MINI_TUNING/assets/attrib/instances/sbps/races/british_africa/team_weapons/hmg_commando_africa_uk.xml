@@ -157,7 +157,7 @@
 			<template_reference name="squadexts" value="sbpextensions\squad_paradrop_ext" List.ItemID="2110828299" List.ParentItemID="2110828299">
 				<float name="spawn_time_scatter" value="2" overrideParent="True" />
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="1417123005">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-569774296" List.ParentItemID="-569774296">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>

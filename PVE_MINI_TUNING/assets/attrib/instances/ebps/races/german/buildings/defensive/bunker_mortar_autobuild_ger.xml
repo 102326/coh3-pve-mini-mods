@@ -585,7 +585,7 @@
 				</list>
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-527296346" List.ListAction="Append">
-				<float name="medic_pop" value="0" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 				<float name="personnel_pop" value="1" overrideParent="True" />
 				<enum_table name="upkeep_per_pop_per_minute_override">
 					<float name="action" value="0" />
@@ -599,7 +599,7 @@
 					<float name="ability_resource_1" value="0" />
 					<float name="ability_resource_2" value="0" />
 				</enum_table>
-				<float name="vehicle_pop" value="0" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\requirement_ext" List.ItemID="-1557141827" List.ListAction="Append">
 				<list name="requirement_table">
@@ -1403,7 +1403,7 @@
 				</list>
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="837582808" List.ListAction="Append">
-				<float name="medic_pop" value="0" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 				<float name="personnel_pop" value="1" overrideParent="True" />
 				<enum_table name="upkeep_per_pop_per_minute_override">
 					<float name="action" value="0" />
@@ -1417,7 +1417,7 @@
 					<float name="ability_resource_1" value="0" />
 					<float name="ability_resource_2" value="0" />
 				</enum_table>
-				<float name="vehicle_pop" value="0" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\requirement_ext" List.ItemID="-311013472" List.ListAction="Append">
 				<list name="requirement_table">

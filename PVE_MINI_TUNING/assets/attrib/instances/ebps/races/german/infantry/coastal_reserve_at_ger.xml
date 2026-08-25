@@ -242,7 +242,7 @@
 					<enum name="category" value="casualty" overrideParent="True" />
 				</template_reference>
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="124520704">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 			</template_reference>
 		</list>
@@ -492,7 +492,7 @@
 					<enum name="category" value="casualty" overrideParent="True" />
 				</template_reference>
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1886075286">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 			</template_reference>
 		</list>

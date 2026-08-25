@@ -227,7 +227,7 @@
 					<string name="unit_code" value="008" overrideParent="True" />
 				</group>
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-86854049">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 			</template_reference>
 		</list>

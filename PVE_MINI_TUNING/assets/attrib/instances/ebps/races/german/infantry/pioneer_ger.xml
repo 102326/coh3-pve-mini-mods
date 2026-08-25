@@ -215,7 +215,7 @@
 			<template_reference name="exts" value="ebpextensions\restoration_vehicle_ext" List.ItemID="-1864857411" List.ListAction="Append">
 				<float name="restoration_distance" value="5.5" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-43929893">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 			</template_reference>
 		</list>
@@ -400,7 +400,7 @@
 			<template_reference name="exts" value="ebpextensions\restoration_vehicle_ext" List.ItemID="-275948791" List.ListAction="Append">
 				<float name="restoration_distance" value="5.5" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-1972986291">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="462745794" List.ParentItemID="462745794">
 				<float name="personnel_pop" value="1" overrideParent="True" />
 			</template_reference>
 		</list>

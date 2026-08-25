@@ -368,7 +368,7 @@
 				<state_tree_node name="requirement_statetree" value="" overrideParent="True" />
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1263049712" List.ListAction="Append">
-				<float name="medic_pop" value="0" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 				<float name="personnel_pop" value="1" overrideParent="True" />
 				<enum_table name="upkeep_per_pop_per_minute_override">
 					<float name="action" value="0" />
@@ -382,7 +382,7 @@
 					<float name="ability_resource_1" value="0" />
 					<float name="ability_resource_2" value="0" />
 				</enum_table>
-				<float name="vehicle_pop" value="0" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>
 		<uniqueid name="pbgid" value="2059404" />
@@ -554,6 +554,11 @@
 					</template_reference>
 				</list>
 				<state_tree_node name="requirement_statetree" value="" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-233042242">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>
 		<uniqueid name="pbgid" value="2059404" />

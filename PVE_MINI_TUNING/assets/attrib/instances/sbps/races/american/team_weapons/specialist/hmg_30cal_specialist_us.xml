@@ -133,7 +133,7 @@
 			<template_reference name="squadexts" value="sbpextensions\squad_statemodel_ext" List.ItemID="-1785182955" List.ParentItemID="-1785182955">
 				<instance_reference name="schema" value="statemodel_schema\squad" overrideParent="True" />
 			</template_reference>
-			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-1151936773">
+			<template_reference name="squadexts" value="sbpextensions\squad_population_ext" List.ItemID="-569774296" List.ParentItemID="-569774296">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 			</template_reference>
 		</list>

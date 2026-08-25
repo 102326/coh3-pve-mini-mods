@@ -181,7 +181,12 @@
 				</list>
 				<bool name="migrate_to_squad_audio_object" value="False" overrideParent="True" />
 			</template_reference>
-			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="1449645118">
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-260784605" List.ParentItemID="-260784605">
+				<float name="personnel_pop" value="2" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="1792827527" List.ParentItemID="1792827527">
 				<list name="abilities">
 					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="2062516246" List.ListAction="Append" />
 				</list>
@@ -768,8 +773,8 @@
 					<float name="ability_resource_1" value="0" />
 					<float name="ability_resource_2" value="0" />
 				</enum_table>
-				<float name="medic_pop" value="0" />
-				<float name="vehicle_pop" value="0" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\action_tree_ext" List.ItemID="-1589735735">
 				<state_tree_node name="ActionTree_OpeningBranch" value="entity_emplacement_root" />
