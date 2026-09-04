@@ -461,6 +461,11 @@
 				</list>
 				<bool name="migrate_to_squad_audio_object" value="True" />
 			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="269965084" List.ParentItemID="269965084">
+				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="1604054631" List.ListAction="Append" />
+				</list>
+			</template_reference>
 			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-543029902" List.ParentItemID="-543029902">
 				<float name="personnel_pop" value="0" overrideParent="True" />
 				<float name="vehicle_pop" value="0" overrideParent="True" />
@@ -1092,6 +1097,7 @@
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="-1554408937">
 				<list name="abilities">
+					<instance_reference name="ability" value="abilities\races\common\buildings\salvage_emplacement_common" List.ItemID="681369329" List.ListAction="Append" />
 				</list>
 			</template_reference>
 			<template_reference name="exts" value="ebpextensions\recrewable_ext" List.ItemID="-1767751626">

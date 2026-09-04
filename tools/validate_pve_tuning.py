@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -11,6 +12,9 @@ OUTPUT = PROJECT / "assets" / "attrib" / "instances"
 POPULATION_EXT = r"ebpextensions\population_ext"
 SQUAD_POPULATION_EXT = r"sbpextensions\squad_population_ext"
 SALVAGE = r"abilities\races\common\buildings\salvage_emplacement_common"
+M2A1_105MM_RELATIVE = Path(
+    r"ebps\races\american\team_weapons\tw_howitzer_105mm_us.xml"
+)
 VEHICLE_WITHDRAW = (
     r"abilities\races\british\building\withdraw_and_refit_tanks_uk"
 )
@@ -353,6 +357,33 @@ def check_team_weapon_population_zero(
                 )
 
 
+def is_recyclable_team_weapon(root: ET.Element) -> bool:
+    """Match only static, buildable team-weapon entities for salvage."""
+    text = ET.tostring(root, encoding="unicode")
+    return bool(
+        re.search(r'<enum name="unit_type" value="(?:building|emplacement)"', text)
+        and re.search(
+            r'<template_reference[^>]+value="ebpextensions\\construction_ext"',
+            text,
+        )
+    )
+
+
+def check_team_weapon_salvage(
+    relative: Path,
+    output_root: ET.Element,
+    errors: list[str],
+) -> None:
+    has_salvage = SALVAGE in {
+        node.get("value", "") for node in output_root.iter()
+    }
+    should_have_salvage = is_recyclable_team_weapon(output_root)
+    if should_have_salvage and not has_salvage:
+        errors.append(f"{relative}: static buildable team weapon is missing salvage")
+    elif not should_have_salvage and has_salvage:
+        errors.append(f"{relative}: mobile team weapon must not receive salvage")
+
+
 def check_effective_discounted_population(
     relative: Path,
     output_root: ET.Element,
@@ -448,6 +479,7 @@ def main() -> None:
         elif lowered.startswith("ebps\\races\\") and "\\team_weapons\\" in lowered:
             categories["team_weapon_entity"] += 1
             check_team_weapon_population_zero(relative, output_root, errors)
+            check_team_weapon_salvage(relative, output_root, errors)
         elif lowered.startswith("ebps\\races\\") and (
             "\\buildings\\defensive\\" in lowered
             or "\\emplacements\\" in lowered
@@ -535,8 +567,15 @@ def main() -> None:
             "unused broken defensive overrides remain: "
             + "; ".join(str(path) for path in unexpected_unused_defensive)
         )
-    if salvage_files != 57:
-        errors.append(f"salvage building count is {salvage_files}, expected 57")
+    if salvage_files != 58:
+        errors.append(f"salvage building count is {salvage_files}, expected 58")
+    m2a1_output = OUTPUT / M2A1_105MM_RELATIVE
+    if not m2a1_output.exists():
+        errors.append(f"missing M2A1 105mm override: {M2A1_105MM_RELATIVE}")
+    elif SALVAGE not in {
+        node.get("value", "") for node in ET.parse(m2a1_output).getroot().iter()
+    }:
+        errors.append("American M2A1 105mm Howitzer is missing salvage")
     if vehicle_withdraw_files != 13:
         errors.append(
             f"vehicle withdraw building count is {vehicle_withdraw_files}, expected 13"

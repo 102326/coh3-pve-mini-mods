@@ -577,6 +577,27 @@ def is_recyclable_building(
     return False
 
 
+def is_recyclable_team_weapon(
+    root: ET.Element,
+) -> bool:
+    """Return true for team-weapon entities that are static build sites.
+
+    Most team weapons are portable/recrewable guns and should only receive the
+    population-zero override.  A small number of artillery entities live in
+    the team_weapons tree despite being constructed as emplacements; those
+    entities expose both the building/emplacement unit type and a
+    construction_ext and can safely use the normal emplacement salvage.
+    """
+    text = ET.tostring(root, encoding="unicode")
+    return bool(
+        re.search(r'<enum name="unit_type" value="(?:building|emplacement)"', text)
+        and re.search(
+            r'<template_reference[^>]+value="ebpextensions\\construction_ext"',
+            text,
+        )
+    )
+
+
 def is_vehicle_factory(relative: Path, text: str) -> bool:
     lowered = str(relative).lower()
     if "\\buildings\\production\\" not in lowered:
@@ -730,6 +751,14 @@ def main() -> None:
                 if is_campaign(relative):
                     continue
                 tree = edit(relative)
+                if is_recyclable_team_weapon(tree.getroot()):
+                    if add_ability(
+                        tree.getroot(),
+                        relative,
+                        SALVAGE_ABILITY,
+                        population_resolver,
+                    ):
+                        mark(relative, "team-weapon-static-salvage")
                 if not has_positive_effective_population(
                     tree.getroot(), relative, population_resolver
                 ):
