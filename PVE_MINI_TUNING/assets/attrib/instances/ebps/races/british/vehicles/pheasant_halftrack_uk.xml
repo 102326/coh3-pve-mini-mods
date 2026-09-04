@@ -1,0 +1,148 @@
+<instance version="5" description="" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="-1776010655" List.ParentItemID="-1776010655">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="fuel" value="40" overrideParent="True" />
+						<float name="manpower" value="280" overrideParent="True" />
+					</enum_table>
+					<float name="time_seconds" value="45" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_object_ext" List.ItemID="1799437018" List.ParentItemID="1799437018">
+				<instance_reference name="hit_material" value="hit_material\metal" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="1213515032" List.ParentItemID="1213515032">
+				<group name="speech_parameters">
+					<string name="name_code" value="halftrack" overrideParent="True" />
+					<string name="unit_code" value="pheasant_halftrack_uk" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="-1350927259" List.ParentItemID="-1350927259">
+				<float name="decorator_height" value="4" overrideParent="True" />
+				<locstring name="screen_name" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crush_ext" List.ItemID="1177723462" List.ParentItemID="1177723462">
+				<enum name="default_crush_mode" value="crush_light" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
+				<float name="personnel_pop" value="2" overrideParent="True" />
+				<enum_table name="upkeep_per_pop_per_minute_override">
+					<float name="manpower" value="1.25" overrideParent="True" />
+				</enum_table>
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\obj_cover_ext" overrideParent="True" List.ItemID="-329962189" List.ParentItemID="-329962189">
+				<enum name="cover_type" value="tp_heavy_cover" />
+				<bool name="is_cover_directional" value="True" />
+				<bool name="is_shoot_through" value="False" />
+				<bool name="use_simbox_range" value="True" />
+				<bool name="absorb_explosions" value="False" />
+				<bool name="generate_cover_spots" value="True" />
+				<bool name="absorb_non_damaging_shots_and_their_on_penetrated_actions" value="False" />
+				<template_reference name="additional_sim_box_option" value="options\none">
+				</template_reference>
+				<bool name="block_enemy_path" value="False" />
+				<bool name="always_block_shoot_through_projectiles" value="False" />
+				<bool name="start_enabled" value="True" />
+				<float name="cover_spot_distance_from_simbox" value="0.25" />
+				<float name="cover_spot_width" value="1.75" />
+				<float name="cover_hit_hox_expansion_amount" value="0" />
+				<enum name="terrain_cover_type" value="" />
+				<bool name="is_solid_cover_object" value="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_apply_ext" List.ItemID="-1750184256" List.ParentItemID="-1750184256">
+				<list name="deferred_action_state_trees">
+					<group name="container" List.ItemID="-430315151" List.ListAction="Append">
+						<state_tree_node name="state_tree" value="Common_Library\detach_visual\detach_canopy" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hold_ext" List.ItemID="-2043304969" List.ParentItemID="-2043304969">
+				<float name="load_distance" value="10" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\towing_tractor_ext" List.ItemID="-1001947517" List.ParentItemID="-1001947517">
+				<float name="pivot_offset" value="3" overrideParent="True" />
+				<instance_reference name="committed_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
+				<instance_reference name="pre_commit_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="224379" />
+		<instance_reference name="parent_pbg" value="ebps\races\british\vehicles\cwt_15_uk" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="-1776010655" List.ParentItemID="-1776010655">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="fuel" value="40" overrideParent="True" />
+						<float name="manpower" value="280" overrideParent="True" />
+					</enum_table>
+					<float name="time_seconds" value="30" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hit_object_ext" List.ItemID="1799437018" List.ParentItemID="1799437018">
+				<instance_reference name="hit_material" value="hit_material\metal" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\speech_ext" List.ItemID="1213515032" List.ParentItemID="1213515032">
+				<group name="speech_parameters">
+					<string name="name_code" value="halftrack" overrideParent="True" />
+					<string name="unit_code" value="pheasant_halftrack_uk" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="-1350927259" List.ParentItemID="-1350927259">
+				<float name="decorator_height" value="4" overrideParent="True" />
+				<locstring name="screen_name" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\crush_ext" List.ItemID="1177723462" List.ParentItemID="1177723462">
+				<enum name="default_crush_mode" value="crush_light" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="1973119980" List.ParentItemID="1973119980">
+				<float name="personnel_pop" value="2" overrideParent="True" />
+				<enum_table name="upkeep_per_pop_per_minute_override">
+					<float name="manpower" value="1.25" overrideParent="True" />
+				</enum_table>
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\obj_cover_ext" overrideParent="True" List.ItemID="-329962189" List.ParentItemID="-329962189">
+				<enum name="cover_type" value="tp_heavy_cover" />
+				<bool name="is_cover_directional" value="True" />
+				<bool name="is_shoot_through" value="False" />
+				<bool name="use_simbox_range" value="True" />
+				<bool name="absorb_explosions" value="False" />
+				<bool name="generate_cover_spots" value="True" />
+				<bool name="absorb_non_damaging_shots_and_their_on_penetrated_actions" value="False" />
+				<template_reference name="additional_sim_box_option" value="options\none">
+				</template_reference>
+				<bool name="block_enemy_path" value="False" />
+				<bool name="always_block_shoot_through_projectiles" value="False" />
+				<bool name="start_enabled" value="True" />
+				<float name="cover_spot_distance_from_simbox" value="0.25" />
+				<float name="cover_spot_width" value="1.75" />
+				<float name="cover_hit_hox_expansion_amount" value="0" />
+				<enum name="terrain_cover_type" value="" />
+				<bool name="is_solid_cover_object" value="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\action_apply_ext" List.ItemID="1808081895" List.ParentItemID="1808081895">
+				<list name="deferred_action_state_trees">
+					<group name="container" List.ItemID="-354157874" List.ListAction="Append">
+						<state_tree_node name="state_tree" value="Common_Library\detach_visual\detach_canopy" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\hold_ext" List.ItemID="-2043304969" List.ParentItemID="-2043304969">
+				<float name="load_distance" value="10" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\towing_tractor_ext" List.ItemID="-1001947517" List.ParentItemID="-1001947517">
+				<float name="pivot_offset" value="3" overrideParent="True" />
+				<instance_reference name="committed_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
+				<instance_reference name="pre_commit_turn_plan" value="turn_plan\towing\light_tank_i_allow_reverse_and_pivot" overrideParent="True" />
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="224379" />
+		<instance_reference name="parent_pbg" value="ebps\races\british\vehicles\cwt_15_uk" />
+	</variant>
+</instance>

@@ -45,9 +45,10 @@ BROKEN_STOCK_INSTANCE_VALUES = {
     r"ebps\races\british\weapons\explosive_weapons\grenade\w_hand_mortar_flare_canadian_uk",
     r"upgrade\german\battlegroups\italian_artillery\cut\italian_artillery_obice_210_emplacement_ger",
 }
-RACES = ("american", "british_africa", "german", "afrika_korps")
+RACES = ("american", "british", "british_africa", "german", "afrika_korps")
 UNUSED_BROKEN_VEHICLES = frozenset(
     {
+        Path(r"ebps\races\british\vehicles\marmon_herrington_uk.xml"),
         Path(r"ebps\races\british_africa\vehicles\marmon_herrington_africa_uk.xml"),
         Path(r"ebps\races\afrika_korps\vehicles\panzer_i_command_ak.xml"),
     }
@@ -60,6 +61,38 @@ UNUSED_BROKEN_DEFENSIVE = frozenset(
     }
 )
 POPULATION_FIELDS = ("personnel_pop", "vehicle_pop", "medic_pop")
+STANDARD_BRITISH_REPRESENTATIVES = {
+    "infantry": (
+        Path(r"ebps\races\british\infantry\tommy_uk.xml"),
+        Path(r"ebps\races\british\infantry\sapper_uk.xml"),
+    ),
+    "squad": (
+        Path(r"sbps\races\british\infantry\tommy_uk.xml"),
+        Path(r"sbps\races\british\infantry\sapper_uk.xml"),
+    ),
+    "vehicle": (
+        Path(r"ebps\races\british\vehicles\sherman_firefly_uk.xml"),
+        Path(r"ebps\races\british\vehicles\bishop_uk.xml"),
+        Path(r"ebps\races\british\vehicles\humber_uk.xml"),
+    ),
+    "team_weapon": (
+        Path(r"ebps\races\british\team_weapons\tw_at_gun_17pdr_uk.xml"),
+    ),
+    "emplacement": (
+        Path(r"ebps\races\british\emplacements\tw_howitzer_bl_5_5_uk.xml"),
+    ),
+}
+STANDARD_BRITISH_INFANTRY_REGRESSIONS = {
+    # These files intentionally omit value= on their local field and inherit
+    # the one-person value from common infantry_parent.
+    Path(r"ebps\races\british\infantry\tommy_uk.xml"): 1,
+    Path(r"ebps\races\british\infantry\gurkhas_uk.xml"): 1,
+    Path(r"ebps\races\british\infantry\crew_mortar_indian_uk.xml"): 1,
+    # These helper entities explicitly override their population to zero.
+    Path(r"ebps\races\british\infantry\medic_uk.xml"): 0,
+    Path(r"ebps\races\british\infantry\crew_hmg_dummy_uk.xml"): 0,
+    Path(r"ebps\races\british\infantry\crew_howitzer_base_uk.xml"): 0,
+}
 
 
 class PopulationResolver:
@@ -114,8 +147,8 @@ class PopulationResolver:
                 if extension is not None
                 else None
             )
-            if field is not None:
-                result = float(field.get("value", "0"))
+            if field is not None and "value" in field.attrib:
+                result = float(field.get("value", ""))
             else:
                 parent = variant.find("instance_reference[@name='parent_pbg']")
                 parent_value = parent.get("value", "") if parent is not None else ""
@@ -259,10 +292,15 @@ def check_infantry_population(relative: Path, errors: list[str]) -> None:
             if source_ext is not None
             else None
         )
-        explicitly_zero = (
-            source_field is not None
-            and float(source_field.get("value", "0")) == 0
-        )
+        # A local field without a value is an inherited field, not an
+        # explicit zero. Only an actual value="0" suppresses the normal
+        # one-population infantry rule.
+        explicitly_zero = False
+        if source_field is not None and "value" in source_field.attrib:
+            try:
+                explicitly_zero = float(source_field.get("value", "")) == 0
+            except ValueError:
+                pass
         expected = 0 if explicitly_zero else 1
 
         output_ext = output_variant.find(
@@ -283,6 +321,30 @@ def check_infantry_population(relative: Path, errors: list[str]) -> None:
                 f"{relative} variant {variant_index}: "
                 f"personnel_pop is {actual:g}, expected {expected}"
             )
+
+
+def check_standard_british_infantry_regressions(
+    resolver: PopulationResolver, errors: list[str]
+) -> None:
+    """Check inheritance semantics directly against stock, independent of output."""
+    for relative, expected in STANDARD_BRITISH_INFANTRY_REGRESSIONS.items():
+        source = REFERENCE / relative
+        if not source.exists():
+            errors.append(f"standard British regression reference missing: {relative}")
+            continue
+        root = resolver.root(relative)
+        if root is None:
+            errors.append(f"standard British regression could not load: {relative}")
+            continue
+        variants = root.findall("variant")
+        for variant in variants:
+            variant_name = variant.get("name", "default")
+            actual = resolver.value(relative, variant_name, "personnel_pop")
+            if actual != expected:
+                errors.append(
+                    f"{relative} variant {variant_name}: inherited personnel_pop "
+                    f"is {actual:g}, expected {expected}"
+                )
 
 
 def check_discounted_population(
@@ -420,6 +482,83 @@ def check_effective_discounted_population(
                 errors.append(
                     f"{relative} variant {variant_index}: effective "
                     f"{field_name} {old_value:g} -> {actual:g}, expected {expected}"
+                )
+
+
+def check_standard_british_coverage(
+    resolver: PopulationResolver, errors: list[str]
+) -> None:
+    """Require representative standard-British outputs after regeneration."""
+    race_root = REFERENCE / "ebps" / "races" / "british"
+    if not race_root.exists():
+        errors.append("reference standard British race directory is missing")
+        return
+
+    for category, relatives in STANDARD_BRITISH_REPRESENTATIVES.items():
+        for relative in relatives:
+            source = REFERENCE / relative
+            output = OUTPUT / relative
+            if not source.exists():
+                errors.append(
+                    "standard British representative reference missing: "
+                    f"{relative}"
+                )
+                continue
+            if not output.exists():
+                errors.append(
+                    f"standard British {category} override missing: {relative}"
+                )
+                continue
+            output_root = ET.parse(output).getroot()
+            if category == "infantry":
+                check_infantry_population(relative, errors)
+            elif category == "squad":
+                check_value(
+                    relative, SQUAD_POPULATION_EXT, "personnel_pop", 0, errors
+                )
+            elif category == "vehicle":
+                check_effective_discounted_population(
+                    relative, output_root, resolver, errors, 0.5
+                )
+            elif category == "team_weapon":
+                check_team_weapon_population_zero(relative, output_root, errors)
+            elif category == "emplacement":
+                check_effective_discounted_population(
+                    relative, output_root, resolver, errors, 0.5
+                )
+                if SALVAGE not in {
+                    node.get("value", "") for node in output_root.iter()
+                }:
+                    errors.append(
+                        "standard British emplacement is missing salvage: "
+                        f"{relative}"
+                    )
+
+
+def check_dangling_instance_references(
+    files: list[Path], errors: list[str]
+) -> None:
+    """Reject missing attribute instance targets while ignoring external assets."""
+    attribute_roots = {
+        path.name.lower() for path in REFERENCE.iterdir() if path.is_dir()
+    }
+    reported: set[tuple[Path, str]] = set()
+    for output_file in files:
+        root = ET.parse(output_file).getroot()
+        for reference in root.findall(".//instance_reference"):
+            value = reference.get("value", "").strip()
+            parts = value.split("\\")
+            if not value or len(parts) < 2 or parts[0].lower() not in attribute_roots:
+                continue
+            target = REFERENCE.joinpath(*parts)
+            if target.suffix.lower() != ".xml":
+                target = target.with_suffix(".xml")
+            key = (output_file, value.lower())
+            if not target.exists() and key not in reported:
+                reported.add(key)
+                errors.append(
+                    f"{output_file.relative_to(OUTPUT)}: dangling instance "
+                    f"reference {value}"
                 )
 
 
@@ -567,8 +706,8 @@ def main() -> None:
             "unused broken defensive overrides remain: "
             + "; ".join(str(path) for path in unexpected_unused_defensive)
         )
-    if salvage_files != 58:
-        errors.append(f"salvage building count is {salvage_files}, expected 58")
+    check_standard_british_coverage(resolver, errors)
+    check_standard_british_infantry_regressions(resolver, errors)
     m2a1_output = OUTPUT / M2A1_105MM_RELATIVE
     if not m2a1_output.exists():
         errors.append(f"missing M2A1 105mm override: {M2A1_105MM_RELATIVE}")
@@ -576,18 +715,22 @@ def main() -> None:
         node.get("value", "") for node in ET.parse(m2a1_output).getroot().iter()
     }:
         errors.append("American M2A1 105mm Howitzer is missing salvage")
-    if vehicle_withdraw_files != 13:
-        errors.append(
-            f"vehicle withdraw building count is {vehicle_withdraw_files}, expected 13"
-        )
-    if categories["defense_discounted"] != 13:
-        errors.append(
-            "defensive-structure population discount count is "
-            f"{categories['defense_discounted']}, expected 13"
-        )
     if categories["special_squad_extra"] != 6:
         errors.append(
-            f"special squad-extra cleanup count is {categories['special_squad_extra']}, expected 6"
+            "special squad-extra cleanup count is "
+            f"{categories['special_squad_extra']}, expected 6"
+        )
+    if salvage_files != 65:
+        errors.append(f"salvage building count is {salvage_files}, expected 65")
+    if vehicle_withdraw_files != 15:
+        errors.append(
+            "vehicle withdraw building count is "
+            f"{vehicle_withdraw_files}, expected 15"
+        )
+    if categories["defense_discounted"] != 16:
+        errors.append(
+            "defensive-structure population discount count is "
+            f"{categories['defense_discounted']}, expected 16"
         )
 
     upgraded_bunker_files: list[Path] = []
@@ -651,6 +794,7 @@ def main() -> None:
             "known broken stock instance references remain: "
             + "; ".join(remaining_broken_refs)
         )
+    check_dangling_instance_references(files, errors)
 
     print(f"override XML files: {len(files)}")
     print(f"infantry entity population files: {categories['infantry_entity']}")

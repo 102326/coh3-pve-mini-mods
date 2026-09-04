@@ -8,9 +8,10 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 
-RACES = ("american", "british_africa", "german", "afrika_korps")
+RACES = ("american", "british", "british_africa", "german", "afrika_korps")
 UNUSED_BROKEN_VEHICLES = frozenset(
     {
+        Path(r"ebps\races\british\vehicles\marmon_herrington_uk.xml"),
         Path(r"ebps\races\british_africa\vehicles\marmon_herrington_africa_uk.xml"),
         Path(r"ebps\races\afrika_korps\vehicles\panzer_i_command_ak.xml"),
     }
@@ -88,6 +89,11 @@ BROKEN_STOCK_INSTANCE_REFS: dict[Path, frozenset[str]] = {
         }
     ),
     Path(r"ebps\races\british_africa\infantry\canadian_heavy_infantry_africa_uk.xml"): frozenset(
+        {
+            r"ebps\races\british\weapons\explosive_weapons\grenade\w_hand_mortar_flare_canadian_uk",
+        }
+    ),
+    Path(r"ebps\races\british\infantry\canadian_heavy_infantry_uk.xml"): frozenset(
         {
             r"ebps\races\british\weapons\explosive_weapons\grenade\w_hand_mortar_flare_canadian_uk",
         }
@@ -177,9 +183,9 @@ class PopulationResolver:
                 if extension is not None
                 else None
             )
-            if field is not None:
+            if field is not None and "value" in field.attrib:
                 try:
-                    value = float(field.get("value", "0"))
+                    value = float(field.get("value", ""))
                 except ValueError:
                     value = 0.0
             else:
@@ -320,9 +326,9 @@ def set_infantry_entity_pop(
             # weapon crews, and emplacement-internal helpers. Preserve those
             # zeros; charging them causes invisible background population.
             explicitly_zero = False
-            if field is not None:
+            if field is not None and "value" in field.attrib:
                 try:
-                    explicitly_zero = float(field.get("value", "0")) == 0
+                    explicitly_zero = float(field.get("value", "")) == 0
                 except ValueError:
                     pass
             changed |= set_float(

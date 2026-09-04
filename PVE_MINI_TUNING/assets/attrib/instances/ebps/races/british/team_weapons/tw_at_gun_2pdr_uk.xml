@@ -1,0 +1,299 @@
+<instance version="5" description="Team Weapon entity for 2 pounder gun" template="ebps">
+	<variant name="default">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-25735270" List.ParentItemID="-25735270">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="363032023" List.ParentItemID="363032023">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="-463207335" List.ParentItemID="-463207335">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\british\weapons\ballistic_weapon\anti_tank_gun\w_2pdr_at_gun_360_uk" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+							<group name="weapon" List.ItemID="1807949447" List.ParentItemID="1807949447">
+								<float name="length" value="0" overrideParent="True" />
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="1076930741" List.ParentItemID="1076930741">
+				<file name="alternate_sua" value="art\armies\british\weapons\2_pounder\2_pounder" overrideParent="True" />
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\british\weapons\at_gun_2_pounder" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\moving_ext" List.ItemID="1262850388" List.ParentItemID="1262850388">
+				<float name="rotation_rate" value="90" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="-1621810495" List.ParentItemID="-1621810495">
+				<list name="race_type_list" removedIds="742249943">
+					<instance_reference name="race_type" value="racebps\british" List.ItemID="-726755040" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="523342782" List.ParentItemID="523342782">
+				<locstring name="screen_name" value="11235629" overrideParent="True" />
+				<enum name="selection_name" value="team_weapon" overrideParent="True" />
+				<locstring name="brief_text" value="11235724" overrideParent="True" />
+				<locstring name="extra_text" value="11235669" overrideParent="True" />
+				<locstring name="help_text_world" value="11235511" overrideParent="True" />
+				<file name="portrait_name" value="races\british\team_weapons\at_gun_2pdr_uk_portrait" overrideParent="True" />
+				<file name="icon_name" value="races\british\team_weapons\at_gun_2pdr_uk" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="1318703970" List.ParentItemID="1318703970">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="manpower" value="0" overrideParent="True" />
+					</enum_table>
+					<float name="time_seconds" value="3" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-1501026651" List.ParentItemID="-1501026651">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\team_weapon_ext" List.ItemID="-1079031565" List.ParentItemID="-1079031565">
+				<list name="role_list">
+					<group name="role" List.ItemID="-1604665143" List.ParentItemID="-1604665143">
+						<instance_reference name="animation_role_override" value="animation_role\team_weapon\uk_2_pounder_360_gunner" overrideParent="True" />
+					</group>
+					<group name="role" List.ItemID="-1371578295" List.ParentItemID="-1371578295">
+						<instance_reference name="animation_role_override" value="animation_role\team_weapon\uk_2_pounder_360_loader" overrideParent="True" />
+						<template_reference name="weapon_override" value="weapon_choice">
+							<group name="weapon_choice">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="WeaponPivot_L" overrideParent="True" />
+										</template_reference>
+									</template_reference>
+								</template_reference>
+							</group>
+						</template_reference>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="138429769" List.ParentItemID="138429769">
+				<list name="abilities" removedIds="1142666259">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\recrewable_ext" List.ItemID="760653501" List.ParentItemID="760653501">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="2113147357" List.ParentItemID="2113147357">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\british\team_weapons\at_gun_2pdr_uk" overrideParent="True" />
+							<instance_reference name="reinforce_entity_blueprint" value="ebps\races\american\infantry\crew_at_gun_us" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="2089851171" List.ParentItemID="2089851171">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\british\team_weapons\at_gun_2pdr_uk" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="1208435173" List.ParentItemID="1208435173">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\british\team_weapons\at_gun_2pdr_uk" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1042365519" List.ParentItemID="-1042365519">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\british\team_weapons\at_gun_2pdr_uk" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="106534831" List.ParentItemID="106534831">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\british\team_weapons\at_gun_2pdr_uk" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-1556214507" List.ParentItemID="-1556214507">
+				<instance_reference name="default_role" value="animation_role\team_weapon\uk_2_pounder_360_gun" overrideParent="True" />
+				<enum name="flavour_key" value="british" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\paradrop_ext" List.ItemID="-1157972029" List.ParentItemID="-1157972029">
+				<float name="drop_height" value="66" overrideParent="True" />
+				<float name="descent_speed" value="10" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\towing_trailer_ext" List.ItemID="983325402" List.ParentItemID="983325402">
+				<float name="pivot_offset" value="2.75" overrideParent="True" />
+				<float name="weight" value="25" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\presentation_override_ext" List.ItemID="-219359046" List.ParentItemID="-219359046">
+				<list name="race_mapping_list">
+					<group name="race_mapping" List.ItemID="-1153189191" List.ParentItemID="-1153189191">
+						<instance_reference name="race_key" value="racebps\british_africa" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\british_africa\team_weapons\tw_at_gun_6pdr_africa_uk" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\british_africa\team_weapons\at_gun_6pdr_africa_uk" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="1573204031" List.ParentItemID="1573204031">
+						<instance_reference name="race_key" value="racebps\germans" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\team_weapons\tw_at_gun_75mm_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\team_weapons\at_gun_75mm_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="215881853" List.ParentItemID="215881853">
+						<instance_reference name="race_key" value="racebps\afrika_korps" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\afrika_korps\team_weapons\tw_pak_38_ak" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\afrika_korps\team_weapons\at_gun_50mm_pak_38_ak" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="920435637" List.ParentItemID="920435637">
+						<instance_reference name="race_key" value="racebps\americans" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\american\team_weapons\tw_at_gun_57mm_us" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\american\team_weapons\at_gun_57mm_us" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="197613" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\team_weapons\tw_at_gun_mobile_parent" />
+	</variant>
+	<variant name="sp">
+		<list name="extensions">
+			<template_reference name="exts" value="ebpextensions\combat_ext" List.ItemID="-1922047943" List.ParentItemID="-1922047943">
+				<list name="hardpoints">
+					<group name="hardpoint" List.ItemID="-1017796539" List.ParentItemID="-1017796539">
+						<list name="weapon_table">
+							<group name="weapon" List.ItemID="466612093" List.ParentItemID="466612093">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<instance_reference name="ebp" value="ebps\races\british\weapons\ballistic_weapon\anti_tank_gun\w_2pdr_at_gun_360_uk" overrideParent="True" />
+									</template_reference>
+								</template_reference>
+							</group>
+							<group name="weapon" List.ItemID="-391813894" List.ParentItemID="-391813894">
+								<float name="length" value="0" overrideParent="True" />
+							</group>
+						</list>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\entity_blueprint_ext" List.ItemID="1585762428" List.ParentItemID="1585762428">
+				<file name="alternate_sua" value="art\armies\british\weapons\2_pounder\2_pounder" overrideParent="True" />
+				<instance_reference name="animator_attachments" value="attachments\attachment_lists\races\british\weapons\at_gun_2_pounder" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\moving_ext" List.ItemID="194616191" List.ParentItemID="194616191">
+				<float name="rotation_rate" value="90" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\type_ext" List.ItemID="-1793124346" List.ParentItemID="-1793124346">
+				<list name="race_type_list" removedIds="-308331388">
+					<instance_reference name="race_type" value="racebps\british" List.ItemID="-726755040" List.ListAction="Append" />
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ui_ext" List.ItemID="-1919737203" List.ParentItemID="-1919737203">
+				<locstring name="screen_name" value="11235629" overrideParent="True" />
+				<enum name="selection_name" value="team_weapon" overrideParent="True" />
+				<locstring name="brief_text" value="11235724" overrideParent="True" />
+				<locstring name="extra_text" value="11235669" overrideParent="True" />
+				<locstring name="help_text_world" value="11235511" overrideParent="True" />
+				<file name="portrait_name" value="races\british\team_weapons\at_gun_2pdr_uk_portrait" overrideParent="True" />
+				<file name="icon_name" value="races\british\team_weapons\at_gun_2pdr_uk" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\cost_ext" List.ItemID="-1293536395" List.ParentItemID="-1293536395">
+				<group name="time_cost">
+					<enum_table name="cost">
+						<float name="manpower" value="0" overrideParent="True" />
+					</enum_table>
+					<float name="time_seconds" value="3" overrideParent="True" />
+				</group>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\population_ext" List.ItemID="-150684900" List.ParentItemID="-150684900">
+				<float name="personnel_pop" value="0" overrideParent="True" />
+				<float name="vehicle_pop" value="0" overrideParent="True" />
+				<float name="medic_pop" value="0" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\team_weapon_ext" List.ItemID="2072504249" List.ParentItemID="2072504249">
+				<list name="role_list">
+					<group name="role" List.ItemID="-1011666280" List.ParentItemID="-1011666280">
+						<instance_reference name="animation_role_override" value="animation_role\team_weapon\uk_2_pounder_360_gunner" overrideParent="True" />
+					</group>
+					<group name="role" List.ItemID="-894736263" List.ParentItemID="-894736263">
+						<instance_reference name="animation_role_override" value="animation_role\team_weapon\uk_2_pounder_360_loader" overrideParent="True" />
+						<template_reference name="weapon_override" value="weapon_choice">
+							<group name="weapon_choice">
+								<template_reference name="weapon_entity_attachment" value="options\attachment_types\entity_create_attachment">
+									<template_reference name="entity_attach_data" value="attachments\attach_data_entity">
+										<template_reference name="attach_data" value="attachments\attach_data">
+											<string name="marker_name_parent" value="WeaponPivot_L" overrideParent="True" />
+										</template_reference>
+									</template_reference>
+								</template_reference>
+							</group>
+						</template_reference>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\ability_ext" List.ItemID="473249116" List.ParentItemID="473249116">
+				<list name="abilities" removedIds="1751027619">
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\recrewable_ext" List.ItemID="2079725104" List.ParentItemID="2079725104">
+				<list name="race_list">
+					<group name="race_data" List.ItemID="-1537848261" List.ParentItemID="-1537848261">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\british\team_weapons\at_gun_2pdr_uk" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1444884101" List.ParentItemID="-1444884101">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\british\team_weapons\at_gun_2pdr_uk" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-1833542043" List.ParentItemID="-1833542043">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\british\team_weapons\at_gun_2pdr_uk" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="-791928505" List.ParentItemID="-791928505">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\british\team_weapons\at_gun_2pdr_uk" overrideParent="True" />
+						</group>
+					</group>
+					<group name="race_data" List.ItemID="2047049913" List.ParentItemID="2047049913">
+						<group name="info">
+							<instance_reference name="capture_squad_blueprint" value="sbps\races\british\team_weapons\at_gun_2pdr_uk" overrideParent="True" />
+						</group>
+					</group>
+				</list>
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\animation_role_ext" List.ItemID="-393376461" List.ParentItemID="-393376461">
+				<instance_reference name="default_role" value="animation_role\team_weapon\uk_2_pounder_360_gun" overrideParent="True" />
+				<enum name="flavour_key" value="british" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\paradrop_ext" List.ItemID="-2055727454" List.ParentItemID="-2055727454">
+				<float name="drop_height" value="66" overrideParent="True" />
+				<float name="descent_speed" value="10" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\towing_trailer_ext" List.ItemID="1134464627" List.ParentItemID="1134464627">
+				<float name="pivot_offset" value="2.75" overrideParent="True" />
+				<float name="weight" value="25" overrideParent="True" />
+			</template_reference>
+			<template_reference name="exts" value="ebpextensions\presentation_override_ext" List.ItemID="1799936703" List.ParentItemID="1799936703">
+				<list name="race_mapping_list">
+					<group name="race_mapping" List.ItemID="1803790228" List.ParentItemID="1803790228">
+						<instance_reference name="race_key" value="racebps\british_africa" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\british_africa\team_weapons\tw_at_gun_6pdr_africa_uk" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\british_africa\team_weapons\at_gun_6pdr_africa_uk" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="936247156" List.ParentItemID="936247156">
+						<instance_reference name="race_key" value="racebps\germans" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\german\team_weapons\tw_at_gun_75mm_ger" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\german\team_weapons\at_gun_75mm_ger" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="315879383" List.ParentItemID="315879383">
+						<instance_reference name="race_key" value="racebps\afrika_korps" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\afrika_korps\team_weapons\tw_pak_38_ak" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\afrika_korps\team_weapons\at_gun_50mm_pak_38_ak" overrideParent="True" />
+					</group>
+					<group name="race_mapping" List.ItemID="750498120" List.ParentItemID="750498120">
+						<instance_reference name="race_key" value="racebps\americans" overrideParent="True" />
+						<instance_reference name="presentation_entity_override" value="ebps\races\american\team_weapons\tw_at_gun_57mm_us" overrideParent="True" />
+						<instance_reference name="presentation_squad_override" value="sbps\races\american\team_weapons\at_gun_57mm_us" overrideParent="True" />
+					</group>
+				</list>
+			</template_reference>
+		</list>
+		<uniqueid name="pbgid" value="197613" />
+		<instance_reference name="parent_pbg" value="ebps\races\common\team_weapons\tw_at_gun_mobile_parent" />
+	</variant>
+</instance>
